@@ -1,2 +1,89 @@
-# adaptive-load-balancing-traffic-management
-Adaptive load balancing and fault-tolerant traffic management system for resilient network/service operation
+# Adaptive Load Balancing and Fault-Tolerant Traffic Management System
+
+A Java simulation framework for studying how a load balancer behaves in front of a cluster of backend servers. Real network traffic is out of scope: the servers are simulated, so every run is repeatable. Every mechanism is built as an explicit design pattern, so that the role and the cost of each pattern can be measured.
+
+Course project for **BIL 482/582 Design Patterns**, TOBB ETÜ, Fall 2026.
+
+> **Status:** Assignment 1 (documentation) submitted. Implementation starts in phase P1.
+
+## Research question
+
+How do different load-balancing strategies and architectural patterns affect latency, throughput, scalability and fault tolerance under varying workloads?
+
+## Key features (planned)
+
+- **Five load-balancing strategies:** Round Robin, Weighted Round Robin, Least Connections, Random, and Adaptive (EWMA latency × connections / weight). The active strategy can be switched at runtime.
+- **Health monitoring:** polling and heartbeat detection with four health states (HEALTHY, DEGRADED, DOWN, RECOVERING).
+- **Fault tolerance:** a circuit breaker per backend, retry on another backend, and slow-start recovery.
+- **Fault injection:** fail, recover or slow down a server at a scheduled time.
+- **Five workload scenarios:** EQUAL, HETEROGENEOUS, HOT_SPOT, SERVER_FAILURE and BURST.
+- **Metrics:** latency percentiles (P50/P95/P99), throughput, availability, fairness, and detection and recovery times, exported to CSV.
+- **Reproducible runs:** a deterministic discrete-event simulation with a virtual clock and seeded random streams.
+
+## Design patterns
+
+| Pattern | Where it is used | Primary in |
+|---|---|---|
+| Strategy | Interchangeable load-balancing algorithms | UC-01, UC-02 |
+| Factory Method | Creating strategies by name | UC-02 |
+| Command | Scripted operational actions (fail, recover, switch strategy) | UC-02, UC-04 |
+| Observer | Health and request events on an internal event bus | UC-03, UC-04 |
+| State | Server health states and circuit-breaker states | UC-03 |
+| Proxy | Load balancer as reverse proxy, circuit breaker as protection proxy | UC-01, UC-03 |
+
+The circuit breaker (a resilience pattern, not GoF) is implemented with State and Proxy. Builder and Chain of Responsibility are future work and outside the delivery scope.
+
+The four core use cases are:
+
+- UC-01 Route Client Request
+- UC-02 Switch Load-Balancing Strategy at Runtime
+- UC-03 Detect Server Failure and Fail Over
+- UC-04 Run Workload Experiment and Compare Strategies
+
+UC-03.1 Recover Server with Slow Start and UC-06 Inject Server Fault are supporting use cases.
+
+## Architecture
+
+The system is a layered modular monolith with an internal publish/subscribe event bus. It has seven components in four layers:
+
+| Layer | Components |
+|---|---|
+| Control | C1 Experiment Control (CLI, scenario runner, commands) |
+| Traffic and resilience | C2 Traffic Management, C4 Health Monitoring, C5 Resilience |
+| Domain | C3 Backend Cluster |
+| Infrastructure | C6 Simulation Engine, C7 Metrics & Reporting |
+
+See the Software Architecture Overview for details and the architecture decision records.
+
+## Technology
+
+Java 17+, Maven, JUnit 5, JaCoCo, JMH, and GitHub Actions.
+
+## Documents (Assignment 1)
+
+| Document | File |
+|---|---|
+| Project Definition Document | [01-Project-Definition-Document.docx](documents/assignment-1/01-Project-Definition-Document.docx) |
+| Project Plan Document | [02-Project-Plan-Document.docx](documents/assignment-1/02-Project-Plan-Document.docx) |
+| Software Requirements Specification | [03-Software-Requirements-Specification.docx](documents/assignment-1/03-Software-Requirements-Specification.docx) |
+| Software Architecture Overview | [04-Software-Architecture-Overview.docx](documents/assignment-1/04-Software-Architecture-Overview.docx) |
+| Pattern–Use Case Mapping | [05-Pattern-Use-Case-Mapping.docx](documents/assignment-1/05-Pattern-Use-Case-Mapping.docx) |
+
+## Timeline
+
+The project follows the 12-week course calendar. Exact submission dates follow the instructor's announcements; the detailed phase plan and Gantt chart are in the Project Plan, §5.
+
+| Week | Deliverable |
+|---|---|
+| 4 | Assignment 1: project documents |
+| 5–6 | Assignment 2: selected use case and pattern application, workshop presentation |
+| 8 | Assignment 3: final design and technologies, sprint review |
+| 12 | Final presentation and demo (tag `v1.0.0`) |
+
+## Team
+
+| Member | Role |
+|---|---|
+| Alime Feyza Şahin | Requirements and quality lead |
+| Elif Naz Özgür | Project and architecture lead |
+| Umut Başer | Simulation and metrics lead |

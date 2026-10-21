@@ -12,7 +12,7 @@ How do different load-balancing strategies and architectural patterns affect lat
 
 ## Key features (planned)
 
-- **Five load-balancing strategies:** Round Robin, Weighted Round Robin, Least Connections, Random, and Adaptive (EWMA latency × connections / weight). The active strategy can be switched at runtime.
+- **Five load-balancing strategies:** Round Robin, Weighted Round Robin, Least Connections, Random, and Adaptive (EWMA latency × (active connections + 1) / weight). The active strategy can be switched at runtime.
 - **Health monitoring:** polling and heartbeat detection with four health states (HEALTHY, DEGRADED, DOWN, RECOVERING).
 - **Fault tolerance:** a circuit breaker per backend, retry on another backend, and slow-start recovery.
 - **Fault injection:** fail, recover or slow down a server at a scheduled time.
@@ -26,7 +26,7 @@ How do different load-balancing strategies and architectural patterns affect lat
 |---|---|---|
 | Strategy | Interchangeable load-balancing algorithms | UC-01, UC-02 |
 | Factory Method | Creating strategies by name | UC-02 |
-| Command | Scripted operational actions (fail, recover, switch strategy) | UC-02, UC-04 |
+| Command | Scripted operational actions (fail, recover, degrade, switch strategy) | UC-02, UC-04, UC-05 |
 | Observer | Health and request events on an internal event bus | UC-03, UC-04 |
 | State | Server health states and circuit-breaker states | UC-03 |
 | Proxy | Load balancer as reverse proxy, circuit breaker as protection proxy | UC-01, UC-03 |
@@ -40,7 +40,7 @@ The four core use cases are:
 - UC-03 Detect Server Failure and Fail Over
 - UC-04 Run Workload Experiment and Compare Strategies
 
-UC-03.1 Recover Server with Slow Start and UC-06 Inject Server Fault are supporting use cases.
+UC-03.1 Recover Server with Slow Start and UC-05 Inject Server Fault are supporting use cases.
 
 ## Architecture
 

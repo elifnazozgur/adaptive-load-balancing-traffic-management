@@ -1,0 +1,135 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\title{Adaptive Load Balancing \& Fault-Tolerant Traffic Management}
+\subtitle{10-Minute Workshop Discussion}
+\author{Elif Naz Özgür, Alime Feyza Şahin, Umut Başer}
+\date{Week 6 Workshop}
+
+\newcommand{\paperfig}[2]{%
+\IfFileExists{#1}{\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{#1}}{%
+\fbox{\parbox[c][0.45\textheight][c]{0.9\linewidth}{\centering
+Add image from paper here:\\[0.4em]\texttt{#1}\\[0.6em]
+\footnotesize Source: #2}}}}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Why this project matters}
+\begin{itemize}
+    \item Modern distributed systems face bursty demand, partial failures, and noisy nodes.
+    \item Static load balancing is not enough when backend health changes quickly.
+    \item We build a deterministic simulation framework to compare routing and resilience choices fairly.
+    \item \textbf{Real-world motivation:} our SLURM-based infrastructure (1 controller + 1 storage node) needs reliable service behavior under contention and degraded conditions.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Project status (this week)}
+\begin{itemize}
+    \item Assignment-1 documents completed and submitted:
+    \begin{itemize}
+        \item Project Definition, Project Plan, SRS, Architecture, Pattern--Use Case Mapping.
+    \end{itemize}
+    \item Core architecture and use-case boundaries are defined.
+    \item Next phase: implementation of simulation engine, routing strategies, monitoring, and reporting.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Core use cases and expected outcomes}
+\begin{itemize}
+    \item \textbf{UC-01:} Route Client Request
+    \item \textbf{UC-02:} Switch Load-Balancing Strategy at Runtime
+    \item \textbf{UC-03:} Detect Server Failure and Fail Over
+    \item \textbf{UC-04:} Run Workload Experiment and Compare Strategies
+    \item Supporting: UC-03.1 Recover with Slow Start, UC-06 Inject Server Fault
+\end{itemize}
+\vspace{0.4em}
+\textbf{Workshop focus:} do these use cases capture enough realism for deployment-like behavior?
+\end{frame}
+
+\begin{frame}{Architecture: frontend vs backend responsibilities}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\textbf{Frontend / Control Plane}
+\begin{itemize}
+    \item CLI and experiment runner
+    \item Scenario and command timeline input
+    \item Runtime strategy switching requests
+    \item Metrics/report export triggers
+\end{itemize}
+
+\column{0.48\textwidth}
+\textbf{Backend / Data Plane + Resilience}
+\begin{itemize}
+    \item Traffic management and request routing
+    \item Backend cluster model and queue/capacity states
+    \item Health monitoring + event bus
+    \item Circuit breaker, retry, and slow-start recovery
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Module assignments in the team}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}p{0.66\linewidth}}
+\toprule
+\textbf{Owner} & \textbf{Primary modules and responsibilities} \\
+\midrule
+Elif Naz Özgür & Project/architecture lead; integration of control, traffic, and resilience modules; workshop narrative coherence. \\
+Alime Feyza Şahin & Requirements and quality lead; use-case traceability, acceptance criteria, review checklists, and validation artifacts. \\
+Umut Başer & Simulation and metrics lead; deterministic engine behavior, scenario execution, CSV metrics pipeline, and analysis outputs. \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Real-world mapping: SLURM infrastructure}
+\begin{itemize}
+    \item \textbf{Current context:} one SLURM controller node + one storage node.
+    \item Controller-side services can still experience request spikes and transient backend slowdowns.
+    \item Storage node behavior maps to backend service health/capacity changes in our simulator.
+    \item Fault-injection scenarios model realistic disruptions: slowdown, timeout, fail, recover.
+    \item Outcome: safer strategy decisions before touching production-like environments.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Paper connection (image 1)}
+\paperfig{figures/paper-fig1.png}{arXiv:2606.13725v1}
+\vspace{0.4em}
+\footnotesize Discussion point: compare the paper's architecture/flow with our control-plane and data-plane separation.
+\end{frame}
+
+\begin{frame}{Paper connection (image 2)}
+\paperfig{figures/paper-fig2.png}{arXiv:2606.13725v1}
+\vspace{0.4em}
+\footnotesize Discussion point: map the paper's fault/throughput observations to our planned UC-03 and UC-04 experiments.
+\end{frame}
+
+\begin{frame}{Risks, open questions, and feedback we need}
+\begin{itemize}
+    \item How to keep deterministic runs while still modeling realistic burst/failure behavior?
+    \item Are our selected metrics (P50/P95/P99, throughput, availability, fairness) sufficient?
+    \item Is frontend/backend module decomposition clear enough for implementation sprinting?
+    \item Which strategy comparisons should be prioritized first for strongest evidence?
+\end{itemize}
+\vspace{0.5em}
+\textbf{Ask from workshop:} feedback on scope realism, architecture boundaries, and experiment priorities.
+\end{frame}
+
+\begin{frame}{Next-week action plan}
+\begin{enumerate}
+    \item Finalize first runnable simulation pipeline.
+    \item Implement baseline routing strategies + runtime switching.
+    \item Integrate failure detection and failover loop.
+    \item Produce first comparison report for two scenarios.
+\end{enumerate}
+\vspace{0.4em}
+\textbf{Dependency for this deck:} place selected paper images under \texttt{documents/assignment-2/figures/}.
+\end{frame}
+
+\end{document}

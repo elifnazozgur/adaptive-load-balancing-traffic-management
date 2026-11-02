@@ -1,0 +1,33 @@
+flowchart TB
+  subgraph L1["Layer 1: Control"]
+    C1["«component»<br/><b>C1 Experiment Control</b><br/>(UC-02 run wiring, demo main,<br/>SwitchStrategyCommand, CommandLog)"]
+  end
+
+  subgraph L2["Layer 2: Traffic and Resilience"]
+    C5["«component»<br/><b>C5 Resilience</b><br/>(CircuitBreakerProxy,<br/>FaultToleranceManager)<br/><i>not in PA2</i>"]
+    C2["«component»<br/><b>C2 Traffic Management</b><br/>(LoadBalancer, 5 strategies,<br/>StrategyType)"]
+    HM["«component»<br/><b>C4 Health Monitoring</b><br/>(polling / heartbeat monitors)<br/><i>monitors not in PA2</i>"]
+    subgraph BUS["C4 internal event bus (Observer)"]
+      EB[("EventBus<br/>synchronous, ordered<br/>• StrategyChangedEvent<br/>• RequestCompletedEvent")]
+    end
+  end
+
+  subgraph L3["Layer 3: Domain"]
+    C3["«component»<br/><b>C3 Backend Cluster</b><br/>(BackendServer, ServerRegistry)<br/>always HEALTHY in PA2"]
+  end
+
+  subgraph L4["Layer 4: Infrastructure"]
+    C6["«component»<br/><b>C6 Simulation Engine</b><br/>(SimulationClock, EventScheduler,<br/>WorkloadGenerator)"]
+    C7["«component»<br/><b>C7 Metrics and Reporting</b><br/>(MetricsCollector, CsvExporter)<br/><i>not in PA2</i>"]
+  end
+
+  C1 -->|"executes SwitchStrategyCommand<br/>(setStrategy)"| C2
+  C1 -->|"wires and runs each simulation"| C6
+  C6 -->|"arrivals via<br/>RequestHandler"| C2
+  C2 -->|"dispatches directly to<br/>selected backend"| C3
+  C3 -->|"schedules service completion"| C6
+  C2 -.->|"publishes StrategyChangedEvent,<br/>RequestCompletedEvent"| EB
+  EB -.->|"notifies: adaptive latency"| C2
+
+  classDef inactive fill:#f4f4f4,stroke:#b5b5b5,color:#9a9a9a,stroke-dasharray:5 4
+  class C5,HM,C7 inactive

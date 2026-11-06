@@ -2,8 +2,10 @@ package com.bil482.loadbalancer.health;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -89,5 +91,72 @@ class EventBusTest {
         assertThrows(NullPointerException.class,
                 () -> bus.subscribe(StrategyChangedEvent.class, null));
         assertThrows(NullPointerException.class, () -> bus.publish(null));
+        assertThrows(NullPointerException.class,
+                () -> bus.unsubscribe(null, e -> calls.add("never")));
+        assertThrows(NullPointerException.class,
+                () -> bus.unsubscribe(StrategyChangedEvent.class, null));
+    }
+
+    @Test
+    void unsubscribedListenerReceivesNoLaterEvents() {
+        // UC-02 step 3: the replaced strategy stops receiving events.
+        EventListener<StrategyChangedEvent> oldStrategy = e -> calls.add("old");
+        bus.subscribe(StrategyChangedEvent.class, oldStrategy);
+        bus.subscribe(StrategyChangedEvent.class, e -> calls.add("other"));
+
+        assertTrue(bus.unsubscribe(StrategyChangedEvent.class, oldStrategy));
+        bus.publish(SWITCH);
+
+        assertEquals(List.of("other"), calls);
+    }
+
+    @Test
+    void unsubscribingAnUnknownListenerReturnsFalse() {
+        assertFalse(bus.unsubscribe(StrategyChangedEvent.class, e -> calls.add("never")));
+    }
+
+    @Test
+    void listenerCanSubscribeAgainAfterUnsubscribing() {
+        EventListener<StrategyChangedEvent> listener = e -> calls.add("called");
+        bus.subscribe(StrategyChangedEvent.class, listener);
+        bus.unsubscribe(StrategyChangedEvent.class, listener);
+        bus.subscribe(StrategyChangedEvent.class, listener);
+
+        bus.publish(SWITCH);
+
+        assertEquals(List.of("called"), calls);
+    }
+
+    @Test
+    void unsubscribeDuringPublishTakesEffectOnTheNextPublish() {
+        EventListener<StrategyChangedEvent> second = e -> calls.add("second");
+        bus.subscribe(StrategyChangedEvent.class, e -> {
+            calls.add("first");
+            bus.unsubscribe(StrategyChangedEvent.class, second);
+        });
+        bus.subscribe(StrategyChangedEvent.class, second);
+
+        bus.publish(SWITCH);
+        assertEquals(List.of("first", "second"), calls);
+
+        calls.clear();
+        bus.publish(SWITCH);
+        assertEquals(List.of("first"), calls);
+    }
+
+    @Test
+    void subscribeDuringPublishTakesEffectOnTheNextPublish() {
+        EventListener<StrategyChangedEvent> late = e -> calls.add("late");
+        bus.subscribe(StrategyChangedEvent.class, e -> {
+            calls.add("first");
+            bus.subscribe(StrategyChangedEvent.class, late);
+        });
+
+        bus.publish(SWITCH);
+        assertEquals(List.of("first"), calls);
+
+        calls.clear();
+        bus.publish(SWITCH);
+        assertEquals(List.of("first", "late"), calls);
     }
 }

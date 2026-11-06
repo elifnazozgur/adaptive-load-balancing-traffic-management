@@ -60,8 +60,31 @@ public final class EventBus {
     }
 
     /**
+     * Removes {@code listener} from the subscribers of {@code type}, so it receives no
+     * later events of that type. The load balancer uses this when it replaces a strategy,
+     * so the old strategy stops receiving events (SRS UC-02 step 3).
+     *
+     * @param type     the event type the listener was subscribed to
+     * @param listener the listener to remove
+     * @param <E>      the event type
+     * @return {@code true} if the listener was subscribed and has been removed,
+     *         {@code false} if it was not subscribed to {@code type}
+     */
+    public <E extends SystemEvent> boolean unsubscribe(Class<E> type, EventListener<? super E> listener) {
+        Objects.requireNonNull(type, "type");
+        Objects.requireNonNull(listener, "listener");
+        List<EventListener<?>> listeners = subscribers.get(type);
+        return listeners != null && listeners.remove(listener);
+    }
+
+    /**
      * Delivers {@code event} to every subscriber of its type, in subscription order,
      * before returning. Publishing an event that nobody subscribed to does nothing.
+     *
+     * <p>A subscribe or unsubscribe made by a listener while an event is being delivered
+     * takes effect from the next {@code publish}: the current delivery always goes to the
+     * subscribers that were registered when it started. This keeps the order of calls
+     * deterministic.
      *
      * @param event the event to deliver
      */
@@ -71,6 +94,8 @@ public final class EventBus {
         if (listeners == null) {
             return;
         }
+        // The iterator of a CopyOnWriteArrayList works on a snapshot taken here, so changes
+        // made by listeners during this loop apply to the next publish only.
         for (EventListener<?> listener : listeners) {
             deliver(listener, event);
         }

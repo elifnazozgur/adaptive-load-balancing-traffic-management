@@ -1,0 +1,93 @@
+package com.bil482.loadbalancer.health;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+class EventBusTest {
+
+    private static final StrategyChangedEvent SWITCH =
+            new StrategyChangedEvent(30.0, "ROUND_ROBIN", "ADAPTIVE");
+
+    private final EventBus bus = new EventBus();
+    private final List<String> calls = new ArrayList<>();
+
+    @Test
+    void deliversToSubscribersInSubscriptionOrder() {
+        bus.subscribe(StrategyChangedEvent.class, e -> calls.add("first"));
+        bus.subscribe(StrategyChangedEvent.class, e -> calls.add("second"));
+        bus.subscribe(StrategyChangedEvent.class, e -> calls.add("third"));
+
+        bus.publish(SWITCH);
+
+        // The list is complete right after publish returns, so delivery is synchronous.
+        assertEquals(List.of("first", "second", "third"), calls);
+    }
+
+    @Test
+    void deliversThePublishedEvent() {
+        List<StrategyChangedEvent> received = new ArrayList<>();
+        bus.subscribe(StrategyChangedEvent.class, received::add);
+
+        bus.publish(SWITCH);
+
+        assertEquals(1, received.size());
+        assertSame(SWITCH, received.get(0));
+    }
+
+    @Test
+    void acceptsAListenerForASupertype() {
+        List<SystemEvent> received = new ArrayList<>();
+        EventListener<SystemEvent> anyEvent = received::add;
+        bus.subscribe(StrategyChangedEvent.class, anyEvent);
+
+        bus.publish(SWITCH);
+
+        assertEquals(List.of(SWITCH), received);
+    }
+
+    @Test
+    void callsAListenerOnceEvenIfSubscribedTwice() {
+        EventListener<StrategyChangedEvent> listener = e -> calls.add("called");
+        bus.subscribe(StrategyChangedEvent.class, listener);
+        bus.subscribe(StrategyChangedEvent.class, listener);
+
+        bus.publish(SWITCH);
+
+        assertEquals(List.of("called"), calls);
+    }
+
+    @Test
+    void publishingWithoutSubscribersDoesNothing() {
+        assertDoesNotThrow(() -> bus.publish(SWITCH));
+    }
+
+    @Test
+    void subscriberExceptionReachesThePublisher() {
+        bus.subscribe(StrategyChangedEvent.class, e -> {
+            throw new IllegalStateException("listener failed");
+        });
+
+        assertThrows(IllegalStateException.class, () -> bus.publish(SWITCH));
+    }
+
+    @Test
+    void rejectsSubscriptionToTheSystemEventInterface() {
+        assertThrows(IllegalArgumentException.class,
+                () -> bus.subscribe(SystemEvent.class, e -> calls.add("never")));
+    }
+
+    @Test
+    void rejectsNullArguments() {
+        assertThrows(NullPointerException.class,
+                () -> bus.subscribe(null, e -> calls.add("never")));
+        assertThrows(NullPointerException.class,
+                () -> bus.subscribe(StrategyChangedEvent.class, null));
+        assertThrows(NullPointerException.class, () -> bus.publish(null));
+    }
+}

@@ -1,0 +1,38 @@
+classDiagram
+  direction LR
+  class StrategyType {
+    <<enum · Creator>>
+    ROUND_ROBIN
+    WEIGHTED_ROUND_ROBIN
+    LEAST_CONNECTIONS
+    RANDOM
+    ADAPTIVE
+    +create(StrategyDependencies)* LoadBalancingStrategy
+    +fromName(String)$ StrategyType
+  }
+  class StrategyDependencies {
+    seeded routing stream
+    EventBus
+  }
+  class LoadBalancingStrategy {
+    <<interface · Product>>
+    +select(Request, List~Backend~) Optional~Backend~
+    +name() String
+  }
+  class SwitchStrategyCommand {
+    <<Client>>
+  }
+  class RoundRobinStrategy
+  class WeightedRoundRobinStrategy
+  class LeastConnectionsStrategy
+  class RandomStrategy
+  class AdaptiveStrategy
+  SwitchStrategyCommand ..> StrategyType : fromName, create
+  StrategyType ..> StrategyDependencies : uses
+  StrategyType ..> LoadBalancingStrategy : creates
+  LoadBalancingStrategy <|.. RoundRobinStrategy
+  LoadBalancingStrategy <|.. WeightedRoundRobinStrategy
+  LoadBalancingStrategy <|.. LeastConnectionsStrategy
+  LoadBalancingStrategy <|.. RandomStrategy
+  LoadBalancingStrategy <|.. AdaptiveStrategy
+  note for StrategyType "Each constant overrides create() and is a ConcreteCreator.<br/>fromName() is case-insensitive and throws<br/>IllegalArgumentException listing the 5 valid names (UC-02 2a)."

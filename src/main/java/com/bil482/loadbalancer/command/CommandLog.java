@@ -8,6 +8,10 @@ import java.util.Objects;
 /**
  * Ordered record of every command executed in a run, with its simulation time and result
  * (SRS UC-02 step 6). Tests and the demo read it to check what happened and when.
+ *
+ * <p><b>Design pattern: Command</b> (supporting class); see {@link Command} for the
+ * pattern description. Because every operation is a command object, one log covers all
+ * of them; this is where the Command metric (1 entry per executed command) is counted.
  */
 public final class CommandLog {
 

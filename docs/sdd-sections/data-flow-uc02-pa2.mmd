@@ -1,0 +1,23 @@
+flowchart TB
+  OP[Operator or demo configuration]
+  CMD["SwitchStrategyCommand<br/>resolve name and create strategy"]
+  FACTORY["StrategyType<br/>validate name and create instance"]
+  LB["LoadBalancer<br/>replace active strategy"]
+  BUS["EventBus<br/>StrategyChangedEvent"]
+  LOG[("CommandLog<br/>ordered APPLIED or REJECTED entries")]
+  CLIENT["WorkloadGenerator<br/>Request via RequestHandler"]
+  ROUTE["Active LoadBalancingStrategy<br/>select backend"]
+  BACK["BackendServer<br/>queue and serve Request"]
+  OUT["ResponseCallback<br/>final Response"]
+  COMPLETE["EventBus<br/>RequestCompletedEvent"]
+  OP -->|"name and scheduled time"| CMD
+  CMD -->|"requested name"| FACTORY
+  FACTORY -->|"fresh strategy"| LB
+  FACTORY -->|"invalid name and valid names; no swap"| LOG
+  LB -->|"time and old/new names"| BUS
+  BUS -->|"normal return to SimulationContext"| LOG
+  CLIENT -->|"new Request"| ROUTE
+  LB -.->|"active strategy reference"| ROUTE
+  ROUTE -->|"chosen backend"| BACK
+  BACK -->|"Response through LoadBalancer"| COMPLETE
+  COMPLETE -->|"after synchronous publication"| OUT

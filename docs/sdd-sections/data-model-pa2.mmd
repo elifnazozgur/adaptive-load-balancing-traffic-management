@@ -1,0 +1,39 @@
+classDiagram
+  class Request {
+    <<record>>
+    String id
+    double arrivalTime
+    int attempt
+    double cost
+    Request nextAttempt()
+  }
+  class Response {
+    <<record>>
+    Request request
+    Outcome outcome
+    String servedBy
+    double completionTime
+    double latency()
+  }
+  class ServerConfig {
+    <<record>>
+    String id
+    int capacity
+    int weight
+  }
+  class CommandLog {
+    void applied(double time, String description)
+    void rejected(double time, String description, String reason)
+    List~Entry~ entries()
+  }
+  class Entry {
+    <<record>>
+    double time
+    String description
+    Result result
+    String reason
+  }
+  Response --> "1" Request : original request
+  CommandLog "1" *-- "0..*" Entry : execution order
+  note for Response "Outcome is a value; servedBy may be null for an unserved failure"
+  note for Entry "Result is APPLIED or REJECTED; reason is present only for REJECTED"

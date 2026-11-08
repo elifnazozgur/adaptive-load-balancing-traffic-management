@@ -7,7 +7,7 @@ package com.bil482.loadbalancer.health;
  * compiler (ADR-05). PA2 contains only the events that UC-02 needs; HealthEvent is
  * added with UC-03.
  */
-public sealed interface SystemEvent permits StrategyChangedEvent {
+public sealed interface SystemEvent permits StrategyChangedEvent, RequestCompletedEvent {
 
     /**
      * Simulation time at which the event happened, in seconds of the virtual clock.

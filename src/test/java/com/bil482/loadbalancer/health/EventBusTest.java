@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.bil482.loadbalancer.core.Outcome;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -29,6 +30,19 @@ class EventBusTest {
 
         // The list is complete right after publish returns, so delivery is synchronous.
         assertEquals(List.of("first", "second", "third"), calls);
+    }
+
+    @Test
+    void deliversOnlyToSubscribersOfTheEventsType() {
+        bus.subscribe(StrategyChangedEvent.class, e -> calls.add("switch"));
+        bus.subscribe(RequestCompletedEvent.class, e -> calls.add("completed"));
+
+        bus.publish(new RequestCompletedEvent(31.0, "S1", 0.5, Outcome.SUCCESS));
+        assertEquals(List.of("completed"), calls);
+
+        calls.clear();
+        bus.publish(SWITCH);
+        assertEquals(List.of("switch"), calls);
     }
 
     @Test

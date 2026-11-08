@@ -7,7 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.bil482.loadbalancer.core.Request;
 import com.bil482.loadbalancer.server.Backend;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class WeightedRoundRobinStrategyTest {
@@ -52,6 +54,38 @@ class WeightedRoundRobinStrategyTest {
     @Test
     void singleCandidateIsAlwaysChosen() {
         assertEquals(List.of("A", "A", "A"), choose(3, List.of(new TestBackend("A", 4, 1, 0))));
+    }
+
+    @Test
+    void sharesMatchTheWeightsWithinOnePercent() {
+        // AT-02 (WRR): over 10,000 requests each share is within ±1 % of its weight share.
+        List<Backend> backends = List.of(
+                new TestBackend("S1", 5, 1, 0), new TestBackend("S2", 3, 1, 0),
+                new TestBackend("S3", 1, 1, 0), new TestBackend("S4", 1, 1, 0));
+        int requests = 10_000;
+        Map<String, Integer> counts = new HashMap<>();
+        for (String id : choose(requests, backends)) {
+            counts.merge(id, 1, Integer::sum);
+        }
+        int totalWeight = backends.stream().mapToInt(Backend::weight).sum();
+        for (Backend backend : backends) {
+            double share = counts.getOrDefault(backend.id(), 0) / (double) requests;
+            double expected = backend.weight() / (double) totalWeight;
+            assertTrue(Math.abs(share - expected) <= 0.01,
+                    backend.id() + " share " + share + ", expected " + expected);
+        }
+    }
+
+    @Test
+    void followsAChangedCandidateList() {
+        choose(3, FIVE_ONE_ONE);
+        List<Backend> withoutB = List.of(FIVE_ONE_ONE.get(0), FIVE_ONE_ONE.get(2));
+
+        List<String> chosen = choose(600, withoutB);
+
+        assertTrue(!chosen.contains("B"));
+        long countA = chosen.stream().filter("A"::equals).count();
+        assertEquals(500, countA, 1);
     }
 
     @Test

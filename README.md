@@ -6,6 +6,60 @@ Course project for **BIL 482/582 Design Patterns**, TOBB ETÜ, Fall 2026.
 
 > **Status:** Assignment 1 (documentation) submitted. Assignment 2 is in progress: UC-02 Switch Load-Balancing Strategy at Runtime, with its patterns and the Software Design Document.
 
+## PA2 demonstration
+
+PA2 implements **UC-02 Switch Load-Balancing Strategy at Runtime**. The demo starts with Round Robin, schedules a switch to Adaptive at simulation time 30 seconds, and completes every request. Requests already in flight keep their selected backend.
+
+| Pattern | Role in the demonstration |
+|---|---|
+| Strategy | The load balancer delegates each routing decision to its active algorithm. |
+| Factory Method | `StrategyType` validates the strategy name and creates a fresh instance. |
+| Command | `SwitchStrategyCommand` runs on the simulation timeline; `SimulationContext` records its result. |
+| Observer | The event bus delivers strategy changes and request completions; Adaptive learns from successful completions. |
+| Proxy | The load balancer exposes the same `RequestHandler` boundary as the simulated backends. |
+
+All backends are healthy in PA2. Health monitoring, circuit breakers, fault injection, the experiment CLI and CSV export belong to later use cases.
+
+### Build and run
+
+Install **JDK 17 or newer** and **Apache Maven 3**, then run these commands from the repository root:
+
+```sh
+mvn clean verify
+java -jar target/adaptive-load-balancer.jar
+```
+
+The JAR runs the demo without arguments. It has no runtime dependencies beyond Java SE and needs no database or server. GitHub Actions checks the build on Linux and Windows with Java 17 and 21.
+
+The fixed run uses seed 42, 1,000 requests, a Poisson arrival rate of 20 requests/second, and backend capacities 200, 100 and 50 requests/second with weights 4, 2 and 1. The parameters and fresh component wiring are in [Uc02Demo.java](src/main/java/com/bil482/loadbalancer/Uc02Demo.java). The arrival, request-cost and routing streams are independent.
+
+Expected output:
+
+```text
+UC-02 runtime strategy switch demo
+Seed: 42 | requests: 1000 | switch: 30.000 s
+30.000 s: switch strategy ROUND_ROBIN -> ADAPTIVE [APPLIED]
+Completed: 1000 | succeeded: 1000 | failed: 0
+After switch: 427 requests, 427 routed by ADAPTIVE
+Successful completions by backend: {S1=618, S2=191, S3=191}
+Last completion: 51.478 s | final strategy: ADAPTIVE
+```
+
+### Tests and coverage
+
+```sh
+mvn test
+mvn verify
+```
+
+`mvn test` runs the unit and acceptance tests. `mvn verify` also packages the JAR and writes the JaCoCo report to `target/site/jacoco/index.html`. Acceptance tests use their AT identifiers in the class name. PA2 checks strategy correctness, invalid-name handling and runtime switching; the CLI exit-code part of AT-06 remains outside this delivery.
+
+### Design document and contributions
+
+The assembled Software Design Document is delivered as `docs/SoftwareDesignDocument.docx` and `docs/SoftwareDesignDocument.pdf`. Its first pages contain the authorship list and the document-specific task matrix. The source sections and editable diagram sources are in [docs/sdd-sections/](docs/sdd-sections/).
+
+The repository-wide PA2 contribution matrix is `docs/TASK_MATRIX.md` (#34). It records the code, tests, documentation and review work separately from the document-specific matrix.
+
 ## Research question
 
 How do different load-balancing strategies and architectural patterns affect latency, throughput, scalability and fault tolerance under varying workloads?

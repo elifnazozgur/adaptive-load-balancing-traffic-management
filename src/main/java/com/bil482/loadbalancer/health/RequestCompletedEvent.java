@@ -6,6 +6,7 @@ import java.util.Objects;
 /**
  * Published by the load balancer when a request it routed has its final response.
  * The adaptive strategy uses it for its latency estimates (SRS UC-02 step 3, §5.5.1).
+ * Observer notification; see {@link EventBus}.
  *
  * <p>The backend id follows the rule of {@code Response.servedBy()}: it is required for
  * {@link Outcome#SUCCESS} and may be {@code null} when no backend served the request,

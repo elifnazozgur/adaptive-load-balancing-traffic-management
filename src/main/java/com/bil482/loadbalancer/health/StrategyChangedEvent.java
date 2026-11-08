@@ -4,6 +4,7 @@ import java.util.Objects;
 
 /**
  * Published by the load balancer when its active strategy is replaced (SRS UC-02 step 5).
+ * Observer notification; see {@link EventBus}.
  *
  * <p>The strategies are carried by name, for example {@code "ROUND_ROBIN"}, taken from
  * {@code StrategyType.name()}. Carrying the strategy objects would make this package

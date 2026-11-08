@@ -7,11 +7,17 @@ import com.bil482.loadbalancer.core.RequestHandler;
  * Strategies inspect properties; the load balancer forwards requests through the
  * inherited {@link RequestHandler} contract (ADR-03).
  *
- * <p><b>Design pattern: Proxy (Subject role).</b> Its intent is to give a real server
- * and its later protection proxy the same request interface. Fault tolerance must
- * be introduced without coupling routing callers to a concrete server. Keeping
- * this boundary stable lets a proxy wrap a server with zero request-caller changes
- * (ADR-03 and SAO Figure 8.1). The circuit-breaker proxy is a later use case.</p>
+ * <p><b>Design pattern: Proxy</b> (role: Subject).
+ * <ul>
+ *   <li><b>Intent:</b> give a real server and its later protection proxy the same
+ *       request interface.</li>
+ *   <li><b>Motivation:</b> fault tolerance must be introduced without coupling routing
+ *       callers to a concrete server (ADR-03, SAO Figure 8.1).</li>
+ *   <li><b>Improvement:</b> the load balancer and the strategies depend only on this
+ *       interface, so a proxy can wrap a server later.</li>
+ *   <li><b>Metric:</b> adding the circuit-breaker proxy (UC-03, after PA2) needs 0 changes
+ *       in request callers.</li>
+ * </ul>
  */
 public interface Backend extends RequestHandler {
 

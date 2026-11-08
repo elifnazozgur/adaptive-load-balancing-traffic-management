@@ -24,6 +24,10 @@ import java.util.Optional;
  * for the intent, motivation, improvement and metric of the pattern. The load balancer
  * holds one strategy reference and never checks which algorithm it is.
  *
+ * <p><b>Design pattern: Observer</b> (role: publisher); see {@link EventBus}. The load
+ * balancer publishes RequestCompletedEvent and StrategyChangedEvent without knowing who
+ * listens, so the adaptive strategy and later the metrics collector need no change here.
+ *
  * <p>It is also the {@link RequestHandler} that clients call (ADR-03). In PA2 all backends
  * are HEALTHY, so the candidate list is always the whole registry.
  */

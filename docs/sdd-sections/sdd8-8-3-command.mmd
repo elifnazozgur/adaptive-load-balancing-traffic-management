@@ -1,0 +1,43 @@
+classDiagram
+  direction LR
+  class Command {
+    <<interface · Command>>
+    +execute(SimulationContext) void
+    +description() String
+  }
+  class SwitchStrategyCommand {
+    <<ConcreteCommand>>
+    -strategy name
+    +execute(SimulationContext) void
+  }
+  class ScheduledCommand {
+    <<record>>
+    time
+    command : Command
+  }
+  class EventScheduler {
+    +schedule(double, Runnable) void
+  }
+  class SimulationContext {
+    gives access to the receivers
+  }
+  class LoadBalancer {
+    <<Receiver>>
+    +setStrategy(LoadBalancingStrategy) void
+  }
+  class CommandLog {
+    time, old strategy, new strategy
+  }
+  class UC02RunWiring {
+    <<Invoker>>
+    replaces ScenarioRunner in PA2
+  }
+  Command <|.. SwitchStrategyCommand
+  ScheduledCommand o--> Command
+  UC02RunWiring ..> ScheduledCommand : creates at time t
+  UC02RunWiring ..> EventScheduler : schedules at t
+  UC02RunWiring ..> Command : execute(context) when the event fires
+  SwitchStrategyCommand ..> SimulationContext
+  SimulationContext --> LoadBalancer
+  SimulationContext --> CommandLog
+  SwitchStrategyCommand ..> StrategyType : fromName, create

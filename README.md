@@ -4,7 +4,7 @@ A Java simulation framework for studying how a load balancer behaves in front of
 
 Course project for **BIL 482/582 Design Patterns**, TOBB ETÜ, Fall 2026.
 
-> **Status:** Assignment 1 (documentation) submitted. Implementation starts in phase P1.
+> **Status:** Assignment 1 (documentation) submitted. Assignment 2 is in progress: UC-02 Switch Load-Balancing Strategy at Runtime, with its patterns and the Software Design Document.
 
 ## Research question
 
@@ -55,6 +55,60 @@ The system is a layered modular monolith with an internal publish/subscribe even
 
 See the Software Architecture Overview for details and the architecture decision records.
 
+## Repository layout
+
+```
+docs/
+├── SoftwareDesignDocument.docx   # PA2 Software Design Document (Word)
+├── SoftwareDesignDocument.pdf    # PA2 Software Design Document (PDF)
+├── TASK_MATRIX.md                # who did what in PA2
+├── sdd-sections/                 # SDD sections before assembly
+└── assignment-1/                 # the five Assignment 1 documents
+src/                              # Maven layout (main and test)
+results/                          # experiment output (CSV)
+```
+
+## Conventions (PA2)
+
+**Branches, commits and pull requests**
+
+- Branch: `<issue no>-<short-name>`, e.g. `12-wrr-strategy`.
+- Commit message: `#12 Add WRR strategy`.
+- PR description: `Closes #12`.
+- `main` is protected: a pull request needs 1 approving review from a teammate before it is merged.
+
+**Tests**
+
+- Acceptance tests carry the AT ID in their name, e.g. `AT05RuntimeStrategySwitchTest`.
+- Unit tests keep their normal name, e.g. `WeightedRoundRobinStrategyTest`.
+
+**Traceability comments**
+
+- Use `// UC-02 step 4` style comments only where that step happens in the code.
+
+**Pattern comments**
+
+Every class that plays a role in a design pattern has a comment with the pattern name, its intent, the motivation, how it improves the code, and a metric that can be counted in PA2:
+
+| Pattern | Metric |
+|---|---|
+| Strategy | A new strategy changes at most 2 files (NFR-M1). |
+| Factory Method | A new strategy is 1 enum constant, and 100 % of unknown names are rejected (AT-06). |
+| Command | Every switch produces 1 log entry, and 100 % of requests after t use the new strategy (AT-05). |
+| Observer | A new listener subscribes with 0 changes to the publisher, and events reach listeners synchronously in subscription order (SRS PF-6, `EventBusTest`). |
+
+Example:
+
+```java
+/**
+ * Pattern: Strategy (ConcreteStrategy)
+ * Intent: ...
+ * Motivation: ...
+ * Improvement: ...
+ * Metric: ...
+ */
+```
+
 ## Technology
 
 Java 17+, Maven, JUnit 5, JaCoCo, JMH, and GitHub Actions.
@@ -63,11 +117,11 @@ Java 17+, Maven, JUnit 5, JaCoCo, JMH, and GitHub Actions.
 
 | Document | File |
 |---|---|
-| Project Definition Document | [01-Project-Definition-Document.docx](documents/assignment-1/01-Project-Definition-Document.docx) |
-| Project Plan Document | [02-Project-Plan-Document.docx](documents/assignment-1/02-Project-Plan-Document.docx) |
-| Software Requirements Specification | [03-Software-Requirements-Specification.docx](documents/assignment-1/03-Software-Requirements-Specification.docx) |
-| Software Architecture Overview | [04-Software-Architecture-Overview.docx](documents/assignment-1/04-Software-Architecture-Overview.docx) |
-| Pattern–Use Case Mapping | [05-Pattern-Use-Case-Mapping.docx](documents/assignment-1/05-Pattern-Use-Case-Mapping.docx) |
+| Project Definition Document | [01-Project-Definition-Document.docx](docs/assignment-1/01-Project-Definition-Document.docx) |
+| Project Plan Document | [02-Project-Plan-Document.docx](docs/assignment-1/02-Project-Plan-Document.docx) |
+| Software Requirements Specification | [03-Software-Requirements-Specification.docx](docs/assignment-1/03-Software-Requirements-Specification.docx) |
+| Software Architecture Overview | [04-Software-Architecture-Overview.docx](docs/assignment-1/04-Software-Architecture-Overview.docx) |
+| Pattern–Use Case Mapping | [05-Pattern-Use-Case-Mapping.docx](docs/assignment-1/05-Pattern-Use-Case-Mapping.docx) |
 
 ## Timeline
 

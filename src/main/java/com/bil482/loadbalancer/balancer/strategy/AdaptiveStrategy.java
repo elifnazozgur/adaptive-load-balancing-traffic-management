@@ -23,6 +23,9 @@ import java.util.Optional;
  * 1 ÷ capacity (mean request cost 1, SRS CO-7). On a tie, the first candidate in the list wins.
  *
  * <p><b>Design pattern: Strategy</b> (role: ConcreteStrategy); see {@link LoadBalancingStrategy}.
+ * <ul>
+ *   <li><b>Metric:</b> the backend with the lowest score is always chosen (AT-02, Adaptive).</li>
+ * </ul>
  *
  * <p><b>Design pattern: Observer</b> (role: ConcreteObserver); see
  * {@link com.bil482.loadbalancer.health.EventBus}. The strategy learns latencies from

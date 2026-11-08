@@ -1,18 +1,18 @@
 flowchart TB
-  C1["«component»<br/><b>C1 Experiment Control</b><br/>packages: command, App<br/>──────────<br/>provides: Command, CommandLog"]
+  C1["«component»<br/><b>C1 Experiment Control</b><br/>packages: command, App<br/>──────────<br/>provides: Command, SimulationContext,<br/>CommandLog"]
   C2["«component»<br/><b>C2 Traffic Management</b><br/>packages: balancer, balancer.strategy<br/>──────────<br/>provides: RequestHandler (LoadBalancer),<br/>setStrategy, LoadBalancingStrategy, StrategyType"]
-  C6["«component»<br/><b>C6 Simulation Engine</b><br/>package: engine<br/>──────────<br/>provides: SimulationClock, EventScheduler,<br/>WorkloadGenerator"]
+  C6["«component»<br/><b>C6 Simulation Engine</b><br/>package: engine<br/>──────────<br/>provides: EventScheduler (implements<br/>SimulationScheduler), WorkloadGenerator"]
   C3["«component»<br/><b>C3 Backend Cluster</b><br/>package: server<br/>──────────<br/>provides: Backend, ServerRegistry"]
   C4["«component»<br/><b>C4 Health Monitoring</b><br/>package: health<br/>──────────<br/>provides: EventBus, EventListener,<br/>SystemEvent"]
-  CORE[["<b>core</b> (shared types, used by every component)<br/>Request, Response, Outcome, RequestHandler, ResponseCallback"]]
+  CORE[["<b>core</b> (shared types, used by every component)<br/>Request, Response, Outcome, RequestHandler,<br/>ResponseCallback, SimulationScheduler"]]
 
   C1 -->|"StrategyType, setStrategy"| C2
   C1 -->|"EventScheduler, WorkloadGenerator"| C6
   C6 -->|"RequestHandler (core)"| C2
-  C2 -->|"Backend"| C3
+  C2 -->|"Backend, ServerRegistry"| C3
   C2 -->|"EventBus"| C4
-  C2 -->|"SimulationClock"| C6
-  C3 -->|"EventScheduler"| C6
+  C2 -->|"SimulationScheduler (core)"| C6
+  C3 -->|"SimulationScheduler (core)"| C6
 
   classDef shared fill:#f4f4f4,stroke:#888,color:#333
   class CORE shared

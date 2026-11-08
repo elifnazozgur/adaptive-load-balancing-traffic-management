@@ -39,4 +39,40 @@ public final class SimulationContext {
     public CommandLog commandLog() {
         return commandLog;
     }
+
+    /**
+     * Schedules the command to run at its time on the simulation thread. When it runs:
+     * <ul>
+     *   <li>if {@code execute} returns normally, the command is logged as applied;</li>
+     *   <li>if it throws {@link IllegalArgumentException} (invalid arguments, for example an
+     *       unknown strategy name), nothing is changed, the command is logged as rejected
+     *       with the exception message, and the simulation continues (UC-02 2a);</li>
+     *   <li>any other exception is a programming error and reaches the caller of the
+     *       scheduler.</li>
+     * </ul>
+     * In the first two cases the command produces exactly one log entry.
+     *
+     * @param scheduled the command and its time
+     * @throws IllegalArgumentException if the time is earlier than the current time
+     */
+    public void schedule(ScheduledCommand scheduled) {
+        Objects.requireNonNull(scheduled, "scheduled");
+        scheduler.schedule(scheduled.time(), () -> run(scheduled.command()));
+    }
+
+    private void run(Command command) {
+        // UC-02 step 6: every executed command is recorded with its simulation time.
+        try {
+            command.execute(this);
+        } catch (IllegalArgumentException invalid) {
+            commandLog.rejected(now(), command.description(), reasonOf(invalid));
+            return;
+        }
+        commandLog.applied(now(), command.description());
+    }
+
+    private static String reasonOf(IllegalArgumentException invalid) {
+        String message = invalid.getMessage();
+        return message == null || message.isBlank() ? invalid.getClass().getSimpleName() : message;
+    }
 }

@@ -1,5 +1,7 @@
 package com.bil482.loadbalancer.command;
 
+import com.bil482.loadbalancer.balancer.LoadBalancer;
+import com.bil482.loadbalancer.balancer.strategy.StrategyDependencies;
 import com.bil482.loadbalancer.core.SimulationScheduler;
 import java.util.Objects;
 
@@ -8,22 +10,31 @@ import java.util.Objects;
  * and the CommandLog. One context belongs to one simulation run.
  *
  * <p><b>Design pattern: Command</b> (role: Invoker); see {@link Command} for the pattern
- * description. The receivers are added as the use cases need them; UC-02 adds the load
- * balancer (#22).
+ * description. The receivers are added as the use cases need them; UC-02 needs the load
+ * balancer and the collaborators that new strategies are created with.
  */
 public final class SimulationContext {
 
     private final SimulationScheduler scheduler;
     private final CommandLog commandLog;
+    private final LoadBalancer loadBalancer;
+    private final StrategyDependencies strategyDependencies;
 
     /**
-     * @param scheduler  the scheduler of this run; gives the current time and runs commands
-     * @param commandLog the log that records every executed command
+     * @param scheduler            the scheduler of this run; gives the current time and runs
+     *                             commands
+     * @param commandLog           the log that records every executed command
+     * @param loadBalancer         the load balancer of this run, the receiver of strategy
+     *                             switches
+     * @param strategyDependencies the collaborators new strategies are created with
      * @throws NullPointerException if an argument is {@code null}
      */
-    public SimulationContext(SimulationScheduler scheduler, CommandLog commandLog) {
+    public SimulationContext(SimulationScheduler scheduler, CommandLog commandLog,
+                             LoadBalancer loadBalancer, StrategyDependencies strategyDependencies) {
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
         this.commandLog = Objects.requireNonNull(commandLog, "commandLog");
+        this.loadBalancer = Objects.requireNonNull(loadBalancer, "loadBalancer");
+        this.strategyDependencies = Objects.requireNonNull(strategyDependencies, "strategyDependencies");
     }
 
     /**
@@ -38,6 +49,20 @@ public final class SimulationContext {
      */
     public CommandLog commandLog() {
         return commandLog;
+    }
+
+    /**
+     * @return the load balancer of this run
+     */
+    public LoadBalancer loadBalancer() {
+        return loadBalancer;
+    }
+
+    /**
+     * @return the collaborators that StrategyType uses to create a new strategy
+     */
+    public StrategyDependencies strategyDependencies() {
+        return strategyDependencies;
     }
 
     /**

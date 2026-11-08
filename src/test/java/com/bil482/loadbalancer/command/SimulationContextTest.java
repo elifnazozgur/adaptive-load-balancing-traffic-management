@@ -6,19 +6,32 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.bil482.loadbalancer.balancer.LoadBalancer;
+import com.bil482.loadbalancer.balancer.strategy.RoundRobinStrategy;
+import com.bil482.loadbalancer.balancer.strategy.StrategyDependencies;
 import com.bil482.loadbalancer.command.CommandLog.Entry;
 import com.bil482.loadbalancer.command.CommandLog.Result;
 import com.bil482.loadbalancer.engine.EventScheduler;
 import com.bil482.loadbalancer.engine.SimulationClock;
+import com.bil482.loadbalancer.health.EventBus;
+import com.bil482.loadbalancer.server.BackendServer;
+import com.bil482.loadbalancer.server.ServerConfig;
+import com.bil482.loadbalancer.server.ServerRegistry;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.SplittableRandom;
 import org.junit.jupiter.api.Test;
 
 class SimulationContextTest {
 
     private final EventScheduler scheduler = new EventScheduler(new SimulationClock());
     private final CommandLog log = new CommandLog();
-    private final SimulationContext context = new SimulationContext(scheduler, log);
+    private final EventBus bus = new EventBus();
+    private final LoadBalancer loadBalancer = new LoadBalancer(
+            new ServerRegistry(List.of(new BackendServer(new ServerConfig("s1", 10, 1), scheduler))),
+            new RoundRobinStrategy(), bus, scheduler);
+    private final StrategyDependencies dependencies = new StrategyDependencies(new SplittableRandom(1), bus);
+    private final SimulationContext context = new SimulationContext(scheduler, log, loadBalancer, dependencies);
 
     @Test
     void givesTheCurrentSimulationTime() {
@@ -33,9 +46,21 @@ class SimulationContextTest {
     }
 
     @Test
+    void givesTheLoadBalancerAndTheStrategyDependencies() {
+        assertSame(loadBalancer, context.loadBalancer());
+        assertSame(dependencies, context.strategyDependencies());
+    }
+
+    @Test
     void rejectsNullArguments() {
-        assertThrows(NullPointerException.class, () -> new SimulationContext(null, log));
-        assertThrows(NullPointerException.class, () -> new SimulationContext(scheduler, null));
+        assertThrows(NullPointerException.class,
+                () -> new SimulationContext(null, log, loadBalancer, dependencies));
+        assertThrows(NullPointerException.class,
+                () -> new SimulationContext(scheduler, null, loadBalancer, dependencies));
+        assertThrows(NullPointerException.class,
+                () -> new SimulationContext(scheduler, log, null, dependencies));
+        assertThrows(NullPointerException.class,
+                () -> new SimulationContext(scheduler, log, loadBalancer, null));
     }
 
     /** Test command that records when it ran and can fail on purpose. */

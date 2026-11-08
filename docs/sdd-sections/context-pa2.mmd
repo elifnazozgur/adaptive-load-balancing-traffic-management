@@ -1,0 +1,22 @@
+flowchart LR
+  OP["Operator or Experimenter<br/>starts a simulation"]
+  subgraph SF["Simulation Framework"]
+    W["Simulation bootstrap<br/>run configuration"]
+    T["Virtual clock and scheduler<br/>one simulation event loop"]
+    C["Simulated Client<br/>WorkloadGenerator"]
+    subgraph LB["Load Balancer under Study"]
+      S["Active strategy<br/>five interchangeable choices"]
+    end
+    B["Simulated Backends"]
+    R["Observable results:<br/>responses, in-memory command log,<br/>console summary"]
+    W -->|"configure and schedule"| T
+    T -.->|"arrivals"| C
+    T -.->|"switch"| S
+    T -.->|"service"| B
+    C -->|"request via RequestHandler"| S
+    S -->|"dispatch"| B
+    B -->|"completion callback"| S
+    S -->|"final response"| C
+    S --- R
+  end
+  OP --> W

@@ -1,7 +1,7 @@
 flowchart LR
-  OP["Operator or Experimenter<br/>starts no-argument demo"]
+  OP["Operator or Experimenter<br/>starts a simulation"]
   subgraph SF["Simulation Framework"]
-    W["Demo run wiring<br/>preset configuration"]
+    W["Simulation bootstrap<br/>run configuration"]
     T["Virtual clock and scheduler<br/>one simulation event loop"]
     C["Simulated Client<br/>WorkloadGenerator"]
     subgraph LB["Load Balancer under Study"]

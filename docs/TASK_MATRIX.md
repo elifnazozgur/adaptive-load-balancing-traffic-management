@@ -57,8 +57,8 @@ Every pull request was reviewed and approved by another member before it was mer
 | #8 | PA2 conventions, folder structure, branch protection | Elif Naz Özgür | #39 | Merged |
 | — | SRS update: use case numbering (UC-05) and timeline | Umut Başer | #47 | Merged |
 | #33 | README for PA2 | Umut Başer | #68 | Merged |
-| #34 | This task matrix | Elif Naz Özgür | #61 | In review |
-| #37 | Final PA2 review: requirements and traceability | Alime Feyza Şahin | | Open |
+| #34 | This task matrix | Elif Naz Özgür | #61 | Merged |
+| #37 | Final PA2 review: requirements and traceability | Alime Feyza Şahin | #71 | Merged |
 
 ## Load per member
 

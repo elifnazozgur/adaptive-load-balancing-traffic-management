@@ -1,0 +1,33 @@
+classDiagram
+  direction LR
+  class RequestHandler {
+    <<interface>>
+    +handle(Request, ResponseCallback) void
+  }
+  class LoadBalancer {
+    <<Context>>
+    -strategy : LoadBalancingStrategy
+    +handle(Request, ResponseCallback) void
+    +setStrategy(LoadBalancingStrategy) void
+  }
+  class LoadBalancingStrategy {
+    <<interface · Strategy>>
+    +select(Request, List~Backend~) Optional~Backend~
+    +name() String
+  }
+  class RoundRobinStrategy
+  class WeightedRoundRobinStrategy
+  class LeastConnectionsStrategy
+  class RandomStrategy
+  class AdaptiveStrategy
+  class EventListener~E~ {
+    <<interface>>
+  }
+  RequestHandler <|.. LoadBalancer
+  LoadBalancer o--> "1" LoadBalancingStrategy : active strategy
+  LoadBalancingStrategy <|.. RoundRobinStrategy
+  LoadBalancingStrategy <|.. WeightedRoundRobinStrategy
+  LoadBalancingStrategy <|.. LeastConnectionsStrategy
+  LoadBalancingStrategy <|.. RandomStrategy
+  LoadBalancingStrategy <|.. AdaptiveStrategy
+  EventListener <|.. AdaptiveStrategy : RequestCompletedEvent

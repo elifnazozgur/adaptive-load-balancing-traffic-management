@@ -1,0 +1,29 @@
+sequenceDiagram
+  participant ES as UC-02 run wiring<br/>(Invoker, via EventScheduler)
+  participant C as SwitchStrategyCommand<br/>(Command)
+  participant ST as StrategyType<br/>(Factory Method)
+  participant LB as LoadBalancer<br/>(Strategy context)
+  participant EB as EventBus
+  participant LOG as CommandLog
+  participant WG as WorkloadGenerator
+
+  Note over ES,ST: UC-02 step 1: the command fires at simulation time t
+  ES->>C: execute(context)
+  C->>ST: fromName(name)
+  alt 2a: unknown name
+    ST-->>C: IllegalArgumentException (lists the 5 valid names)
+    Note over C,LB: the active strategy is unchanged
+  else name resolved (step 2)
+    ST-->>C: StrategyType
+    C->>ST: create(dependencies)
+    Note right of ST: step 3: new strategy built<br/>AdaptiveStrategy subscribes to RequestCompletedEvent
+    ST-->>C: new LoadBalancingStrategy
+    C->>LB: setStrategy(newStrategy)
+    LB->>EB: unsubscribe old strategy (step 3)
+    Note over LB: step 4: active strategy replaced<br/>3a: same type → fresh instance, state reset
+    LB->>EB: publish(StrategyChangedEvent) (step 5)
+    C->>LOG: record t, old, new (step 6)
+  end
+  Note over WG,LB: step 7: every request arriving after t
+  WG->>LB: handle(request, callback)
+  LB->>LB: newStrategy.select(request, candidates)

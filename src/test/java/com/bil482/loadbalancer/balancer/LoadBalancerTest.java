@@ -13,7 +13,9 @@ import com.bil482.loadbalancer.core.Response;
 import com.bil482.loadbalancer.engine.EventScheduler;
 import com.bil482.loadbalancer.engine.SimulationClock;
 import com.bil482.loadbalancer.health.EventBus;
+import com.bil482.loadbalancer.health.EventListener;
 import com.bil482.loadbalancer.health.RequestCompletedEvent;
+import com.bil482.loadbalancer.health.StrategyChangedEvent;
 import com.bil482.loadbalancer.server.Backend;
 import com.bil482.loadbalancer.server.BackendServer;
 import com.bil482.loadbalancer.server.ServerConfig;
@@ -118,5 +120,127 @@ class LoadBalancerTest {
         LoadBalancer lb = new LoadBalancer(registry, rr, bus, scheduler);
         assertThrows(NullPointerException.class, () -> lb.handle(null, responses::add));
         assertThrows(NullPointerException.class, () -> lb.handle(request(1), null));
+    }
+
+    /** Always picks the backend with the given id; counts how often it was asked. */
+    private static class FixedStrategy implements LoadBalancingStrategy {
+        private final String target;
+        int calls;
+
+        FixedStrategy(String target) {
+            this.target = target;
+        }
+
+        @Override
+        public Optional<Backend> select(Request request, List<Backend> candidates) {
+            calls++;
+            return candidates.stream().filter(b -> b.id().equals(target)).findFirst();
+        }
+
+        @Override
+        public String name() {
+            return "FIXED_" + target;
+        }
+    }
+
+    /** A strategy that also listens to completions, like the adaptive strategy. */
+    private static final class ListeningStrategy extends FixedStrategy
+            implements EventListener<RequestCompletedEvent> {
+        int received;
+
+        ListeningStrategy(String target) {
+            super(target);
+        }
+
+        @Override
+        public void onEvent(RequestCompletedEvent event) {
+            received++;
+        }
+    }
+
+    @Test
+    void nextRequestUsesTheNewStrategy() {
+        FixedStrategy first = new FixedStrategy("s1");
+        FixedStrategy second = new FixedStrategy("s2");
+        LoadBalancer lb = new LoadBalancer(registry, first, bus, scheduler);
+
+        lb.handle(request(1), responses::add);
+        lb.setStrategy(second);
+        lb.handle(request(2), responses::add);
+        lb.handle(request(3), responses::add);
+        scheduler.runUntil(10.0);
+
+        assertSame(second, lb.strategy());
+        assertEquals(1, first.calls, "the old strategy decides nothing after the switch");
+        assertEquals(2, second.calls);
+        assertEquals(List.of("s1", "s2", "s2"),
+                responses.stream().map(Response::servedBy).sorted().toList());
+    }
+
+    @Test
+    void inFlightRequestsKeepTheirBackendAndAreNotLost() {
+        LoadBalancer lb = new LoadBalancer(registry, new FixedStrategy("s1"), bus, scheduler);
+        lb.handle(request(1), responses::add);
+        lb.handle(request(2), responses::add); // waits in the queue of s1
+
+        lb.setStrategy(new FixedStrategy("s3"));
+        scheduler.runUntil(10.0);
+
+        assertEquals(2, responses.size());
+        responses.forEach(r -> {
+            assertEquals("s1", r.servedBy());
+            assertEquals(Outcome.SUCCESS, r.outcome());
+        });
+    }
+
+    @Test
+    void publishesStrategyChangedEventWithTimeAndNames() {
+        List<StrategyChangedEvent> changes = new ArrayList<>();
+        bus.subscribe(StrategyChangedEvent.class, changes::add);
+        LoadBalancer lb = new LoadBalancer(registry, new RoundRobinStrategy(), bus, scheduler);
+
+        scheduler.schedule(30.0, () -> lb.setStrategy(new FixedStrategy("s2")));
+        scheduler.runUntil(60.0);
+
+        assertEquals(List.of(new StrategyChangedEvent(30.0, "ROUND_ROBIN", "FIXED_s2")), changes);
+    }
+
+    @Test
+    void sameStrategyAgainIsAcceptedAndStartsFresh() {
+        List<StrategyChangedEvent> changes = new ArrayList<>();
+        bus.subscribe(StrategyChangedEvent.class, changes::add);
+        LoadBalancer lb = new LoadBalancer(registry, new RoundRobinStrategy(), bus, scheduler);
+        lb.handle(request(1), responses::add); // the old instance has moved on to s2
+
+        lb.setStrategy(new RoundRobinStrategy());
+        lb.handle(request(2), responses::add);
+        scheduler.runUntil(10.0);
+
+        assertEquals(List.of(new StrategyChangedEvent(0.0, "ROUND_ROBIN", "ROUND_ROBIN")), changes);
+        assertEquals(List.of("s1", "s1"), responses.stream().map(Response::servedBy).toList(),
+                "the new instance starts again at the first backend");
+    }
+
+    @Test
+    void replacedListeningStrategyIsUnsubscribed() {
+        ListeningStrategy old = new ListeningStrategy("s1");
+        bus.subscribe(RequestCompletedEvent.class, old);
+        LoadBalancer lb = new LoadBalancer(registry, old, bus, scheduler);
+        lb.handle(request(1), responses::add);
+        scheduler.runUntil(1.0);
+        assertEquals(1, old.received);
+
+        lb.setStrategy(new FixedStrategy("s2"));
+        lb.handle(request(2), responses::add);
+        scheduler.runUntil(2.0);
+
+        assertEquals(1, old.received, "the replaced strategy gets no more events");
+        assertEquals(2, events.size(), "other listeners still get every completion");
+    }
+
+    @Test
+    void setStrategyRejectsNull() {
+        LoadBalancer lb = new LoadBalancer(registry, new RoundRobinStrategy(), bus, scheduler);
+        assertThrows(NullPointerException.class, () -> lb.setStrategy(null));
     }
 }

@@ -8,7 +8,9 @@ import com.bil482.loadbalancer.core.Response;
 import com.bil482.loadbalancer.core.ResponseCallback;
 import com.bil482.loadbalancer.core.SimulationScheduler;
 import com.bil482.loadbalancer.health.EventBus;
+import com.bil482.loadbalancer.health.EventListener;
 import com.bil482.loadbalancer.health.RequestCompletedEvent;
+import com.bil482.loadbalancer.health.StrategyChangedEvent;
 import com.bil482.loadbalancer.server.Backend;
 import com.bil482.loadbalancer.server.ServerRegistry;
 import java.util.List;
@@ -69,6 +71,39 @@ public final class LoadBalancer implements RequestHandler {
         }
         // The chosen backend is fixed for this request, so a later switch does not move it.
         chosen.get().handle(request, response -> complete(response, callback));
+    }
+
+    /**
+     * Replaces the active strategy at the current simulation time (SRS PF-2).
+     *
+     * <p>The next request uses {@code newStrategy}. Requests already in flight keep the
+     * backend chosen for them, because the choice was made when they arrived. If the
+     * replaced strategy listens to {@link RequestCompletedEvent}s (the adaptive strategy),
+     * it is unsubscribed from the bus. A {@link StrategyChangedEvent} is then published.
+     *
+     * <p>Selecting the same strategy type again is not an error: the caller passes a fresh
+     * instance created by {@code StrategyType}, so the strategy state is reset (UC-02 3a).
+     *
+     * @param newStrategy the strategy to use from now on
+     */
+    public void setStrategy(LoadBalancingStrategy newStrategy) {
+        Objects.requireNonNull(newStrategy, "newStrategy");
+        LoadBalancingStrategy previous = strategy;
+        // UC-02 step 4: from here on every new request is routed by the new strategy.
+        strategy = newStrategy;
+        // UC-02 step 3: the replaced strategy must stop receiving events.
+        if (previous != newStrategy && previous instanceof EventListener<?> listener) {
+            unsubscribeCompletions(listener);
+        }
+        // UC-02 step 5: tell every listener which strategy is now active.
+        bus.publish(new StrategyChangedEvent(scheduler.now(), previous.name(), newStrategy.name()));
+    }
+
+    // Safe: strategies listen only to RequestCompletedEvent (SDD §6.3); unsubscribe compares
+    // listeners by identity and returns false if this one was never subscribed.
+    @SuppressWarnings("unchecked")
+    private void unsubscribeCompletions(EventListener<?> listener) {
+        bus.unsubscribe(RequestCompletedEvent.class, (EventListener<RequestCompletedEvent>) listener);
     }
 
     /** Returns the strategy that routes the next request. */

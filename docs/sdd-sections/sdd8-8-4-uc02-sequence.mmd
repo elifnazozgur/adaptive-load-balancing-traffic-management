@@ -1,5 +1,5 @@
 sequenceDiagram
-  participant ES as UC-02 run wiring<br/>(Invoker, via EventScheduler)
+  participant ES as SimulationContext<br/>(Invoker)
   participant C as SwitchStrategyCommand<br/>(Command)
   participant ST as StrategyType<br/>(Factory Method)
   participant LB as LoadBalancer<br/>(Strategy context)
@@ -12,6 +12,8 @@ sequenceDiagram
   C->>ST: fromName(name)
   alt 2a: unknown name
     ST-->>C: IllegalArgumentException (lists the 5 valid names)
+    C-->>ES: IllegalArgumentException
+    ES->>LOG: rejected(t, description, reason) (2a)
     Note over C,LB: the active strategy is unchanged
   else name resolved (step 2)
     ST-->>C: StrategyType
@@ -22,7 +24,7 @@ sequenceDiagram
     LB->>EB: unsubscribe old strategy (step 3)
     Note over LB: step 4: active strategy replaced<br/>3a: same type → fresh instance, state reset
     LB->>EB: publish(StrategyChangedEvent) (step 5)
-    C->>LOG: record t, old, new (step 6)
+    ES->>LOG: applied(t, "switch strategy old -> new") (step 6)
   end
   Note over WG,LB: step 7: every request arriving after t
   WG->>LB: handle(request, callback)

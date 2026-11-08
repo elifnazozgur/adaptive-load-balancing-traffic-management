@@ -15,10 +15,13 @@ classDiagram
     time
     command : Command
   }
-  class EventScheduler {
+  class SimulationScheduler {
+    <<interface>>
     +schedule(double, Runnable) void
   }
   class SimulationContext {
+    <<Invoker>>
+    +schedule(ScheduledCommand) void
     gives access to the receivers
   }
   class LoadBalancer {
@@ -26,18 +29,19 @@ classDiagram
     +setStrategy(LoadBalancingStrategy) void
   }
   class CommandLog {
-    time, old strategy, new strategy
+    +applied(time, description) void
+    +rejected(time, description, reason) void
   }
   class UC02RunWiring {
-    <<Invoker>>
-    replaces ScenarioRunner in PA2
+    <<Client>>
+    demo main and AT-05 test
   }
   Command <|.. SwitchStrategyCommand
   ScheduledCommand o--> Command
-  UC02RunWiring ..> ScheduledCommand : creates at time t
-  UC02RunWiring ..> EventScheduler : schedules at t
-  UC02RunWiring ..> Command : execute(context) when the event fires
-  SwitchStrategyCommand ..> SimulationContext
+  UC02RunWiring ..> ScheduledCommand : creates for time t
+  UC02RunWiring ..> SimulationContext : schedule(scheduled)
+  SimulationContext ..> SimulationScheduler : runs at t
+  SimulationContext ..> Command : execute(context)
   SimulationContext --> LoadBalancer
-  SimulationContext --> CommandLog
+  SimulationContext --> CommandLog : applied / rejected
   SwitchStrategyCommand ..> StrategyType : fromName, create

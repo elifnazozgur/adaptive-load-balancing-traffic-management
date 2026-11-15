@@ -25,6 +25,15 @@ final class OpenState implements CircuitState {
         return CircuitStatus.OPEN;
     }
 
+    /** After the cool-down, the circuit lets one trial request through (Figure 5.3). */
+    @Override
+    public CircuitState refresh(double now) {
+        if (now >= openedAt + config.coolDown()) {
+            return new HalfOpenState(config);
+        }
+        return this;
+    }
+
     @Override
     public boolean allowsRequest(double now) {
         return false;

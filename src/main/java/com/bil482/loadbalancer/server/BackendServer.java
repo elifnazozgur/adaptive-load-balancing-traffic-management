@@ -5,6 +5,9 @@ import com.bil482.loadbalancer.core.Request;
 import com.bil482.loadbalancer.core.Response;
 import com.bil482.loadbalancer.core.ResponseCallback;
 import com.bil482.loadbalancer.core.SimulationScheduler;
+import com.bil482.loadbalancer.server.state.HealthStatus;
+import com.bil482.loadbalancer.server.state.HealthyState;
+import com.bil482.loadbalancer.server.state.ServerState;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Objects;
@@ -23,6 +26,11 @@ import java.util.Objects;
  * behind the {@link Backend} subject; see that interface for intent, motivation,
  * improvement and the caller-change metric. Scheduling is injected through a
  * core port, so this domain model does not depend on an engine implementation.</p>
+ *
+ * <p>Pattern: State (Context). Intent: delegate observed health to ServerState.
+ * Motivation: fault injection and monitoring must remain independent. Improvement:
+ * no health-transition switch is needed here. Metric: crash/restart/degrade change zero
+ * observed states; transitions are tested against SRS Figure 5.2.</p>
  */
 public final class BackendServer implements Backend {
     public static final int QUEUE_LIMIT = 100;
@@ -33,6 +41,7 @@ public final class BackendServer implements Backend {
     private PendingRequest inService;
     private OperatingCondition condition = OperatingCondition.OPERATIONAL;
     private double slowdownFactor = 1.0;
+    private ServerState state = new HealthyState();
 
     public BackendServer(ServerConfig config, SimulationScheduler scheduler) {
         this.config = Objects.requireNonNull(config, "config");
@@ -61,6 +70,33 @@ public final class BackendServer implements Backend {
 
     public OperatingCondition condition() {
         return condition;
+    }
+
+    public ServerState state() {
+        return state;
+    }
+
+    @Override
+    public HealthStatus status() {
+        return state.status();
+    }
+
+    @Override
+    public boolean acceptsTraffic() {
+        return state.acceptsTraffic(scheduler.now());
+    }
+
+    @Override
+    public double admissionFactor() {
+        return state.admissionFactor(scheduler.now());
+    }
+
+    /** Applies a monitor's transition and returns the old status for its HealthEvent. */
+    public HealthStatus changeState(ServerState next) {
+        Objects.requireNonNull(next, "state").admissionFactor(scheduler.now());
+        HealthStatus previous = state.status();
+        state = next;
+        return previous;
     }
 
     public double slowdownFactor() {

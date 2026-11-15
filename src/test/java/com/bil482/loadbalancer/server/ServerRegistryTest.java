@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.bil482.loadbalancer.core.Request;
 import com.bil482.loadbalancer.core.ResponseCallback;
+import com.bil482.loadbalancer.server.state.HealthStatus;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -145,6 +146,21 @@ class ServerRegistryTest {
 
     private record StubBackend(String id, int weight, int capacity, int activeConnections)
             implements Backend {
+        @Override
+        public HealthStatus status() {
+            return HealthStatus.HEALTHY;
+        }
+
+        @Override
+        public boolean acceptsTraffic() {
+            return true;
+        }
+
+        @Override
+        public double admissionFactor() {
+            return 1;
+        }
+
         @Override
         public void handle(Request request, ResponseCallback callback) {
             throw new AssertionError("Registry tests must not dispatch requests");

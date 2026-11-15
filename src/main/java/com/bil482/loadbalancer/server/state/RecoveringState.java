@@ -22,8 +22,9 @@ public record RecoveringState(double startedAt) implements ServerState {
     @Override
     public double admissionFactor(double time) {
         requireRecoveryTime(time);
-        // The continuous admission ramp is introduced by #82.
-        return INITIAL_ADMISSION;
+        // UC-03.1 R3: admission rises linearly from 10% to full over the slow-start window.
+        double progress = Math.min(1, (time - startedAt) / WINDOW_SECONDS);
+        return INITIAL_ADMISSION + (1 - INITIAL_ADMISSION) * progress;
     }
 
     @Override

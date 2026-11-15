@@ -6,6 +6,7 @@ import com.bil482.loadbalancer.core.Response;
 import com.bil482.loadbalancer.core.ResponseCallback;
 import com.bil482.loadbalancer.core.SimulationScheduler;
 import com.bil482.loadbalancer.server.Backend;
+import com.bil482.loadbalancer.server.state.HealthStatus;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,6 +20,9 @@ final class ScriptedBackend implements Backend {
     private final List<Held> held = new ArrayList<>();
     private Outcome outcome = Outcome.SUCCESS;
     private boolean holding;
+    private HealthStatus status = HealthStatus.HEALTHY;
+    private boolean acceptsTraffic = true;
+    private double admissionFactor = 1.0;
 
     ScriptedBackend(SimulationScheduler scheduler) {
         this.scheduler = scheduler;
@@ -27,6 +31,12 @@ final class ScriptedBackend implements Backend {
     void answerWith(Outcome next) {
         outcome = next;
         holding = false;
+    }
+
+    void observe(HealthStatus newStatus, boolean accepts, double factor) {
+        status = newStatus;
+        acceptsTraffic = accepts;
+        admissionFactor = factor;
     }
 
     void hold() {
@@ -71,6 +81,21 @@ final class ScriptedBackend implements Backend {
     @Override
     public int activeConnections() {
         return held.size();
+    }
+
+    @Override
+    public HealthStatus status() {
+        return status;
+    }
+
+    @Override
+    public boolean acceptsTraffic() {
+        return acceptsTraffic;
+    }
+
+    @Override
+    public double admissionFactor() {
+        return admissionFactor;
     }
 
     private record Held(Request request, ResponseCallback callback) {

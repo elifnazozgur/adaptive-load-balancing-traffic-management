@@ -6,6 +6,7 @@ import com.bil482.loadbalancer.core.Response;
 import com.bil482.loadbalancer.core.ResponseCallback;
 import com.bil482.loadbalancer.core.SimulationScheduler;
 import com.bil482.loadbalancer.server.Backend;
+import com.bil482.loadbalancer.server.state.HealthStatus;
 import java.util.Objects;
 
 /**
@@ -88,6 +89,25 @@ public final class CircuitBreakerProxy implements Backend {
     @Override
     public int activeConnections() {
         return target.activeConnections();
+    }
+
+     /**
+     * Observed health belongs to the wrapped backend; the circuit status is separate and
+     * is read with {@link #circuitStatus()}.
+     */
+    @Override
+    public HealthStatus status() {
+        return target.status();
+    }
+
+    @Override
+    public boolean acceptsTraffic() {
+        return target.acceptsTraffic();
+    }
+
+    @Override
+    public double admissionFactor() {
+        return target.admissionFactor();
     }
 
     /**

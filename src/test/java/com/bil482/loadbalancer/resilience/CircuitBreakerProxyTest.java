@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.bil482.loadbalancer.core.Outcome;
 import com.bil482.loadbalancer.core.Request;
@@ -12,6 +13,7 @@ import com.bil482.loadbalancer.core.Response;
 import com.bil482.loadbalancer.engine.EventScheduler;
 import com.bil482.loadbalancer.engine.SimulationClock;
 import com.bil482.loadbalancer.server.Backend;
+import com.bil482.loadbalancer.server.state.HealthStatus;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -59,6 +61,17 @@ class CircuitBreakerProxyTest {
                 () -> assertEquals(3, backend.weight()),
                 () -> assertEquals(50, backend.capacity()),
                 () -> assertEquals(1, backend.activeConnections()));
+    }
+
+    @Test
+    void observedHealthComesFromTheWrappedBackend() {
+        Backend backend = proxy;
+        server.observe(HealthStatus.RECOVERING, true, 0.4);
+
+        assertAll(
+                () -> assertEquals(HealthStatus.RECOVERING, backend.status()),
+                () -> assertTrue(backend.acceptsTraffic()),
+                () -> assertEquals(0.4, backend.admissionFactor()));
     }
 
     @Test

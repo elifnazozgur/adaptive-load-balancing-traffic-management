@@ -119,7 +119,9 @@ public final class CircuitBreakerProxy implements Backend {
         CircuitState admittedBy = current();
         if (!admittedBy.allowsRequest(now)) {
             // UC-01 4a: nothing is forwarded while the circuit is OPEN.
-            callback.onComplete(new Response(request, Outcome.REJECTED_CIRCUIT_OPEN, id(), now));
+            // Design decision: servedBy is null because the backend never saw the request,
+            // so the rejection adds no load or share to it in the metrics.
+            callback.onComplete(new Response(request, Outcome.REJECTED_CIRCUIT_OPEN, null, now));
             return;
         }
         // UC-01 step 5: the proxy forwards the request to the backend.

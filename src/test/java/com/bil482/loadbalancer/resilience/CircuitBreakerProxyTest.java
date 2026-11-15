@@ -2,6 +2,7 @@ package com.bil482.loadbalancer.resilience;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -86,7 +87,7 @@ class CircuitBreakerProxyTest {
         Response rejected = send();
         assertAll(
                 () -> assertEquals(Outcome.REJECTED_CIRCUIT_OPEN, rejected.outcome()),
-                () -> assertEquals("S1", rejected.servedBy()),
+                () -> assertNull(rejected.servedBy()),
                 () -> assertEquals(5, server.received().size()));
     }
 

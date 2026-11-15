@@ -99,6 +99,15 @@ public final class CircuitBreakerProxy implements Backend {
     }
 
     /**
+     * Closes the circuit with a fresh failure count (post: {@link CircuitStatus#CLOSED}).
+     * Called by the fault-tolerance manager when the backend starts recovering
+     * (SRS UC-03.1 R2). Outcomes of requests admitted before the reset are not counted.
+     */
+    public void reset() {
+        state = new ClosedState(config);
+    }
+
+    /**
      * Forwards the request if the circuit allows it; otherwise completes it at once with
      * {@link Outcome#REJECTED_CIRCUIT_OPEN}. The callback is called exactly once.
      */

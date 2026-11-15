@@ -167,4 +167,27 @@ class CircuitBreakerProxyTest {
         assertEquals(Outcome.SUCCESS, earlyResponses.get(0).outcome());
         assertEquals(CircuitStatus.HALF_OPEN, proxy.circuitStatus());
     }
+
+    @Test
+    void resetClosesAnOpenCircuitAndForwardsAgain() {
+        failTimes(5);
+        assertEquals(CircuitStatus.OPEN, proxy.circuitStatus());
+
+        proxy.reset();
+
+        assertEquals(CircuitStatus.CLOSED, proxy.circuitStatus());
+        server.answerWith(Outcome.SUCCESS);
+        assertEquals(Outcome.SUCCESS, send().outcome());
+        assertEquals(6, server.received().size());
+    }
+
+    @Test
+    void resetStartsANewFailureCount() {
+        failTimes(4);
+
+        proxy.reset();
+        failTimes(4);
+
+        assertEquals(CircuitStatus.CLOSED, proxy.circuitStatus());
+    }
 }

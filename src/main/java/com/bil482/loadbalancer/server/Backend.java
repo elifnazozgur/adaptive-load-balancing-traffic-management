@@ -1,6 +1,7 @@
 package com.bil482.loadbalancer.server;
 
 import com.bil482.loadbalancer.core.RequestHandler;
+import com.bil482.loadbalancer.server.state.HealthStatus;
 
 /**
  * Backend request boundary and read-only routing view (SDD §6.3, SAO Figure 8.1).
@@ -32,4 +33,13 @@ public interface Backend extends RequestHandler {
 
     /** Returns the number of requests in service or waiting in this backend's queue. */
     int activeConnections();
+
+    /** Returns the last health status established by monitoring (SRS Figure 5.2). */
+    HealthStatus status();
+
+    /** Whether observed health permits this backend to receive traffic. */
+    boolean acceptsTraffic();
+
+    /** Observed traffic admission fraction in [0, 1]. */
+    double admissionFactor();
 }

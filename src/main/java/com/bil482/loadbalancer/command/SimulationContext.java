@@ -32,6 +32,9 @@ public final class SimulationContext {
     private final Map<String, BackendServer> servers;
 
     /**
+     * Context without servers, for runs that need no fault commands (UC-02). Design
+     * decision: existing callers stay unchanged; every server lookup is then rejected.
+     *
      * @param scheduler            the scheduler of this run; gives the current time and runs
      *                             commands
      * @param commandLog           the log that records every executed command

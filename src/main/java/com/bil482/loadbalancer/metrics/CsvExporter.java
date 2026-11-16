@@ -1,5 +1,11 @@
 package com.bil482.loadbalancer.metrics;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -35,7 +41,55 @@ public final class CsvExporter {
             "availability_pct", "fairness", "detection_ms", "recovery_ms",
             "failed_before_detection", "monitoring_msgs");
 
+    /**
+     * Design decision: hyphens instead of colons in the time, because Windows does not allow
+     * a colon in a file name (SRS example: {@code 2026-11-20T14-03-11_HETEROGENEOUS.csv}).
+     */
+    private static final DateTimeFormatter FILE_TIME =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH-mm-ss", Locale.ROOT);
+
     private CsvExporter() {
+    }
+
+
+    /**
+     * Writes the reports of one scenario to {@code file} as UTF-8 without a byte order mark,
+     * creating missing parent directories and replacing an existing file (UC-04 step 6).
+     *
+     * @param file    the CSV file, usually from {@link #fileFor}
+     * @param reports the runs of one scenario, all with the same backends
+     * @throws IOException              if the directory or file cannot be written; the
+     *                                  caller reports it with exit code 3 (UC-04 6a)
+     * @throws IllegalArgumentException as {@link #toCsv}; nothing is written then
+     */
+    public static void write(Path file, List<RunReport> reports) throws IOException {
+        Objects.requireNonNull(file, "file");
+        byte[] content = toCsv(reports).getBytes(StandardCharsets.UTF_8);
+        Path parent = file.toAbsolutePath().getParent();
+        if (parent != null) {
+            Files.createDirectories(parent);
+        }
+        Files.write(file, content);
+    }
+
+    /**
+     * Returns {@code <outDir>/<timestamp>_<scenario>.csv} (SRS §5.5.4).
+     *
+     * @param outDir    the output directory, {@code results} by default
+     * @param startedAt the wall-clock start of the experiment; used only in the file name
+     * @param scenario  the scenario name, for example {@code HETEROGENEOUS}
+     * @return the path of the CSV file for that scenario
+     * @throws IllegalArgumentException if the scenario name is not letters, digits, '_' or '-'
+     */
+    public static Path fileFor(Path outDir, LocalDateTime startedAt, String scenario) {
+        Objects.requireNonNull(outDir, "outDir");
+        Objects.requireNonNull(startedAt, "startedAt");
+        Objects.requireNonNull(scenario, "scenario");
+        if (!scenario.matches("[A-Za-z0-9_-]+")) {
+            throw new IllegalArgumentException("scenario name cannot be used in a file name: '"
+                    + scenario + "'");
+        }
+        return outDir.resolve(FILE_TIME.format(startedAt) + "_" + scenario + ".csv");
     }
 
     /**

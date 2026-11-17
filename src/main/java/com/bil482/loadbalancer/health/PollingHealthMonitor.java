@@ -9,7 +9,8 @@ import java.util.Objects;
 
 /**
  * Probes every backend at a fixed interval and publishes a {@link HealthEvent} when its
- * observed health changes (SRS UC-03 steps 1–4; Architecture C4, ADR-06).
+ * observed health changes (SRS UC-03 steps 1–4, 2a–2c; UC-03.1 R1, R3a, R4; Architecture C4,
+ * ADR-06).
  *
  * <p><b>Design pattern: Observer</b> (role: the publisher whose notifications the
  * {@link EventBus} Subject delivers to the Observers).
@@ -122,9 +123,15 @@ public final class PollingHealthMonitor implements HealthMonitor {
         double now = scheduler.now();
         boolean answered = server.probe();
         messages += 2;
+        // Design decision: an answered probe reports success first and then the measured
+        // slowdown, so every state gets both signals. Reporting only the slowdown of a slow
+        // server would leave a DOWN or RECOVERING server in place forever, because those
+        // states ignore the slowdown. As a result, a server that is slow when its slow-start
+        // window ends goes from RECOVERING straight to DEGRADED in one event.
         ServerState next = answered
-                ? server.state().onProbeSuccess(now)
-                : server.state().onProbeFailure(now); // UC-03 steps 2-3, UC-03.1 R3a
+                ? server.state().onProbeSuccess(now)                       // 2b, 2c, R1, R4
+                        .onDegradationSignal(server.slowdownFactor(), now) // 2a, 2c
+                : server.state().onProbeFailure(now);                      // steps 2-3, R3a
         HealthStatus previous = server.changeState(next);
         if (previous != next.status()) {
             bus.publish(new HealthEvent(server.id(), previous, next.status(), now)); // step 4

@@ -105,4 +105,81 @@ class PollingHealthMonitorTest {
                     () -> new PollingHealthMonitor(List.of(s1), bus, scheduler, interval));
         }
     }
+
+
+    @Test
+    void slowdownMakesTheBackendDegradedOnce() {
+        // UC-03 2a
+        monitor.start();
+        scheduler.schedule(5.1, () -> s2.setSlowdownFactor(1.67));
+
+        scheduler.runUntil(8.0);
+
+        assertEquals(List.of(new HealthEvent("S2", HealthStatus.HEALTHY, HealthStatus.DEGRADED, 5.5)), events);
+        assertEquals(0.5, s2.admissionFactor());
+    }
+
+    @Test
+    void normalSpeedMakesADegradedBackendHealthyAgain() {
+        // UC-03 2c
+        monitor.start();
+        scheduler.schedule(5.1, () -> s2.setSlowdownFactor(1.67));
+        scheduler.schedule(10.1, s2::restart);
+
+        scheduler.runUntil(12.0);
+
+        assertEquals(List.of(
+                new HealthEvent("S2", HealthStatus.HEALTHY, HealthStatus.DEGRADED, 5.5),
+                new HealthEvent("S2", HealthStatus.DEGRADED, HealthStatus.HEALTHY, 10.5)), events);
+    }
+
+    @Test
+    void restartedBackendRecoversWithSlowStartAndThenBecomesHealthy() {
+        // UC-03.1 R1, R3, R4
+        monitor.start();
+        scheduler.schedule(30.1, s2::crash);
+        scheduler.schedule(60.1, s2::restart);
+
+        scheduler.runUntil(65.5);
+        assertEquals(HealthStatus.RECOVERING, s2.status());
+        assertEquals(0.55, s2.admissionFactor(), 1e-9);
+
+        scheduler.runUntil(72.0);
+        assertEquals(List.of(
+                new HealthEvent("S2", HealthStatus.HEALTHY, HealthStatus.DOWN, 30.5),
+                new HealthEvent("S2", HealthStatus.DOWN, HealthStatus.RECOVERING, 60.5),
+                new HealthEvent("S2", HealthStatus.RECOVERING, HealthStatus.HEALTHY, 70.5)), events);
+    }
+
+    @Test
+    void crashDuringRecoveryMakesTheBackendDownAgain() {
+        // UC-03.1 R3a
+        monitor.start();
+        scheduler.schedule(30.1, s2::crash);
+        scheduler.schedule(60.1, s2::restart);
+        scheduler.schedule(62.1, s2::crash);
+
+        scheduler.runUntil(63.0);
+
+        assertEquals(new HealthEvent("S2", HealthStatus.RECOVERING, HealthStatus.DOWN, 62.5),
+                events.get(events.size() - 1));
+        assertEquals(HealthStatus.DOWN, s2.status());
+    }
+
+    @Test
+    void slowBackendStillLeavesDownAndRecoveringStates() {
+        // Design decision in the monitor: success and slowdown are both reported.
+        monitor.start();
+        scheduler.schedule(30.1, s2::crash);
+        scheduler.schedule(60.1, s2::restart);
+        scheduler.schedule(60.2, () -> s2.setSlowdownFactor(2.0));
+
+        scheduler.runUntil(71.0);
+
+        assertEquals(List.of(
+                new HealthEvent("S2", HealthStatus.HEALTHY, HealthStatus.DOWN, 30.5),
+                new HealthEvent("S2", HealthStatus.DOWN, HealthStatus.RECOVERING, 60.5),
+                new HealthEvent("S2", HealthStatus.RECOVERING, HealthStatus.DEGRADED, 70.5)), events);
+    }
+
 }

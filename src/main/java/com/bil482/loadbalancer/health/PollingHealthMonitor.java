@@ -109,14 +109,18 @@ public final class PollingHealthMonitor implements HealthMonitor {
     }
 
     private void round() {
-        if (stopped) {
-            return;
-        }
-        // UC-03 step 1: the timer triggers a probe of every backend.
+        // UC-03 step 1: the timer triggers a probe of every backend. A subscriber may stop
+        // the monitor while an event of this round is delivered, so the flag is checked
+        // before every probe and before the next round is scheduled.
         for (BackendServer server : servers) {
+            if (stopped) {
+                return;
+            }
             probe(server);
         }
-        scheduleRound();
+        if (!stopped) {
+            scheduleRound();
+        }
     }
 
     private void probe(BackendServer server) {

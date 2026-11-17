@@ -89,6 +89,22 @@ class PollingHealthMonitorTest {
     }
 
     @Test
+    void stoppingFromASubscriberEndsTheCurrentRound() {
+        // A synchronous subscriber stops the monitor on the first DOWN event.
+        bus.subscribe(HealthEvent.class, event -> monitor.stop());
+        s1.crash();
+        s2.crash();
+        monitor.start();
+
+        scheduler.runUntil(5.0);
+
+        assertEquals(1, events.size());
+        assertEquals("S1", events.get(0).backend());
+        assertEquals(HealthStatus.HEALTHY, s2.status());
+        assertEquals(2, monitor.messagesExchanged());
+    }
+
+    @Test
     void startingTwiceIsAnError() {
         monitor.start();
 

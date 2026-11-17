@@ -18,6 +18,7 @@ import com.bil482.loadbalancer.server.BackendServer;
 import com.bil482.loadbalancer.server.ServerConfig;
 import com.bil482.loadbalancer.server.ServerRegistry;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.SplittableRandom;
 import org.junit.jupiter.api.Test;
@@ -61,6 +62,52 @@ class SimulationContextTest {
                 () -> new SimulationContext(scheduler, log, null, dependencies));
         assertThrows(NullPointerException.class,
                 () -> new SimulationContext(scheduler, log, loadBalancer, null));
+    }
+
+    @Test
+    void resolvesARealServerByItsIdentifier() {
+        BackendServer s1 = new BackendServer(new ServerConfig("S1", 10, 1), scheduler);
+        BackendServer s2 = new BackendServer(new ServerConfig("S2", 10, 1), scheduler);
+        SimulationContext withServers =
+                new SimulationContext(scheduler, log, loadBalancer, dependencies, List.of(s1, s2));
+
+        assertSame(s1, withServers.server("S1"));
+        assertSame(s2, withServers.server("S2"));
+    }
+
+    @Test
+    void unknownServerIdentifierListsTheValidOnes() {
+        // UC-05 1a: the error names the valid identifiers.
+        SimulationContext withServers = new SimulationContext(scheduler, log, loadBalancer, dependencies,
+                List.of(new BackendServer(new ServerConfig("S1", 10, 1), scheduler),
+                        new BackendServer(new ServerConfig("S2", 10, 1), scheduler)));
+
+        IllegalArgumentException error =
+                assertThrows(IllegalArgumentException.class, () -> withServers.server("S9"));
+
+        assertEquals("Unknown backend 'S9'. Valid identifiers: [S1, S2]", error.getMessage());
+        assertThrows(NullPointerException.class, () -> withServers.server(null));
+    }
+
+    @Test
+    void contextWithoutServersRejectsEveryIdentifier() {
+        IllegalArgumentException error =
+                assertThrows(IllegalArgumentException.class, () -> context.server("s1"));
+
+        assertEquals("Unknown backend 's1'. Valid identifiers: []", error.getMessage());
+    }
+
+    @Test
+    void rejectsMissingOrDuplicateServers() {
+        BackendServer s1 = new BackendServer(new ServerConfig("S1", 10, 1), scheduler);
+        BackendServer sameId = new BackendServer(new ServerConfig("S1", 20, 2), scheduler);
+
+        assertThrows(NullPointerException.class,
+                () -> new SimulationContext(scheduler, log, loadBalancer, dependencies, null));
+        assertThrows(NullPointerException.class,
+                () -> new SimulationContext(scheduler, log, loadBalancer, dependencies, Arrays.asList(s1, null)));
+        assertThrows(IllegalArgumentException.class,
+                () -> new SimulationContext(scheduler, log, loadBalancer, dependencies, List.of(s1, sameId)));
     }
 
     /** Test command that records when it ran and can fail on purpose. */

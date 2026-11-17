@@ -11,7 +11,8 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Reacts to health changes of the backends: logs every failover (SRS UC-03 step 6)
+ * Reacts to health changes of the backends: logs every failover (SRS UC-03 step 6) and
+ * resets a backend's circuit breaker when it starts recovering (UC-03.1 R2)
  * (Architecture C5).
  *
  * <p><b>Design pattern: Observer</b> (role: ConcreteObserver of {@link HealthEvent});
@@ -29,6 +30,9 @@ import java.util.Objects;
  *   <li>The manager does not subscribe itself; the composition root calls
  *       {@code bus.subscribe(HealthEvent.class, manager)}, so the constructor has no side
  *       effects.</li>
+ *   <li>The breaker is reset on DOWN → RECOVERING, so the slow-start traffic is not
+ *       rejected by a circuit that opened while the backend was failing. A backend
+ *       without a proxy (breaker off) has nothing to reset; this is not an error.</li>
  * </ul>
  */
 public final class FaultToleranceManager implements EventListener<HealthEvent> {
@@ -56,6 +60,12 @@ public final class FaultToleranceManager implements EventListener<HealthEvent> {
         Objects.requireNonNull(event, "event");
         if (event.to() == HealthStatus.DOWN) {
             failovers.add(event); // UC-03 step 6
+        }
+        if (event.from() == HealthStatus.DOWN && event.to() == HealthStatus.RECOVERING) {
+            CircuitBreakerProxy breaker = breakers.get(event.backend());
+            if (breaker != null) {
+                breaker.reset(); // UC-03.1 R2
+            }
         }
     }
 

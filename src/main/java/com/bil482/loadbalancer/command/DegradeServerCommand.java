@@ -49,6 +49,9 @@ public final class DegradeServerCommand implements Command {
 
     @Override
     public void execute(SimulationContext context) {
+        // A command object can run more than once; a rejected run must not keep the
+        // "no effect" text of an earlier run.
+        noEffect = false;
         if (!Double.isFinite(factor) || factor <= 1.0) {
             throw new IllegalArgumentException(
                     "slowdown factor must be finite and greater than 1.0, was " + factor);

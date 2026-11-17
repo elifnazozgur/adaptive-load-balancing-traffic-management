@@ -102,6 +102,20 @@ class DegradeServerCommandTest {
     }
 
     @Test
+    void rejectedRunDoesNotKeepTheNoEffectTextOfAnEarlierRun() {
+        DegradeServerCommand degrade = new DegradeServerCommand("S2", 1.67);
+        runAt(0.0, degrade);
+        runAt(10.0, degrade); // no effect: already DEGRADED
+        s2.crash();
+
+        Entry entry = runAt(20.0, degrade);
+
+        assertEquals(Result.REJECTED, entry.result());
+        assertEquals("degrade server S2 x1.67", entry.description());
+        assertEquals("S2 is crashed; recover it first", entry.reason());
+    }
+
+    @Test
     void unknownServerIsRejected() {
         // UC-05 1a
         Entry entry = runAt(10.0, new DegradeServerCommand("S9", 1.67));

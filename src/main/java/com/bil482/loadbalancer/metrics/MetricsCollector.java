@@ -3,20 +3,22 @@ package com.bil482.loadbalancer.metrics;
 import com.bil482.loadbalancer.core.Outcome;
 import com.bil482.loadbalancer.health.EventBus;
 import com.bil482.loadbalancer.health.EventListener;
+import com.bil482.loadbalancer.health.HealthEvent;
+import com.bil482.loadbalancer.health.HealthMonitor;
 import com.bil482.loadbalancer.health.RequestCompletedEvent;
 import com.bil482.loadbalancer.server.Backend;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.OptionalDouble;
+import java.util.function.LongSupplier;
 
 /**
  * Pattern: Observer (ConcreteObserver).
  * Intent: collect final request outcomes without coupling traffic management to reporting.
  * Motivation: UC-04 needs per-run statistics from the existing completion notifications.
  * Improvement: each run owns its collector and can detach it when finished.
- * Metric: adds one completion subscriber and changes zero publisher files (SRS PF-6).
+ * Metric: adds completion and health subscribers and changes zero publisher files (SRS PF-6).
  */
 public final class MetricsCollector implements EventListener<RequestCompletedEvent>, AutoCloseable {
     private final EventBus bus;
@@ -24,8 +26,23 @@ public final class MetricsCollector implements EventListener<RequestCompletedEve
     private final Map<String, Long> backendCounts = new LinkedHashMap<>();
     private final long[] outcomes = new long[Outcome.values().length];
     private final LatencyRecorder latencies = new LatencyRecorder();
+    private final HealthMetrics healthMetrics;
 
+    /** Request and health statistics without a monitoring-message source (legacy wiring). */
     public MetricsCollector(EventBus bus, List<? extends Backend> backends) {
+        this(bus, backends, () -> 0);
+    }
+
+    /**
+     * Wires the selected monitor's counter; the runner still owns start/stop (UC-04 step 3).
+     * Fault execution must call {@link #recordFailure} before crashing a backend and
+     * {@link #recordRestart} after restarting it, using the actual virtual execution time.
+     */
+    public MetricsCollector(EventBus bus, List<? extends Backend> backends, HealthMonitor monitor) {
+        this(bus, backends, Objects.requireNonNull(monitor, "monitor")::messagesExchanged);
+    }
+
+    private MetricsCollector(EventBus bus, List<? extends Backend> backends, LongSupplier messages) {
         this.bus = Objects.requireNonNull(bus, "bus");
         for (Backend backend : List.copyOf(Objects.requireNonNull(backends, "backends"))) {
             String id = Objects.requireNonNull(backend.id(), "backend.id");
@@ -34,7 +51,28 @@ public final class MetricsCollector implements EventListener<RequestCompletedEve
             }
             backendCounts.put(id, 0L);
         }
+        healthMetrics = new HealthMetrics(capacities.keySet(), messages);
         bus.subscribe(RequestCompletedEvent.class, this);
+        bus.subscribe(HealthEvent.class, healthListener());
+    }
+
+    /** Stable Observer subscribed by this collector and detached by {@link #close()}. */
+    public EventListener<HealthEvent> healthListener() {
+        return healthMetrics;
+    }
+
+    /**
+     * Records actual failure time, in seconds, immediately before crash callbacks execute.
+     * Repeating a fail without an intervening restart preserves its original timestamp.
+     * This records ground truth only; it publishes no observed-health event (UC-05 step 5).
+     */
+    public void recordFailure(String backend, double time) {
+        healthMetrics.recordFailure(backend, time);
+    }
+
+    /** Records an actual restart; a restart without a preceding failure adds no fault sample. */
+    public void recordRestart(String backend, double time) {
+        healthMetrics.recordRestart(backend, time);
     }
 
     @Override
@@ -46,6 +84,7 @@ public final class MetricsCollector implements EventListener<RequestCompletedEve
         if (event.backendId() != null && !capacities.containsKey(event.backendId())) {
             throw new IllegalArgumentException("unknown backend: " + event.backendId());
         }
+        healthMetrics.onCompletion(event);
         if (event.outcome() == Outcome.SUCCESS) {
             latencies.record(event.latency());
         }
@@ -60,7 +99,9 @@ public final class MetricsCollector implements EventListener<RequestCompletedEve
      * Load counts all final outcomes attributed to a backend. Shares divide by all outcomes,
      * including unrouted rejections; those rejections contribute no backend load.
      * Empty runs have zero rates, latency, availability, fairness and shares.
-     * Fault timings and monitoring counters are supplied by the health integration in #86.
+     * Fault timings are the mean over completed failure/recovery observations in this run;
+     * incomplete or absent observations remain empty. Monitoring messages count all checks,
+     * including healthy checks. The selected monitor must be supplied to the constructor.
      */
     public RunReport report(String scenario, String strategy, String monitor, long seed, double durationSeconds) {
         if (!Double.isFinite(durationSeconds) || durationSeconds < 0) {
@@ -88,11 +129,14 @@ public final class MetricsCollector implements EventListener<RequestCompletedEve
                 latencies.percentile(0.95) * 1000, latencies.percentile(0.99) * 1000,
                 durationSeconds == 0 ? 0 : succeeded / durationSeconds, succeeded, failed, timedOut, rejected,
                 total == 0 ? 0 : 100.0 * succeeded / total, FairnessIndex.jain(normalizedLoads),
-                OptionalDouble.empty(), OptionalDouble.empty(), 0, 0, shares);
+                healthMetrics.detectionMs(), healthMetrics.recoveryMs(),
+                healthMetrics.failedBeforeDetection(), healthMetrics.monitoringMessages(), shares);
     }
 
     @Override
     public void close() {
+        healthMetrics.freezeMessages();
         bus.unsubscribe(RequestCompletedEvent.class, this);
+        bus.unsubscribe(HealthEvent.class, healthListener());
     }
 }

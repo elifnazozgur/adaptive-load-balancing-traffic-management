@@ -7,8 +7,8 @@ simulated; no real HTTP/TCP service is required.
 Course project for **BIL 482/582 Design Patterns**, TOBB ETÜ, Fall 2026.
 The CLI replaces the PA2 demo entry point. The historical demo remains in
 [src/test/java/com/bil482/loadbalancer/Uc02Demo.java](src/test/java/com/bil482/loadbalancer/Uc02Demo.java).
-Delivery and review status is recorded in [docs/TASK_MATRIX.md](docs/TASK_MATRIX.md);
-open PRs are not marked merged.
+The historical PA2 contribution matrix is [docs/TASK_MATRIX.md](docs/TASK_MATRIX.md).
+The separate PA3 task matrix is tracked in [#143](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/143).
 
 ## Build and run
 
@@ -182,10 +182,10 @@ should require no publisher changes. Follow existing source comments and tests.
 
 The PA2 Software Design Document is available as
 [docs/SoftwareDesignDocument.pdf](docs/SoftwareDesignDocument.pdf) and
-[docs/SoftwareDesignDocument.docx](docs/SoftwareDesignDocument.docx). Final document
-updates and the final report are tracked separately in #98 and #102. The task matrix
-preserves PA2 authorship and records final-delivery issues without claiming open work
-is merged. Release/presentation work remains tracked in #103/#104.
+[docs/SoftwareDesignDocument.docx](docs/SoftwareDesignDocument.docx). The full-system PA3 SDD sections and assembly are tracked in #130–#138; the PA2
+documents and task matrix stay unchanged. The separate PA3 task matrix is tracked in
+#143, and the final report in #102. Release/presentation work remains tracked in
+#103/#104.
 
 ## Team
 

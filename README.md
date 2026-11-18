@@ -73,6 +73,8 @@ Fault timings are empty when no failure occurred. Times have three decimals, rat
 and percentages two, and fairness four. Wall-clock run time appears only on the console.
 
 Fresh simulations split each seed into independent arrival, request-cost and routing
+streams. A fourth independent stream chooses the monitor start phase in [0, interval),
+avoiding alignment with a scenario's fixed failure time without changing those three
 streams. Repeating options/seeds reproduces CSV contents across locales; output
 filenames can differ because they include the start time.
 

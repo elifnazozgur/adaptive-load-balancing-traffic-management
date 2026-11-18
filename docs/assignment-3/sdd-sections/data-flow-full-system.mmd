@@ -11,6 +11,7 @@ flowchart TB
   O["RunResult / RunReport / CSV + Summary"]
   C -->|"fresh run"| S
   S -->|"arrival and cost streams"| W
+  S -->|"independent monitor phase"| H
   W -->|"UC-01 request"| L
   L -->|"selected backend"| B
   B -->|"completion / refusal"| L

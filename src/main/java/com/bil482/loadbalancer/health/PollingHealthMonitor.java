@@ -127,18 +127,46 @@ public final class PollingHealthMonitor implements HealthMonitor {
         double now = scheduler.now();
         boolean answered = server.probe();
         messages += 2;
+        ServerState start = server.state();
         // Design decision: an answered probe reports success first and then the measured
         // slowdown, so every state gets both signals. Reporting only the slowdown of a slow
         // server would leave a DOWN or RECOVERING server in place forever, because those
-        // states ignore the slowdown. As a result, a server that is slow when its slow-start
-        // window ends goes from RECOVERING straight to DEGRADED in one event.
-        ServerState next = answered
-                ? server.state().onProbeSuccess(now)                       // 2b, 2c, R1, R4
-                        .onDegradationSignal(server.slowdownFactor(), now) // 2a, 2c
-                : server.state().onProbeFailure(now);                      // steps 2-3, R3a
-        HealthStatus previous = server.changeState(next);
-        if (previous != next.status()) {
-            bus.publish(new HealthEvent(server.id(), previous, next.status(), now)); // step 4
+        // states ignore the slowdown.
+        List<ServerState> steps;
+        if (answered) {
+            ServerState afterSuccess = start.onProbeSuccess(now);                   // 2b, 2c, R1, R4
+            steps = List.of(afterSuccess,
+                    afterSuccess.onDegradationSignal(server.slowdownFactor(), now)); // 2a, 2c
+        } else {
+            steps = List.of(start.onProbeFailure(now));                            // steps 2-3, R3a
+        }
+        apply(server, start, steps, now);
+    }
+
+    /**
+     * Applies the steps of one probe and publishes one event per changed step (step 4).
+     *
+     * <p>Design decision: every published event is one transition of SRS Figure 5.2
+     * (AT-10). A slow server at the end of its slow-start window therefore publishes
+     * RECOVERING → HEALTHY and then HEALTHY → DEGRADED at the same time, not a single
+     * RECOVERING → DEGRADED, which the figure does not have. When the steps return to the
+     * starting status, for example a DEGRADED server that is still slow, nothing changed
+     * and no event is published.
+     */
+    private void apply(BackendServer server, ServerState start, List<ServerState> steps, double now) {
+        ServerState last = steps.get(steps.size() - 1);
+        if (last.status() == start.status()) {
+            server.changeState(last);
+            return;
+        }
+        for (ServerState step : steps) {
+            if (stopped) {
+                return; // a subscriber stopped the monitor after the previous step's event
+            }
+            HealthStatus previous = server.changeState(step);
+            if (previous != step.status()) {
+                bus.publish(new HealthEvent(server.id(), previous, step.status(), now)); // step 4
+            }
         }
     }
 }

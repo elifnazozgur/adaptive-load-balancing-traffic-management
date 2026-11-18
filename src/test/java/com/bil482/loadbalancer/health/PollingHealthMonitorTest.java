@@ -105,6 +105,37 @@ class PollingHealthMonitorTest {
     }
 
     @Test
+    void stillSlowDegradedBackendPublishesNothing() {
+        // The steps DEGRADED -> HEALTHY -> DEGRADED of one probe are not a change.
+        monitor.start();
+        scheduler.schedule(5.1, () -> s2.setSlowdownFactor(1.67));
+
+        scheduler.runUntil(20.0);
+
+        assertEquals(1, events.size());
+        assertEquals(HealthStatus.DEGRADED, s2.status());
+    }
+
+    @Test
+    void stopAfterTheFirstOfTwoStepsPublishesNoSecondEvent() {
+        // A slow server at the end of slow start publishes RECOVERING -> HEALTHY first.
+        bus.subscribe(HealthEvent.class, event -> {
+            if (event.from() == HealthStatus.RECOVERING) {
+                monitor.stop();
+            }
+        });
+        monitor.start();
+        scheduler.schedule(30.1, s2::crash);
+        scheduler.schedule(60.1, s2::restart);
+        scheduler.schedule(60.2, () -> s2.setSlowdownFactor(2.0));
+
+        scheduler.runUntil(75.0);
+
+        assertEquals(new HealthEvent("S2", HealthStatus.RECOVERING, HealthStatus.HEALTHY, 70.5),
+                events.get(events.size() - 1));
+    }
+
+    @Test
     void startingTwiceIsAnError() {
         monitor.start();
 
@@ -195,7 +226,9 @@ class PollingHealthMonitorTest {
         assertEquals(List.of(
                 new HealthEvent("S2", HealthStatus.HEALTHY, HealthStatus.DOWN, 30.5),
                 new HealthEvent("S2", HealthStatus.DOWN, HealthStatus.RECOVERING, 60.5),
-                new HealthEvent("S2", HealthStatus.RECOVERING, HealthStatus.DEGRADED, 70.5)), events);
+                // SRS Figure 5.2 has no RECOVERING -> DEGRADED: two steps at the same time.
+                new HealthEvent("S2", HealthStatus.RECOVERING, HealthStatus.HEALTHY, 70.5),
+                new HealthEvent("S2", HealthStatus.HEALTHY, HealthStatus.DEGRADED, 70.5)), events);
     }
 
 }

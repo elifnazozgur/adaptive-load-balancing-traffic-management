@@ -12,9 +12,10 @@ import java.util.Objects;
  *   <li>The backend is carried by its identifier, not as an object, so the event stays a
  *       plain value. The subscribers (load balancer, fault-tolerance manager, metrics)
  *       need only the identifier.</li>
- *   <li>A monitor publishes at most one event per probe of a backend, for the net change
- *       of that probe, so every transition is published exactly once (UC-03
- *       postcondition).</li>
+ *   <li>Every event is one transition of SRS Figure 5.2 (AT-10), and every transition is
+ *       published exactly once (UC-03 postcondition). One probe can publish two events at
+ *       the same time, RECOVERING → HEALTHY and HEALTHY → DEGRADED, when a server is slow
+ *       at the end of its slow-start window.</li>
  * </ul>
  *
  * @param backend the identifier of the backend, for example {@code "S2"}

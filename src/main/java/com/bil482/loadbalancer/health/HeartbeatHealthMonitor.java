@@ -45,8 +45,8 @@ import java.util.Objects;
  *       timeout every interval would detect a crash after about 1.5 s.</li>
  *   <li>The heartbeat time of every backend starts at {@link #start()}, so a backend that
  *       crashed before the monitor started is marked DOWN one timeout after the start.</li>
- *   <li>The transition and publishing code repeats the 4 lines of
- *       {@link PollingHealthMonitor} instead of sharing them, so the merged polling monitor
+ *   <li>The transition and publishing code repeats the small apply method of
+ *       {@link PollingHealthMonitor} instead of sharing it, so the merged polling monitor
  *       stays unchanged.</li>
  * </ul>
  */
@@ -143,23 +143,37 @@ public final class HeartbeatHealthMonitor implements HealthMonitor {
         }
     }
 
-    private void check(BackendServer server) {
+        private void check(BackendServer server) {
         double now = scheduler.now();
-        ServerState next;
+        ServerState start = server.state();
+        List<ServerState> steps;
         if (server.probe()) {
             // A running server sends its heartbeat (see the class comment).
             messages++;
             lastHeartbeat.put(server.id(), now);
-            next = server.state().onProbeSuccess(now)                     // 2b, 2c, R1, R4
-                    .onDegradationSignal(server.slowdownFactor(), now); // 2a, 2c
+            ServerState afterSuccess = start.onProbeSuccess(now);                   // 2b, 2c, R1, R4
+            steps = List.of(afterSuccess,
+                    afterSuccess.onDegradationSignal(server.slowdownFactor(), now)); // 2a, 2c
         } else if (now - lastHeartbeat.get(server.id()) >= timeout) {
-            next = server.state().onProbeFailure(now); // step 2: no heartbeat within the timeout
+            steps = List.of(start.onProbeFailure(now)); // step 2: no heartbeat within the timeout
         } else {
             return; // still within the timeout
         }
-        HealthStatus previous = server.changeState(next);
-        if (previous != next.status()) {
-            bus.publish(new HealthEvent(server.id(), previous, next.status(), now)); // step 4
+        apply(server, start, steps, now);
+    }
+
+    /** Same rule as the polling monitor: one event per changed SRS Figure 5.2 step (AT-10). */
+    private void apply(BackendServer server, ServerState start, List<ServerState> steps, double now) {
+        ServerState last = steps.get(steps.size() - 1);
+        if (last.status() == start.status()) {
+            server.changeState(last);
+            return;
+        }
+        for (ServerState step : steps) {
+            HealthStatus previous = server.changeState(step);
+            if (previous != step.status()) {
+                bus.publish(new HealthEvent(server.id(), previous, step.status(), now)); // step 4
+            }
         }
     }
 }

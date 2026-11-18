@@ -181,6 +181,22 @@ class HeartbeatHealthMonitorTest {
     }
 
     @Test
+    void slowBackendAtTheEndOfSlowStartPublishesTwoFigureSteps() {
+        // SRS Figure 5.2 has no RECOVERING -> DEGRADED (AT-10).
+        monitor.start();
+        scheduler.schedule(30.1, s2::crash);
+        scheduler.schedule(60.1, s2::restart);
+        scheduler.schedule(60.2, () -> s2.setSlowdownFactor(2.0));
+
+        scheduler.runUntil(71.0);
+
+        assertEquals(List.of(
+                new HealthEvent("S2", HealthStatus.RECOVERING, HealthStatus.HEALTHY, 70.5),
+                new HealthEvent("S2", HealthStatus.HEALTHY, HealthStatus.DEGRADED, 70.5)),
+                events.subList(events.size() - 2, events.size()));
+    }
+
+    @Test
     void producesTheSameTransitionsAsThePollingMonitor() {
         // Decision on #81: the monitors differ only in detection time and message count.
         assertEquals(transitions(false), transitions(true));

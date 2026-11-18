@@ -36,6 +36,11 @@ final class HalfOpenState implements CircuitState {
     }
 
     @Override
+    public boolean admitsTraffic() {
+        return !trialInFlight;
+    }
+
+    @Override
     public CircuitState onSuccess(double now) {
         return new ClosedState(config);
     }

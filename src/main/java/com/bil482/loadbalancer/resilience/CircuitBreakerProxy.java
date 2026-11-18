@@ -100,9 +100,14 @@ public final class CircuitBreakerProxy implements Backend {
         return target.status();
     }
 
+    /**
+     * The backend's observed health accepts traffic and its circuit admits a request
+     * (SRS UC-01 step 2). This is how the load balancer leaves OPEN circuits out of the
+     * candidates while it sees only the {@link Backend} interface (Architecture C5).
+     */
     @Override
     public boolean acceptsTraffic() {
-        return target.acceptsTraffic();
+        return target.acceptsTraffic() && current().admitsTraffic();
     }
 
     @Override

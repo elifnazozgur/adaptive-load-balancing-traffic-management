@@ -62,7 +62,8 @@ class HealthMetricsTest {
             RunReport complete = report(metrics, 12);
             assertEquals(10400, complete.recoveryMs().orElseThrow(), 1e-9);
             assertEquals(96, complete.monitoringMsgs()); // 24 rounds * 2 servers * 2 messages
-            assertEquals(3, complete.failed());
+            assertEquals(2, complete.failed()); // the request routed while server-1 is DOWN is filtered out (#84)
+            assertEquals(1, complete.rejected());
             assertTrue(partial.recoveryMs().isEmpty()); // the earlier report is a snapshot
             String[] row = CsvExporter.toCsv(List.of(complete)).split("\r\n")[1].split(",", -1);
             assertEquals(List.of("400.000", "10400.000", "2", "96"),

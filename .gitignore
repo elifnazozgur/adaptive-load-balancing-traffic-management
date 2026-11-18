@@ -38,6 +38,11 @@ target/
 .DS_Store
 Thumbs.db
 
+# Optional Python reproduction / plotting environment
+.venv/
+__pycache__/
+*.py[cod]
+
 # Experiment output
 results/*.csv
 !results/.gitkeep

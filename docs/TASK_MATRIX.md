@@ -1,4 +1,59 @@
-# PA2 Task Matrix
+# Project Task Matrix
+
+## Final-delivery snapshot
+
+As of 18 November 2026 (Europe/Istanbul). GitHub issues remain open until delivery is merged.
+PRs marked "In review" are ready for teammate review; this does not mean the issue is complete.
+Issue #96 remains externally blocked on repository protection even though its evidence has a PR.
+
+| Issue | Work | Responsible | PR(s) | Status |
+|---|---|---|---|---|
+| [#72](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/72) | server: actual operating condition (crash, restart, slowdown) | `baseru` | [#105](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/105) | Merged |
+| [#73](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/73) | experiment: Scenario, ExperimentConfig and the five predefined scenarios | `elifnazozgur` | [#115](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/115) | Merged |
+| [#74](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/74) | ci: coverage threshold and package-cycle check | `elifnazozgur` | [#116](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/116) | Changes requested |
+| [#75](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/75) | server.state: observed health states (State pattern) | `baseru` | [#107](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/107) | Merged |
+| [#76](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/76) | resilience: CircuitBreakerProxy and circuit states | `afeyza` | [#109](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/109) | Merged |
+| [#77](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/77) | command: fail-server, recover-server and degrade-server commands | `afeyza` | [#110](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/110) | Merged |
+| [#78](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/78) | metrics: MetricsCollector, LatencyRecorder, FairnessIndex, RunReport | `baseru` | [#106](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/106) | Merged |
+| [#79](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/79) | metrics: CsvExporter | `afeyza` | [#111](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/111) | Merged |
+| [#80](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/80) | health: HealthEvent and PollingHealthMonitor | `afeyza` | [#112](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/112) | Merged |
+| [#81](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/81) | health: HeartbeatHealthMonitor | `afeyza` | [#117](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/117) | Merged |
+| [#82](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/82) | server.state: slow start in RECOVERING (UC-03.1) | `baseru` | [#108](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/108) | Merged |
+| [#83](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/83) | resilience: FaultToleranceManager | `afeyza` | [#114](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/114) | Merged |
+| [#84](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/84) | balancer: candidate filtering by health, circuit and admission factor | `elifnazozgur` | [#118](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/118) | In review |
+| [#85](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/85) | balancer: retry policy and request timeout | `elifnazozgur` | [#119](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/119) | In review |
+| [#86](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/86) | metrics: detection, recovery and monitoring metrics | `baseru` | [#113](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/113) | Merged |
+| [#87](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/87) | experiment: ScenarioRunner | `elifnazozgur` | [#120](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/120), [#123](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/123) | In review |
+| [#88](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/88) | cli: command-line interface replaces the demo main | `elifnazozgur` | [#121](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/121) | In review |
+| [#89](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/89) | experiment: monitoring interval sweep and breaker/retry grid | `elifnazozgur` | [#122](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/122), [#124](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/124) | In review |
+| [#90](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/90) | perf: JMH dispatch benchmark and 1,000,000-request run time | `baseru` | [#126](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/126) | In review |
+| [#91](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/91) | test: AT-01, AT-03, AT-04 (UC-01) | `afeyza` | — | Open |
+| [#92](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/92) | test: AT-07, AT-08, AT-10 (UC-03) | `afeyza` | — | Open |
+| [#93](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/93) | test: AT-09, AT-11 (circuit breaker, availability) | `elifnazozgur` | — | Open |
+| [#94](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/94) | test: AT-12, AT-13, AT-14, AT-19 (experiment and CSV) | `baseru` | [#125](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/125) | In review |
+| [#95](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/95) | test: AT-06 (exit code), AT-20, AT-22 | `afeyza` | — | Open |
+| [#96](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/96) | test: AT-18, AT-21 (extensibility, security inspection) | `baseru` | [#127](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/127) | Evidence in review; AT-21 protection blocked |
+| [#97](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/97) | experiments: run the full campaign and commit the CSVs | `baseru` | [#128](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/128) | In review |
+| [#98](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/98) | docs: update SDD, Architecture and Pattern Mapping to the full system | `elifnazozgur` | — | Open |
+| [#99](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/99) | docs: final README and TASK_MATRIX | `baseru` | This PR | This PR |
+| [#100](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/100) | experiments: charts and findings against the hypotheses | `baseru` | [#129](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/129) | In review |
+| [#101](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/101) | test: acceptance campaign and test report | `afeyza` | — | Open |
+| [#102](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/102) | docs: final report | `elifnazozgur` | — | Open |
+| [#103](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/103) | presentation and demo | `afeyza` | — | Open |
+| [#104](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/104) | release v1.0.0 and project closure | `elifnazozgur` | — | Open |
+
+The current implementation stack is #118 → #119 → #120 → #121 → #122 → #123 → #124 → #125 → #126 → #127 → #128 → #129 → this PR. Merge parent PRs before their children and retarget after each parent merges. The #96 evidence PR can be reviewed without claiming its external protection blocker is resolved.
+
+## PA3 section work
+
+Newly assigned documentation work is tracked separately from the final-delivery snapshot.
+
+| Issue | Section | Responsible | Status |
+|---|---|---|---|
+| [#130](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/130) | SDD §1–4: full-system overview, context, features and assumptions | `baseru` | Open; assigned 18 November 2026 |
+
+## PA2 historical delivery
+
 
 Project Assignment 2 implements **UC-02 Switch Load-Balancing Strategy at Runtime**.
 This table lists every PA2 work item, the member responsible for it and the pull request that delivered it.

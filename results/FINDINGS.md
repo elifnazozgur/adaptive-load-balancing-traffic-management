@@ -12,7 +12,7 @@ RR = Round Robin, WRR = Weighted Round Robin, LC = Least Connections, RND = Rand
 ADP = Adaptive. Bars show the mean across seeds; error bars are **sample standard
 deviations**, not confidence intervals or significance tests. Count axes clip lower
 SD whiskers at zero; numeric SD values are retained in the JSON. Successful-request
-P95 latency uses a logarithmic axis so small and large latency values remain visible.
+P95 and P99 latency use logarithmic axes so small and large latency values remain visible.
 Availability/fairness axes start at zero. Backend shares count all final outcomes
 attributed to each backend, divided by all outcomes; intermediate retry attempts are
 excluded, and unrouted rejections can make the stack total less than 100%.
@@ -35,7 +35,7 @@ means a descriptive match in these runs, not a universal claim or a statistical 
 
 ## Figures by scenario
 
-Each figure contains latency, availability, fairness and backend shares. Vector SVG
+Each figure contains P95/P99 latency, availability, fairness and backend shares. Vector SVG
 versions are beside the PNGs for export and editing.
 
 ![EQUAL](charts/EQUAL.png)
@@ -43,6 +43,53 @@ versions are beside the PNGs for export and editing.
 ![HOT_SPOT](charts/HOT_SPOT.png)
 ![SERVER_FAILURE](charts/SERVER_FAILURE.png)
 ![BURST](charts/BURST.png)
+
+## P99 tail-latency check
+
+P99 is the nearest-rank 99th percentile of **successful requests within one run**.
+The table reports mean ± sample SD of the five per-run P99 values in milliseconds;
+it is not the P99 of requests pooled across seeds. In the revised base campaign,
+both monitors have the same P99 means and SDs shown below. Other latency metrics
+can still differ between monitors. Retry and breaker are enabled in these base runs.
+
+| Scenario | RR | WRR | LC | Random | Adaptive |
+|---|---:|---:|---:|---:|---:|
+| EQUAL | 42.554 ± 2.239 | 42.554 ± 2.239 | 44.158 ± 2.580 | 108.917 ± 4.786 | 43.930 ± 2.491 |
+| HETEROGENEOUS | 3007.557 ± 0.757 | 38.819 ± 1.749 | 57.437 ± 0.754 | 3006.041 ± 0.536 | 43.986 ± 2.133 |
+| HOT_SPOT | 261.234 ± 12.918 | 215.599 ± 13.058 | 117.625 ± 4.625 | 326.627 ± 7.893 | 123.508 ± 4.127 |
+| SERVER_FAILURE | 86.700 ± 23.954 | 85.634 ± 24.255 | 86.511 ± 24.020 | 184.155 ± 49.620 | 86.564 ± 23.972 |
+| BURST | 1009.915 ± 0.013 | 1009.923 ± 0.009 | 1009.918 ± 0.009 | 1009.921 ± 0.009 | 1009.926 ± 0.009 |
+
+The main strategy conclusions also hold for P99: WRR leads HETEROGENEOUS, LC and
+Adaptive lead HOT_SPOT, and Random has a longer tail even in EQUAL. The small
+SERVER_FAILURE differences among the four non-Random strategies are much smaller
+than the between-seed SD; no significance test of their paired differences was performed.
+BURST's nearly identical successful-request P99 must be read alongside its roughly
+74.316% availability: unsuccessful requests are excluded from latency percentiles.
+
+The independent-phase correction changes HOT_SPOT P99 as follows (the means apply
+to both monitors):
+
+| Strategy | Previous mean P99 (ms) | Revised mean P99 (ms) | Change |
+|---|---:|---:|---:|
+| RR | 258.775 | 261.234 | +0.95% |
+| WRR | 207.830 | 215.599 | +3.74% |
+| LC | 117.670 | 117.625 | −0.04% |
+| Random | 306.727 | 326.627 | +6.49% |
+| Adaptive | 124.612 | 123.508 | −0.89% |
+
+EQUAL, HETEROGENEOUS and BURST P99 are unchanged. SERVER_FAILURE polling P99 changes
+from 85.560 to 86.700 ms for RR, 85.377 to 85.634 ms for WRR, and 184.828 to
+184.155 ms for Random; LC and Adaptive are unchanged. These are descriptive paired
+comparisons over five seeds, not significance tests.
+
+All 650 percentile triples satisfy `0 <= P50 <= P95 <= P99`. P99 mean and sample SD
+were independently checked with Decimal arithmetic for all **130 five-seed groups**:
+50 base, 40 sweep and 40 grid groups. P99 changes in 74 base, 107 sweep and 49 grid
+runs relative to the original phase-aligned dataset. The full before/after base
+comparison is in [charts/p99-validation.json](charts/p99-validation.json); sweep/grid
+P99 summaries are retained in [charts/summary.json](charts/summary.json).
+[P99 validation evidence](../docs/evidence/100-p99.md) records the checks and limits.
 
 ## Monitoring interval sweep
 
@@ -98,9 +145,13 @@ from the dependency-free Java simulator:
 python3 -m venv .venv
 .venv/bin/python -m pip install -r tools/requirements-charts.txt
 .venv/bin/python tools/plot_campaign.py --out results/reproduced-charts
+.venv/bin/python tools/check_p99.py --charts results/reproduced-charts --baseline-commit e9029b63b0c25a5accbeba5787e340fa6116f32c
 ```
 
 On Windows, use `.venv\Scripts\python` instead. The script verifies the manifest hashes
 and complete matrix before drawing. It emits seven PNG/SVG pairs and `summary.json`.
+The optional second command uses only the Python standard library and local Git
+history to verify all P99 summaries and write `p99-validation.json`. Fetch the full
+repository history if the baseline revision is absent from a shallow clone.
 Fonts/rendering can vary across platforms; numeric summaries and CSV inputs are the
 reproducibility boundary. Rendering was checked with the pinned packages and DejaVu Sans.

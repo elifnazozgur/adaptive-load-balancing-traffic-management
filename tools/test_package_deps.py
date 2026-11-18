@@ -42,6 +42,29 @@ class PackageDepsTest(unittest.TestCase):
             self.assertEqual(set(), graph["com.bil482.loadbalancer.core"])
             self.assertEqual({"com.bil482.loadbalancer.core"}, graph["com.bil482.loadbalancer.server"])
 
+    def test_comment_marker_inside_string_does_not_hide_a_reference(self):
+        # Review on #116: "//" inside a string must not start a comment, or the cycle
+        # alpha -> beta -> alpha passed with exit code 0.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, "com.bil482.loadbalancer.alpha", "A",
+                  'class UseB { Object f() { return "https://example/" + new com.bil482.loadbalancer.beta.B(); } }')
+            write(root, "com.bil482.loadbalancer.beta", "B", "import com.bil482.loadbalancer.alpha.A;")
+            graph = package_deps.build_graph(root)
+            self.assertEqual({"com.bil482.loadbalancer.beta"}, graph["com.bil482.loadbalancer.alpha"])
+            self.assertEqual(1, package_deps.main(["--src", tmp]))
+
+    def test_class_names_inside_literals_are_not_dependencies(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write(root, "com.bil482.loadbalancer.alpha", "A",
+                  'class Names { String s = "com.bil482.loadbalancer.beta.B"; char c = \'"\';\n'
+                  '  String t = """\n    import com.bil482.loadbalancer.beta.B;\n    """; }')
+            write(root, "com.bil482.loadbalancer.beta", "B", "import com.bil482.loadbalancer.alpha.A;")
+            graph = package_deps.build_graph(root)
+            self.assertEqual(set(), graph["com.bil482.loadbalancer.alpha"])
+            self.assertEqual(0, package_deps.main(["--src", tmp]))
+
     def test_missing_sources_exit_code_2(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(2, package_deps.main(["--src", tmp]))

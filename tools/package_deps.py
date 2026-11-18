@@ -3,7 +3,8 @@
 
 Reads the Java sources under src/main/java, builds the graph of dependencies between
 packages of com.bil482.loadbalancer from their import statements and same-package-free
-fully qualified references, prints it and checks that it has no cycle.
+fully qualified references, prints it and checks that it has no cycle. Comments and
+string, text-block and char literals are ignored.
 
     python3 tools/package_deps.py            # print the edges, exit 1 on a cycle
     python3 tools/package_deps.py --mermaid  # print the graph as a Mermaid flowchart
@@ -24,7 +25,20 @@ PACKAGE_RE = re.compile(r"^\s*package\s+([\w.]+)\s*;", re.MULTILINE)
 IMPORT_RE = re.compile(r"^\s*import\s+(?:static\s+)?([\w.]+)(?:\.\*)?\s*;", re.MULTILINE)
 # Fully qualified names written in the code, for example in Javadoc {@link} or a cast.
 QUALIFIED_RE = re.compile(r"\b(" + re.escape(ROOT_PACKAGE) + r"(?:\.[a-z]\w*)*)\.[A-Z]\w*")
-COMMENT_RE = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
+# Comments and string, text-block and char literals, matched in one left-to-right pass so
+# that "//" inside a string does not start a comment and a class name inside a string or a
+# comment is not taken as a dependency.
+NON_CODE_RE = re.compile(
+    r'"""(?:\\[\s\S]|(?!""")[^\\])*"""'
+    r'|"(?:\\[^\r\n]|[^"\\\r\n])*"'
+    r"|'(?:\\[^\r\n]|[^'\\\r\n])*'"
+    r'|/\*[\s\S]*?\*/|//[^\r\n]*'
+)
+
+
+def mask_non_code(source):
+    """Replaces comments and literals with spaces, keeping line breaks, so tokens stay apart."""
+    return NON_CODE_RE.sub(lambda match: re.sub(r"[^\r\n]", " ", match.group()), source)
 
 
 def short(package):
@@ -50,16 +64,15 @@ def build_graph(source_dir):
         raise ValueError(f"no Java files under {source_dir}")
     sources = {}
     for path in files:
-        text = path.read_text(encoding="utf-8")
-        match = PACKAGE_RE.search(text)
+        code = mask_non_code(path.read_text(encoding="utf-8"))
+        match = PACKAGE_RE.search(code)
         if match is None:
             raise ValueError(f"no package declaration in {path}")
-        sources.setdefault(match.group(1), []).append(text)
+        sources.setdefault(match.group(1), []).append(code)
     known = {p for p in sources if p == ROOT_PACKAGE or p.startswith(ROOT_PACKAGE + ".")}
     graph = {p: set() for p in known}
     for package in known:
-        for text in sources[package]:
-            code = COMMENT_RE.sub("", text)
+        for code in sources[package]:
             names = IMPORT_RE.findall(code) + [m + ".X" for m in QUALIFIED_RE.findall(code)]
             for name in names:
                 target = target_package(name, known)

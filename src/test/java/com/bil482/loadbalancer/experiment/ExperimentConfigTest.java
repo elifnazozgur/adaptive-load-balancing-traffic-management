@@ -66,6 +66,8 @@ class ExperimentConfigTest {
         assertEquals(0.25, p.probeInterval());
         assertEquals(2.0, p.heartbeatInterval());
         assertEquals(SimulationParameters.DEFAULTS.withProbeInterval(0.25).withHeartbeatInterval(2.0), p);
+        assertEquals(6.0, p.withHeartbeatTimeout(6.0).heartbeatTimeout());
+        assertEquals(2.0, p.withHeartbeatTimeout(6.0).heartbeatInterval());
         assertEquals(SimulationParameters.DEFAULTS.requestTimeout(), p.requestTimeout());
         assertThrows(IllegalArgumentException.class, () -> SimulationParameters.DEFAULTS.withProbeInterval(0.0));
     }

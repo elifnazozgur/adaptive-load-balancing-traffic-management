@@ -42,6 +42,9 @@ import java.util.function.ToDoubleFunction;
  *   <li>The CSV format of §5.5.4 has no interval, breaker or retry column, so every variant
  *       gets its own file, for example {@code <timestamp>_SERVER_FAILURE_interval-250ms.csv}
  *       or {@code <timestamp>_BURST_breaker-off_retry-on.csv}.</li>
+ *   <li>In the sweep the heartbeat timeout scales with the interval (3 × interval, the
+ *       ratio of the §5.5.1 defaults; team decision 18 Nov 2026), so a longer interval
+ *       does not leave the timeout shorter than the interval.</li>
  *   <li>Messages per simulated second are {@code monitoring_msgs} divided by the run
  *       duration (succeeded ÷ throughput).</li>
  *   <li>Exit codes as the main command line: 0, 2 invalid arguments, 3 output not writable.</li>
@@ -51,6 +54,9 @@ public final class Experiments {
 
     /** Probe and heartbeat intervals of the sweep, in seconds (SRS §5.5.3). */
     static final List<Double> INTERVALS = List.of(0.25, 0.5, 1.0, 2.0);
+
+    /** Heartbeat timeout as a multiple of the interval, as in the defaults 0.5 s / 1.5 s. */
+    static final double HEARTBEAT_TIMEOUT_FACTOR = 3.0;
 
     private static final long FIRST_SEED = 42;
     private static final String USAGE = "Usage: Experiments sweep|grid [--seeds N] [--out DIR]";
@@ -146,7 +152,8 @@ public final class Experiments {
         List<Variant> variants = new ArrayList<>();
         for (double interval : INTERVALS) {
             SimulationParameters p = SimulationParameters.DEFAULTS.withProbeInterval(interval)
-                    .withHeartbeatInterval(interval);
+                    .withHeartbeatInterval(interval)
+                    .withHeartbeatTimeout(HEARTBEAT_TIMEOUT_FACTOR * interval);
             List<RunSpec> specs = new ArrayList<>();
             for (MonitorType monitor : MonitorType.values()) {
                 for (StrategyType strategy : StrategyType.values()) {

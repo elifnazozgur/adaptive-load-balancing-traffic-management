@@ -1,0 +1,104 @@
+23535 close(3)                          = 0
+23535 close(3)                          = 0
+23535 close(3)                          = 0
+23535 close(3)                          = 0
+23535 close(3)                          = 0
+23535 close(3)                          = 0
+23535 close(3)                          = 0
+23535 close(3)                          = 0
+23535 close(3)                          = 0
+23535 close(3)                          = 0
+23536 close(3)                          = 0
+23536 close(3)                          = 0
+23536 close(3)                          = 0
+23536 close(3)                          = 0
+23536 close(3)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 4
+23536 connect(4, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+23536 close(4)                          = 0
+23536 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 4
+23536 connect(4, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(5)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(5)                          = 0
+23536 close(6)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 --- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_MAPERR, si_addr=NULL} ---
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23544 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(4)                          = 0
+23536 close(7)                          = 0
+23536 socket(AF_INET, SOCK_STREAM, IPPROTO_IP) = 7
+23536 close(7)                          = 0
+23536 socket(AF_INET6, SOCK_STREAM, IPPROTO_IP) = 7
+23536 getsockname(0, 0x7f4582cb9ed0, [28]) = -1 ENOTSOCK (Socket operation on non-socket)
+23536 close(8)                          = 0
+23536 close(7)                          = 0
+23536 socket(AF_INET, SOCK_STREAM, IPPROTO_IP) = 7
+23536 setsockopt(7, SOL_SOCKET, SO_REUSEPORT, [1], 4) = 0
+23536 close(7)                          = 0
+23536 socketpair(AF_UNIX, SOCK_STREAM, 0, [7, 8]) = 0
+23536 close(8)                          = 0
+23536 close(6)                          = 0
+23536 close(6)                          = 0
+23552 +++ exited with 0 +++
+23540 +++ exited with 0 +++
+23541 +++ exited with 0 +++
+23538 +++ exited with 0 +++
+23545 +++ exited with 0 +++
+23542 +++ exited with 0 +++
+23536 +++ exited with 0 +++
+23551 +++ exited with 0 +++
+23550 +++ exited with 0 +++
+23549 +++ exited with 0 +++
+23544 +++ exited with 0 +++
+23548 +++ exited with 0 +++
+23547 +++ exited with 0 +++
+23539 +++ exited with 0 +++
+23553 +++ exited with 0 +++
+23543 +++ exited with 0 +++
+23537 +++ exited with 0 +++
+23546 +++ exited with 0 +++
+23535 +++ exited with 0 +++

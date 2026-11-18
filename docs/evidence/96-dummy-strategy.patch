@@ -1,0 +1,54 @@
+commit ebe554f2d617d62b4a94d899da0bdad5f11210bd
+Author:     Umut BAŞER <6vp6gc8982@privaterelay.appleid.com>
+AuthorDate: Wed Nov 18 16:00:25 2026 +0000
+Commit:     Umut BAŞER <6vp6gc8982@privaterelay.appleid.com>
+CommitDate: Wed Nov 18 16:00:25 2026 +0000
+
+    test(strategy): demonstrate two-file extensibility probe (#96)
+
+diff --git a/src/main/java/com/bil482/loadbalancer/balancer/strategy/DummyStrategy.java b/src/main/java/com/bil482/loadbalancer/balancer/strategy/DummyStrategy.java
+new file mode 100644
+index 0000000..29bd234
+--- /dev/null
++++ b/src/main/java/com/bil482/loadbalancer/balancer/strategy/DummyStrategy.java
+@@ -0,0 +1,21 @@
++package com.bil482.loadbalancer.balancer.strategy;
++
++import com.bil482.loadbalancer.core.Request;
++import com.bil482.loadbalancer.server.Backend;
++import java.util.List;
++import java.util.Optional;
++
++/**
++ * Pattern: Strategy (temporary AT-18 ConcreteStrategy).
++ * Intent: supply another selection algorithm through the existing interface.
++ * Motivation: measure NFR-M1 without special cases in the load balancer or CLI.
++ * Improvement: the Factory Method registration makes it selectable end to end.
++ * Metric: exactly two production files (this class and StrategyType) change.
++ */
++public final class DummyStrategy implements LoadBalancingStrategy {
++    @Override public Optional<Backend> select(Request request, List<Backend> candidates) {
++        return candidates.stream().findFirst();
++    }
++
++    @Override public String name() { return "DUMMY"; }
++}
+diff --git a/src/main/java/com/bil482/loadbalancer/balancer/strategy/StrategyType.java b/src/main/java/com/bil482/loadbalancer/balancer/strategy/StrategyType.java
+index 690d9b1..1ca75e1 100644
+--- a/src/main/java/com/bil482/loadbalancer/balancer/strategy/StrategyType.java
++++ b/src/main/java/com/bil482/loadbalancer/balancer/strategy/StrategyType.java
+@@ -29,6 +29,14 @@ import java.util.stream.Collectors;
+  */
+ public enum StrategyType {
+ 
++    DUMMY {
++        @Override
++        public LoadBalancingStrategy create(StrategyDependencies dependencies) {
++            Objects.requireNonNull(dependencies, "dependencies");
++            return new DummyStrategy();
++        }
++    },
++
+     ROUND_ROBIN {
+         @Override
+         public LoadBalancingStrategy create(StrategyDependencies dependencies) {

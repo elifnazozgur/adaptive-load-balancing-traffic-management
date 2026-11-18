@@ -1,0 +1,45 @@
+{
+  "check": "AT-21",
+  "status": "BLOCKED_ON_REPOSITORY_PROTECTION",
+  "simulation_runs": 50,
+  "network": {
+    "application_inet_bind_connect_listen_calls": 0,
+    "runtime_syscall_counts": {
+      "socket": 5,
+      "connect": 2,
+      "getsockname": 1,
+      "setsockopt": 1,
+      "socketpair": 1
+    },
+    "jdk_file_io_baseline_syscall_counts": {
+      "socket": 5,
+      "connect": 2,
+      "getsockname": 1,
+      "setsockopt": 1,
+      "socketpair": 1
+    },
+    "interpretation": "No bound/listening or connected TCP/UDP application endpoints. JVM transient INET capability probes and Unix IPC sockets also appear in a Java-only file-I/O baseline. A literal zero socket() calls claim would be false.",
+    "limitations": "Linux strace evidence for this JDK; not an OS-independent proof."
+  },
+  "dependency_pins": {
+    "junit-jupiter": "5.11.4 (test only)",
+    "jmh-core": "1.37 (opt-in only)",
+    "jmh-generator-annprocess": "1.37 (opt-in processor)",
+    "maven-compiler-plugin": "3.13.0 (including inherited profile)",
+    "maven-surefire-plugin": "3.5.2",
+    "maven-jar-plugin": "3.4.2",
+    "jacoco-maven-plugin": "0.8.12",
+    "build-helper-maven-plugin": "3.6.0",
+    "maven-shade-plugin": "3.6.0"
+  },
+  "runtime_dependencies": "Normal simulator uses Java SE only; JMH profile excluded.",
+  "github_actions": "checkout@v4 and setup-java@v4 are major-version tags, not immutable SHA pins.",
+  "repository_protection": {
+    "observed_at": "2026-11-18",
+    "main_sha": "f68687486aad2e9a85d0964d6e6370fa70b1d6dc",
+    "protected": false,
+    "rulesets_response_status": 403,
+    "rulesets_message": "Upgrade to GitHub Pro or make this repository public to enable this feature.",
+    "next_action": "Repository owner must resolve plan/protection and attest required review and CI. Repository visibility was not changed."
+  }
+}

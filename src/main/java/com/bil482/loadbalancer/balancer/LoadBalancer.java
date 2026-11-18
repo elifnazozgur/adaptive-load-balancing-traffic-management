@@ -67,6 +67,7 @@ public final class LoadBalancer implements RequestHandler {
     private final EventBus bus;
     private final SimulationScheduler scheduler;
     private final RandomGenerator routingStream;
+    private final RetryPolicy retryPolicy;
     private final Set<String> removedFromPool = new HashSet<>();
     private LoadBalancingStrategy strategy;
 
@@ -87,7 +88,19 @@ public final class LoadBalancer implements RequestHandler {
         this.bus = Objects.requireNonNull(bus, "bus");
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
         this.routingStream = null;
+        this.retryPolicy = RetryPolicy.NONE;
         bus.subscribe(HealthEvent.class, this::onHealthEvent);
+    }
+
+    /**
+     * Creates a load balancer with one attempt per request and no timeout.
+     *
+     * @see #LoadBalancer(ServerRegistry, LoadBalancingStrategy, EventBus, SimulationScheduler,
+     *      RandomGenerator, RetryPolicy)
+     */
+    public LoadBalancer(ServerRegistry registry, LoadBalancingStrategy strategy,
+                        EventBus bus, SimulationScheduler scheduler, RandomGenerator routingStream) {
+        this(registry, strategy, bus, scheduler, routingStream, RetryPolicy.NONE);
     }
 
     /**
@@ -95,18 +108,20 @@ public final class LoadBalancer implements RequestHandler {
      *
      * @param registry      the backends to route to, normally wrapped in circuit-breaker proxies
      * @param strategy      the strategy that is active at the start of the run
-     * @param bus           the bus on which completion events are published
-     * @param scheduler     gives the current simulation time
+     * @param bus           the bus on which events are published and HealthEvents received
+     * @param scheduler     gives the current simulation time and runs attempt timeouts
      * @param routingStream the run's seeded routing stream, used for admission draws
      *                      (SRS UC-01 step 2, PF-6)
+     * @param retryPolicy   retry limit and attempt timeout, normally {@link RetryPolicy#DEFAULT}
      */
-    public LoadBalancer(ServerRegistry registry, LoadBalancingStrategy strategy,
-                        EventBus bus, SimulationScheduler scheduler, RandomGenerator routingStream) {
+    public LoadBalancer(ServerRegistry registry, LoadBalancingStrategy strategy, EventBus bus,
+                        SimulationScheduler scheduler, RandomGenerator routingStream, RetryPolicy retryPolicy) {
         this.registry = Objects.requireNonNull(registry, "registry");
         this.strategy = Objects.requireNonNull(strategy, "strategy");
         this.bus = Objects.requireNonNull(bus, "bus");
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
         this.routingStream = Objects.requireNonNull(routingStream, "routingStream");
+        this.retryPolicy = Objects.requireNonNull(retryPolicy, "retryPolicy");
         bus.subscribe(HealthEvent.class, this::onHealthEvent);
     }
 
@@ -121,11 +136,25 @@ public final class LoadBalancer implements RequestHandler {
     }
 
     /**
-     * Chooses a backend with the active strategy and forwards the request to it.
-     * When the request completes, a {@link RequestCompletedEvent} is published and then the
-     * callback is called once. If no backend is a candidate, or the strategy finds none, the
-     * request completes at once with {@link Outcome#REJECTED_NO_BACKEND} (UC-01 2a, ADR-08:
-     * failures are values).
+     * Chooses a backend with the active strategy and forwards the request to it, retrying on
+     * a different backend when an attempt fails (SRS UC-01). When the request completes, a
+     * {@link RequestCompletedEvent} is published and then the callback is called exactly
+     * once, for the final outcome only.
+     *
+     * <ul>
+     *   <li>No candidate on the first attempt → {@link Outcome#REJECTED_NO_BACKEND}
+     *       (UC-01 2a).</li>
+     *   <li>{@code FAILED}, {@code TIMEOUT}, {@code REJECTED_CIRCUIT_OPEN} and
+     *       {@code REJECTED_QUEUE_FULL} count as failures for retry (UC-01 4a, 5a, 5b, 6a).
+     *       With attempts left, the request is sent at once to a backend it has not tried
+     *       yet.</li>
+     *   <li>No attempts left, or no untried candidate left → the request ends with the
+     *       outcome of its last attempt, for example {@code FAILED} or {@code TIMEOUT}
+     *       (UC-01 6b).</li>
+     *   <li>An attempt that times out is not cancelled: the backend still serves it and
+     *       frees the connection, but its late response is ignored (UC-01 postcondition: no
+     *       leaked connection).</li>
+     * </ul>
      *
      * @throws IllegalStateException if an admission draw is needed but this load balancer
      *                               was created without a routing stream
@@ -134,17 +163,79 @@ public final class LoadBalancer implements RequestHandler {
     public void handle(Request request, ResponseCallback callback) {
         Objects.requireNonNull(request, "request");
         Objects.requireNonNull(callback, "callback");
+        attempt(request, List.of(), null, callback);
+    }
 
-        // UC-01 step 2: only backends that accept traffic, admitted with probability f.
-        List<Backend> candidates = candidates();
+    private void attempt(Request request, List<String> tried, Response lastFailure, ResponseCallback callback) {
+        // UC-01 step 2: only backends that accept traffic, admitted with probability f,
+        // and on a retry only backends this request has not tried (6a).
+        List<Backend> candidates = untried(candidates(), tried);
         // UC-02 step 7: the strategy active at this moment makes the decision.
         Optional<Backend> chosen = strategy.select(request, candidates);
         if (chosen.isEmpty()) {
-            complete(new Response(request, Outcome.REJECTED_NO_BACKEND, null, scheduler.now()), callback);
+            complete(lastFailure != null ? lastFailure
+                    : new Response(request, Outcome.REJECTED_NO_BACKEND, null, scheduler.now()), callback);
             return;
         }
-        // The chosen backend is fixed for this request, so a later switch does not move it.
-        chosen.get().handle(request, response -> complete(response, callback));
+        Backend backend = chosen.get();
+        List<String> triedNow = append(tried, backend.id());
+        boolean[] settled = new boolean[1];
+        if (retryPolicy.attemptTimeout() != Double.POSITIVE_INFINITY) {
+            scheduler.schedule(scheduler.now() + retryPolicy.attemptTimeout(), () -> {
+                if (!settled[0]) {
+                    settled[0] = true;
+                    // UC-01 6a: the attempt timed out on this backend.
+                    afterFailure(new Response(request, Outcome.TIMEOUT, backend.id(), scheduler.now()),
+                            triedNow, callback);
+                }
+            });
+        }
+        // The chosen backend is fixed for this attempt, so a later switch does not move it.
+        backend.handle(request, response -> {
+            if (settled[0]) {
+                return; // late response of a timed-out attempt
+            }
+            settled[0] = true;
+            if (response.outcome() == Outcome.SUCCESS) {
+                complete(response, callback);
+            } else {
+                afterFailure(response, triedNow, callback);
+            }
+        });
+    }
+
+    private void afterFailure(Response failure, List<String> tried, ResponseCallback callback) {
+        Request request = failure.request();
+        if (request.attempt() >= retryPolicy.maxAttempts()) {
+            complete(failure, callback); // UC-01 6b
+            return;
+        }
+        attempt(request.nextAttempt(), tried, failure, callback); // UC-01 6a
+    }
+
+    private static List<Backend> untried(List<Backend> candidates, List<String> tried) {
+        if (tried.isEmpty()) {
+            return candidates;
+        }
+        List<Backend> left = new ArrayList<>(candidates.size());
+        for (Backend backend : candidates) {
+            if (!tried.contains(backend.id())) {
+                left.add(backend);
+            }
+        }
+        return left;
+    }
+
+    private static List<String> append(List<String> tried, String id) {
+        List<String> next = new ArrayList<>(tried.size() + 1);
+        next.addAll(tried);
+        next.add(id);
+        return next;
+    }
+
+    /** Returns the retry limit and attempt timeout of this load balancer. */
+    public RetryPolicy retryPolicy() {
+        return retryPolicy;
     }
 
     /**

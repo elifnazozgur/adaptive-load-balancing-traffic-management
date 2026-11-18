@@ -40,6 +40,11 @@ final class OpenState implements CircuitState {
     }
 
     @Override
+    public boolean admitsTraffic() {
+        return false;
+    }
+
+    @Override
     public CircuitState onSuccess(double now) {
         return this;
     }

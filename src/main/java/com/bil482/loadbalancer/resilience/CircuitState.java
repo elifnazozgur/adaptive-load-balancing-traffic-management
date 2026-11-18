@@ -34,6 +34,15 @@ interface CircuitState {
      */
     boolean allowsRequest(double now);
 
+    /**
+     * Whether the load balancer may pick this backend as a candidate (SRS UC-01 step 2).
+     * Unlike {@link #allowsRequest(double)} it uses up nothing. OPEN and a HALF_OPEN circuit
+     * whose trial is in flight return {@code false}.
+     */
+    default boolean admitsTraffic() {
+        return true;
+    }
+
     /** A counted success (UC-01 step 6); returns the next state. */
     CircuitState onSuccess(double now);
 

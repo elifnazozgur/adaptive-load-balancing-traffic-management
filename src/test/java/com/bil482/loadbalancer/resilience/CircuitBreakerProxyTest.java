@@ -2,6 +2,7 @@ package com.bil482.loadbalancer.resilience;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -72,6 +73,43 @@ class CircuitBreakerProxyTest {
                 () -> assertEquals(HealthStatus.RECOVERING, backend.status()),
                 () -> assertTrue(backend.acceptsTraffic()),
                 () -> assertEquals(0.4, backend.admissionFactor()));
+    }
+
+    @Test
+    void openCircuitIsNotACandidateUntilTheCoolDownEnds() {
+        assertTrue(proxy.acceptsTraffic());
+        failTimes(5);
+        assertFalse(proxy.acceptsTraffic(), "UC-01 step 2: OPEN circuit is left out");
+
+        scheduler.runUntil(2.0);
+        assertEquals(CircuitStatus.HALF_OPEN, proxy.circuitStatus());
+        assertTrue(proxy.acceptsTraffic(), "HALF_OPEN admits the trial request");
+
+        server.hold();
+        proxy.handle(new Request("trial", scheduler.now(), 1, 1.0), responses::add);
+        assertFalse(proxy.acceptsTraffic(), "no candidate while the trial is in flight");
+
+        server.completeHeld(Outcome.SUCCESS);
+        assertEquals(CircuitStatus.CLOSED, proxy.circuitStatus());
+        assertTrue(proxy.acceptsTraffic());
+    }
+
+    @Test
+    void healthThatRefusesTrafficWinsOverAClosedCircuit() {
+        server.observe(HealthStatus.DOWN, false, 0.0);
+        assertEquals(CircuitStatus.CLOSED, proxy.circuitStatus());
+        assertFalse(proxy.acceptsTraffic());
+    }
+
+    @Test
+    void askingForCandidacyDoesNotUseTheTrialPermit() {
+        failTimes(5);
+        scheduler.runUntil(2.0);
+        for (int i = 0; i < 3; i++) {
+            assertTrue(proxy.acceptsTraffic());
+        }
+        server.answerWith(Outcome.SUCCESS);
+        assertEquals(Outcome.SUCCESS, send().outcome());
     }
 
     @Test

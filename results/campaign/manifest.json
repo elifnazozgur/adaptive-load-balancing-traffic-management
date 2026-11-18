@@ -1,0 +1,50 @@
+{
+  "source_commit": "85a23a205a75d56585dc77e671336355eb366517",
+  "production_source_tree": "2633e129ba3ad1692a0f97fb351652fbcd501c0d",
+  "jar_sha256": "1cab2016cb8cd6556f374ca14a222ab04f8b432428bba4f771e9b9f68d3d465b",
+  "machine": {
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "logical_cpus": 5,
+    "java": "openjdk version \"17.0.21\" 2026-10-20\nOpenJDK Runtime Environment Temurin-17.0.21+9 (build 17.0.21+9)\nOpenJDK 64-Bit Server VM Temurin-17.0.21+9 (build 17.0.21+9, mixed mode, sharing)",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "cpu.max": "400000 100000",
+    "memory.max": "17179869184"
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "requests_for_nonfixed_scenarios": 100000,
+  "fixed_scenario_duration_seconds": 100,
+  "timezone_for_filenames": "Europe/Istanbul",
+  "counts": {
+    "base": 250,
+    "sweep": 200,
+    "grid": 200
+  },
+  "total_runs": 650,
+  "replay_byte_identical": true,
+  "csv_sha256": {
+    "base/2026-11-18T19-04-58_BURST.csv": "8e878bb19caa160ca7fd344179faf697f0e98daf44401bc7701b04f4bfd07b70",
+    "base/2026-11-18T19-04-58_EQUAL.csv": "56055a9f52b14075717be4ef8e374e63434681d07b54909db1789d6de67c13a8",
+    "base/2026-11-18T19-04-58_HETEROGENEOUS.csv": "9294aceac8811d352c1cb83af81cc2200fb8db93030b20d6bd87e08f56f8d60e",
+    "base/2026-11-18T19-04-58_HOT_SPOT.csv": "1d8295ad567ddbc8a9ed08238a167339901f915ecbd382331e9c8f54b2fa5cb0",
+    "base/2026-11-18T19-04-58_SERVER_FAILURE.csv": "9ea6cb5a4b36a8cee73ceb829742fb9f591cfaf88ccb045744a2d995a63de6ef",
+    "grid/2026-11-18T19-05-16_BURST_breaker-off_retry-off.csv": "e3819f7891b394442249787d7400f8d7cfc8f48d7e36bf20bf1a7f03320484b1",
+    "grid/2026-11-18T19-05-16_BURST_breaker-off_retry-on.csv": "c83357de318e92eda620753511ea3e7cba354980d8fcb5518dccfd0bbdfc7ec5",
+    "grid/2026-11-18T19-05-16_BURST_breaker-on_retry-off.csv": "e3819f7891b394442249787d7400f8d7cfc8f48d7e36bf20bf1a7f03320484b1",
+    "grid/2026-11-18T19-05-16_BURST_breaker-on_retry-on.csv": "c83357de318e92eda620753511ea3e7cba354980d8fcb5518dccfd0bbdfc7ec5",
+    "grid/2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-off.csv": "87cdc35088c2b16e888fea05cdcc216a8ec5f7284c3821816441ac391dc54269",
+    "grid/2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-on.csv": "8a0c4eb563877b6015630d1feb38d07b0f72b8c76c0b66986af1ab1a45156be3",
+    "grid/2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-off.csv": "87cdc35088c2b16e888fea05cdcc216a8ec5f7284c3821816441ac391dc54269",
+    "grid/2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-on.csv": "8a0c4eb563877b6015630d1feb38d07b0f72b8c76c0b66986af1ab1a45156be3",
+    "sweep/2026-11-18T19-05-13_SERVER_FAILURE_interval-1000ms.csv": "1813ecf1b275f41606da833dd971cc462f29519e1fc05b33dfdfebe8db665de4",
+    "sweep/2026-11-18T19-05-13_SERVER_FAILURE_interval-2000ms.csv": "f7e34c2010a32d24718ec4ab2e9cfcdabe6492299e7ded2180470d1fdb631a6f",
+    "sweep/2026-11-18T19-05-13_SERVER_FAILURE_interval-250ms.csv": "a056769a65437b984dbb6f4581ebc8e986eaf2706c057fdf2cc8ea96e96abf54",
+    "sweep/2026-11-18T19-05-13_SERVER_FAILURE_interval-500ms.csv": "31db7a19aadd4a6f9e258f9ec93fa1315d592754e97de3654580b6053b3f79f6"
+  }
+}

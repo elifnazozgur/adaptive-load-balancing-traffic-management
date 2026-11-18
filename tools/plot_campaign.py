@@ -48,7 +48,11 @@ def grouped(rows, keys, fields):
 
 def save(fig, out, name):
     fig.savefig(out / (name + ".png"), dpi=180, metadata={"Software": "plot_campaign.py"})
-    fig.savefig(out / (name + ".svg"), metadata={"Date": None, "Creator": "plot_campaign.py"})
+    svg = out / (name + ".svg")
+    fig.savefig(svg, metadata={"Date": None, "Creator": "plot_campaign.py"})
+    # Matplotlib puts insignificant trailing spaces in path records. Keep exported
+    # vector diffs clean without changing the SVG geometry or text.
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 

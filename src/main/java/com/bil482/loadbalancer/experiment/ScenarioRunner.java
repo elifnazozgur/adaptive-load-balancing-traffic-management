@@ -211,8 +211,11 @@ public final class ScenarioRunner {
             drive(fixed, end, requests);
             monitor.stop();
             try (metrics) {
+                // UC-04 step 5: a fixed scenario includes the whole arrival window,
+                // even when its final response happens just before that window ends.
+                double duration = fixed ? Math.max(end, lastCompletion) : lastCompletion;
                 return metrics.report(scenario.name(), spec.strategy().name(), spec.monitor().name(),
-                        spec.seed(), lastCompletion);
+                        spec.seed(), duration);
             }
         }
 

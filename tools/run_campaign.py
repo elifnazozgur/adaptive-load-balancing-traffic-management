@@ -127,6 +127,7 @@ def main():
             "jar_sha256": hashlib.sha256(jar.read_bytes()).hexdigest(), "machine": machine(args.java),
             "seeds": list(range(42, 42 + args.seeds)), "requests_for_nonfixed_scenarios": args.requests,
             "fixed_scenario_duration_seconds": 100, "timezone_for_filenames": "Europe/Istanbul",
+            "monitor_start_phase": "fourth independent split stream; uniform [0, selected monitor interval)",
             "counts": counts, "total_runs": sum(counts.values()), "replay_byte_identical": args.verify_replay,
             "csv_sha256": {str(f.relative_to(first)): hashlib.sha256(f.read_bytes()).hexdigest()
                            for f in sorted(first.rglob("*.csv"))},

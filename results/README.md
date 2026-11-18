@@ -14,6 +14,11 @@ work; `--requests` is ignored for these two scenarios. Grid runs use POLLING. Ba
 sweep runs enable breaker and retry. In the sweep, heartbeat timeouts are three times
 the intervals (0.75/1.5/3/6 seconds), the explicit method introduced by #124.
 
+The monitor starts at an independent seeded phase in `[0, interval)`. This is the
+fourth split stream, after the existing arrival/cost/routing streams, preserving
+their seeds. It prevents polling from always coinciding with the failure at t=30.
+The same seed supplies a paired phase fraction across monitor types/intervals.
+
 ## Reproduce
 
 Requires JDK 17+, Maven 3 and Python 3; the campaign tool uses only Python's standard

@@ -51,8 +51,9 @@ import java.util.function.Function;
  * <p>Design decisions:
  * <ul>
  *   <li>One {@link SplittableRandom} is created from the run seed and split, in this order,
- *       into the arrival, cost and routing streams, as in the PA2 UC-02 run, so the offered
- *       workload does not depend on the strategy (PF-6).</li>
+ *       into the arrival, cost and routing streams, as in the PA2 UC-02 run. A fourth
+ *       stream supplies an independent monitor start phase, without changing those
+ *       existing streams or the offered workload (PF-6).</li>
  *   <li>The actual failure and restart times are given to the metrics collector in the
  *       same simulation event as the command: the failure just before the crash, the
  *       restart just after it (#86).</li>
@@ -162,6 +163,7 @@ public final class ScenarioRunner {
             SplittableRandom arrivals = seeds.split();
             SplittableRandom costs = seeds.split();
             SplittableRandom routing = seeds.split();
+            SplittableRandom monitoring = seeds.split();
 
             List<BackendServer> servers = new ArrayList<>();
             for (ServerConfig config : scenario.backends()) {
@@ -206,7 +208,13 @@ public final class ScenarioRunner {
                         lastCompletion = Math.max(lastCompletion, response.completionTime());
                     });
             long requests = fixed ? ExperimentConfig.MAX_REQUESTS : spec.requests();
-            monitor.start();
+            // UC-04 measurement setup: avoid aligning every probe with the fixed fault
+            // timeline. The same seed gives a paired phase fraction across detectors;
+            // workload and routing retain their original independent streams.
+            double monitorInterval = spec.monitor() == MonitorType.POLLING
+                    ? p.probeInterval() : p.heartbeatInterval();
+            double monitorPhase = monitoring.nextDouble(monitorInterval);
+            scheduler.schedule(monitorPhase, monitor::start);
             workload.start(requests);
             drive(fixed, end, requests);
             monitor.stop();

@@ -200,16 +200,16 @@ run 199/200  SERVER_FAILURE_interval-2000ms  ADAPTIVE  HEARTBEAT  seed 45
 run 200/200  SERVER_FAILURE_interval-2000ms  ADAPTIVE  HEARTBEAT  seed 46
 
 Monitor     Interval  Detection ms            Msgs per sim s       
-POLLING     0.25 s    0.000 +/- 0.000         24.24 +/- 0.00
-HEARTBEAT   0.25 s    500.000 +/- 0.000       10.92 +/- 0.00
-POLLING     0.50 s    0.000 +/- 0.000         12.12 +/- 0.00
-HEARTBEAT   0.50 s    1000.000 +/- 0.000      5.46 +/- 0.00
-POLLING     1.00 s    0.000 +/- 0.000         6.06 +/- 0.00
-HEARTBEAT   1.00 s    2000.000 +/- 0.000      2.73 +/- 0.00
-POLLING     2.00 s    0.000 +/- 0.000         3.00 +/- 0.00
-HEARTBEAT   2.00 s    4000.000 +/- 0.000      1.35 +/- 0.00
-Results written to /tmp/campaign-y1c_tu9x/first/sweep/2026-11-18T19-05-13_SERVER_FAILURE_interval-250ms.csv
-Results written to /tmp/campaign-y1c_tu9x/first/sweep/2026-11-18T19-05-13_SERVER_FAILURE_interval-500ms.csv
-Results written to /tmp/campaign-y1c_tu9x/first/sweep/2026-11-18T19-05-13_SERVER_FAILURE_interval-1000ms.csv
-Results written to /tmp/campaign-y1c_tu9x/first/sweep/2026-11-18T19-05-13_SERVER_FAILURE_interval-2000ms.csv
-Wall-clock time: 3.1 s
+POLLING     0.25 s    137.312 +/- 54.975      24.18 +/- 0.00
+HEARTBEAT   0.25 s    637.312 +/- 54.975      10.89 +/- 0.00
+POLLING     0.50 s    274.624 +/- 109.950     12.06 +/- 0.00
+HEARTBEAT   0.50 s    1274.624 +/- 109.950    5.43 +/- 0.00
+POLLING     1.00 s    549.248 +/- 219.899     6.00 +/- 0.00
+HEARTBEAT   1.00 s    2549.248 +/- 219.899    2.70 +/- 0.00
+POLLING     2.00 s    1098.496 +/- 439.798    2.96 +/- 0.03
+HEARTBEAT   2.00 s    5098.496 +/- 439.798    1.33 +/- 0.02
+Results written to /tmp/campaign-fs04pycn/first/sweep/2026-11-18T21-09-46_SERVER_FAILURE_interval-250ms.csv
+Results written to /tmp/campaign-fs04pycn/first/sweep/2026-11-18T21-09-46_SERVER_FAILURE_interval-500ms.csv
+Results written to /tmp/campaign-fs04pycn/first/sweep/2026-11-18T21-09-46_SERVER_FAILURE_interval-1000ms.csv
+Results written to /tmp/campaign-fs04pycn/first/sweep/2026-11-18T21-09-46_SERVER_FAILURE_interval-2000ms.csv
+Wall-clock time: 3.3 s

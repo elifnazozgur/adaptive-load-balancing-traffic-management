@@ -29,6 +29,14 @@ import java.util.stream.Collectors;
  */
 public enum StrategyType {
 
+    DUMMY {
+        @Override
+        public LoadBalancingStrategy create(StrategyDependencies dependencies) {
+            Objects.requireNonNull(dependencies, "dependencies");
+            return new DummyStrategy();
+        }
+    },
+
     ROUND_ROBIN {
         @Override
         public LoadBalancingStrategy create(StrategyDependencies dependencies) {

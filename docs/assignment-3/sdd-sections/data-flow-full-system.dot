@@ -1,0 +1,31 @@
+digraph flow {
+graph [rankdir=TB, bgcolor="white", nodesep=0.3, ranksep=0.3];
+node [shape=box, style="rounded,filled", fillcolor="#eef4f8", fontname="DejaVu Sans", fontsize=13];
+edge [fontname="DejaVu Sans", fontsize=10, color="#456176"];
+C [label="ExperimentConfig\nRunSpec"];
+S [label="Clock / scheduler\n3 seeded streams"];
+W [label="WorkloadGenerator\nRequest"];
+L [label="LoadBalancer\nStrategy + retry"];
+B [label="CircuitBreakerProxy\nBackendServer"];
+F [label="TimelineEvent\nUC-05 commands"];
+H [label="HealthMonitor\nHealthEvent"];
+E [label="EventBus"];
+M [label="MetricsCollector\nHealthMetrics"];
+O [label="RunReport / RunResult\nCsvExporter / Summary"];
+C -> S [label="fresh run"];
+S -> W [label="arrival / cost streams"];
+W -> L [label="request"];
+L -> B [label="select / forward"];
+B -> L [label="completion"];
+C -> F [label="scenario timeline"];
+S -> F [label="timeline"];
+F -> B [label="fault / recovery"];
+F -> M [label="ground truth"];
+B -> H [label="real backend\nobservations"];
+H -> E [label="health transition"];
+E -> L [label="pool update"];
+E -> B [label="recovery reset"];
+L -> E [label="one final\nRequestCompletedEvent"];
+E -> M [label="outcomes / health"];
+M -> O [label="report"];
+}

@@ -1,0 +1,28 @@
+flowchart TB
+  C["CLI / ExperimentConfig / RunSpec"]
+  S["EventScheduler + split seeded streams"]
+  W["WorkloadGenerator / Request"]
+  L["LoadBalancer / Strategy / retry-timeout"]
+  B["CircuitBreakerProxy / BackendServer"]
+  F["TimelineEvent / UC-05 commands"]
+  H["HealthMonitor / HealthEvent"]
+  E["EventBus / final completion events"]
+  M["MetricsCollector + ground-truth timings"]
+  O["RunResult / RunReport / CSV + Summary"]
+  C -->|"fresh run"| S
+  S -->|"arrival and cost streams"| W
+  W -->|"UC-01 request"| L
+  L -->|"selected backend"| B
+  B -->|"completion / refusal"| L
+  C -->|"scenario timeline"| F
+  S -->|"scheduled execution"| F
+  F -->|"crash / restart / degrade"| B
+  F -->|"actual failure / restart time"| M
+  B -->|"observations"| H
+  H -->|"UC-03 / recovery transitions"| E
+  E -->|"pool update"| L
+  E -->|"breaker recovery reset"| B
+  L -->|"one final RequestCompletedEvent"| E
+  E -->|"observe final outcomes and health"| M
+  M -->|"immutable report"| O
+  C -->|"stable run order / output path"| O

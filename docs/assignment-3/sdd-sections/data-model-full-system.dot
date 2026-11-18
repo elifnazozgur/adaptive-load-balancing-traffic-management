@@ -1,0 +1,25 @@
+digraph model {
+graph [rankdir=TB, bgcolor="white", nodesep=0.25, ranksep=0.6];
+node [shape=record, style=filled, fillcolor="#eef4f8", fontname="DejaVu Sans", fontsize=13];
+edge [fontname="DejaVu Sans", fontsize=10, color="#456176"];
+{rank=same; ExperimentConfig; Response; HealthEvent;}
+{rank=same; Scenario; Request; RunReport;}
+{rank=same; SimulationParameters; ServerConfig; TimelineEvent;}
+ExperimentConfig [label="{ExperimentConfig (record)|requests: long\lseeds: List\l}"];
+SimulationParameters [label="{SimulationParameters (record)|requestTimeout: double\lmaxRetries: int\l}"];
+Scenario [label="{Scenario (record)|name: String\lduration: OptionalDouble\l}"];
+TimelineEvent [label="{TimelineEvent (record)|time: double\lbackendId: String\l}"];
+ServerConfig [label="{ServerConfig (record)|id: String\lcapacity: int\lweight: int\l}"];
+Request [label="{Request (record)|id: String\larrivalTime: double\lattempt: int\lcost: double\l}"];
+Response [label="{Response (record)|request: Request\loutcome: Outcome\lservedBy: String\lcompletionTime: double\l}"];
+HealthEvent [label="{HealthEvent (record)|backend: String\lfrom / to: HealthStatus\ltime: double\l}"];
+RunReport [label="{RunReport (record)|requests: long\lbackendShares: Map\l}"];
+ExperimentConfig -> SimulationParameters [label="parameters", style=solid];
+ExperimentConfig -> Scenario [label="ScenarioType lookup", style=dashed];
+Scenario -> ServerConfig [label="backends", style=solid];
+Scenario -> TimelineEvent [label="timeline", style=solid];
+Response -> Request [label="request", style=solid];
+HealthEvent -> ServerConfig [label="backend id", style=dashed];
+RunReport -> ServerConfig [label="share ids", style=dashed];
+Response -> RunReport [label="aggregate", style=dashed];
+}

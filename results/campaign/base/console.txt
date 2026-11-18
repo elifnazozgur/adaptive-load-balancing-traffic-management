@@ -271,26 +271,26 @@ HETEROGENEOUS   RANDOM                POLLING    722.530 +/- 1.580     2472.934 
 HETEROGENEOUS   RANDOM                HEARTBEAT  722.530 +/- 1.580     2472.934 +/- 336.849  278.68 +/- 0.87       0.00 +/- 0.00     0.7965 +/- 0.0027
 HETEROGENEOUS   ADAPTIVE              POLLING    17.128 +/- 0.195      33.745 +/- 0.626      280.23 +/- 0.87       0.00 +/- 0.00     0.8396 +/- 0.0021
 HETEROGENEOUS   ADAPTIVE              HEARTBEAT  17.128 +/- 0.195      33.745 +/- 0.626      280.23 +/- 0.87       0.00 +/- 0.00     0.8396 +/- 0.0021
-HOT_SPOT        ROUND_ROBIN           POLLING    57.584 +/- 0.872      167.575 +/- 4.632     160.11 +/- 0.50       0.00 +/- 0.00     0.8883 +/- 0.0007
-HOT_SPOT        ROUND_ROBIN           HEARTBEAT  57.584 +/- 0.872      167.575 +/- 4.632     160.11 +/- 0.50       0.00 +/- 0.00     0.8883 +/- 0.0007
-HOT_SPOT        WEIGHTED_ROUND_ROBIN  POLLING    47.314 +/- 0.611      135.725 +/- 1.234     160.12 +/- 0.50       0.00 +/- 0.00     0.8887 +/- 0.0004
-HOT_SPOT        WEIGHTED_ROUND_ROBIN  HEARTBEAT  47.314 +/- 0.611      135.725 +/- 1.234     160.12 +/- 0.50       0.00 +/- 0.00     0.8887 +/- 0.0004
-HOT_SPOT        LEAST_CONNECTIONS     POLLING    29.493 +/- 0.491      78.673 +/- 1.458      160.13 +/- 0.49       0.00 +/- 0.00     0.9376 +/- 0.0010
-HOT_SPOT        LEAST_CONNECTIONS     HEARTBEAT  29.493 +/- 0.491      78.673 +/- 1.458      160.13 +/- 0.49       0.00 +/- 0.00     0.9376 +/- 0.0010
-HOT_SPOT        RANDOM                POLLING    69.198 +/- 1.705      201.980 +/- 8.680     160.11 +/- 0.50       0.00 +/- 0.00     0.8887 +/- 0.0019
-HOT_SPOT        RANDOM                HEARTBEAT  69.198 +/- 1.705      201.980 +/- 8.680     160.11 +/- 0.50       0.00 +/- 0.00     0.8887 +/- 0.0019
-HOT_SPOT        ADAPTIVE              POLLING    31.898 +/- 0.548      82.986 +/- 2.051      160.13 +/- 0.49       0.00 +/- 0.00     0.9077 +/- 0.0019
-HOT_SPOT        ADAPTIVE              HEARTBEAT  31.898 +/- 0.548      82.986 +/- 2.051      160.13 +/- 0.49       0.00 +/- 0.00     0.9077 +/- 0.0019
-SERVER_FAILURE  ROUND_ROBIN           POLLING    18.567 +/- 2.159      54.417 +/- 12.768     180.67 +/- 0.91       0.00 +/- 0.00     0.9433 +/- 0.0016
-SERVER_FAILURE  ROUND_ROBIN           HEARTBEAT  18.626 +/- 2.129      54.677 +/- 12.538     180.67 +/- 0.91       0.00 +/- 0.00     0.9428 +/- 0.0016
-SERVER_FAILURE  WEIGHTED_ROUND_ROBIN  POLLING    18.306 +/- 2.145      53.630 +/- 12.712     180.67 +/- 0.91       0.00 +/- 0.00     0.9431 +/- 0.0014
-SERVER_FAILURE  WEIGHTED_ROUND_ROBIN  HEARTBEAT  18.313 +/- 2.163      53.791 +/- 13.105     180.67 +/- 0.91       0.00 +/- 0.00     0.9431 +/- 0.0014
-SERVER_FAILURE  LEAST_CONNECTIONS     POLLING    18.349 +/- 1.885      52.635 +/- 11.230     180.66 +/- 0.92       0.00 +/- 0.00     0.9279 +/- 0.0012
-SERVER_FAILURE  LEAST_CONNECTIONS     HEARTBEAT  18.349 +/- 1.885      52.635 +/- 11.230     180.66 +/- 0.92       0.00 +/- 0.00     0.9279 +/- 0.0012
-SERVER_FAILURE  RANDOM                POLLING    30.751 +/- 4.052      102.321 +/- 26.017    180.65 +/- 0.92       0.00 +/- 0.00     0.9403 +/- 0.0027
-SERVER_FAILURE  RANDOM                HEARTBEAT  30.647 +/- 3.906      102.874 +/- 26.327    180.65 +/- 0.92       0.00 +/- 0.00     0.9405 +/- 0.0028
-SERVER_FAILURE  ADAPTIVE              POLLING    18.337 +/- 1.864      52.954 +/- 10.947     180.67 +/- 0.92       0.00 +/- 0.00     0.9506 +/- 0.0022
-SERVER_FAILURE  ADAPTIVE              HEARTBEAT  18.337 +/- 1.864      52.954 +/- 10.947     180.67 +/- 0.92       0.00 +/- 0.00     0.9506 +/- 0.0022
+HOT_SPOT        ROUND_ROBIN           POLLING    57.744 +/- 1.036      168.322 +/- 5.271     160.11 +/- 0.50       0.00 +/- 0.00     0.8886 +/- 0.0008
+HOT_SPOT        ROUND_ROBIN           HEARTBEAT  57.744 +/- 1.036      168.322 +/- 5.271     160.11 +/- 0.50       0.00 +/- 0.00     0.8886 +/- 0.0008
+HOT_SPOT        WEIGHTED_ROUND_ROBIN  POLLING    47.983 +/- 1.239      139.441 +/- 5.196     160.13 +/- 0.49       0.00 +/- 0.00     0.8888 +/- 0.0005
+HOT_SPOT        WEIGHTED_ROUND_ROBIN  HEARTBEAT  47.983 +/- 1.239      139.441 +/- 5.196     160.13 +/- 0.49       0.00 +/- 0.00     0.8888 +/- 0.0005
+HOT_SPOT        LEAST_CONNECTIONS     POLLING    29.531 +/- 0.490      78.600 +/- 1.422      160.12 +/- 0.49       0.00 +/- 0.00     0.9379 +/- 0.0011
+HOT_SPOT        LEAST_CONNECTIONS     HEARTBEAT  29.531 +/- 0.490      78.600 +/- 1.422      160.12 +/- 0.49       0.00 +/- 0.00     0.9379 +/- 0.0011
+HOT_SPOT        RANDOM                POLLING    70.355 +/- 0.865      207.978 +/- 3.298     160.12 +/- 0.50       0.00 +/- 0.00     0.8901 +/- 0.0014
+HOT_SPOT        RANDOM                HEARTBEAT  70.355 +/- 0.865      207.978 +/- 3.298     160.12 +/- 0.50       0.00 +/- 0.00     0.8901 +/- 0.0014
+HOT_SPOT        ADAPTIVE              POLLING    31.871 +/- 0.445      82.863 +/- 1.551      160.13 +/- 0.49       0.00 +/- 0.00     0.9077 +/- 0.0022
+HOT_SPOT        ADAPTIVE              HEARTBEAT  31.871 +/- 0.445      82.863 +/- 1.551      160.13 +/- 0.49       0.00 +/- 0.00     0.9077 +/- 0.0022
+SERVER_FAILURE  ROUND_ROBIN           POLLING    18.712 +/- 2.273      55.462 +/- 13.800     180.67 +/- 0.91       0.00 +/- 0.00     0.9425 +/- 0.0014
+SERVER_FAILURE  ROUND_ROBIN           HEARTBEAT  18.712 +/- 2.273      55.462 +/- 13.800     180.67 +/- 0.91       0.00 +/- 0.00     0.9425 +/- 0.0014
+SERVER_FAILURE  WEIGHTED_ROUND_ROBIN  POLLING    18.439 +/- 2.243      54.431 +/- 13.841     180.67 +/- 0.91       0.00 +/- 0.00     0.9422 +/- 0.0013
+SERVER_FAILURE  WEIGHTED_ROUND_ROBIN  HEARTBEAT  18.439 +/- 2.243      54.431 +/- 13.841     180.67 +/- 0.91       0.00 +/- 0.00     0.9422 +/- 0.0013
+SERVER_FAILURE  LEAST_CONNECTIONS     POLLING    18.484 +/- 2.041      53.608 +/- 13.118     180.66 +/- 0.92       0.00 +/- 0.00     0.9272 +/- 0.0010
+SERVER_FAILURE  LEAST_CONNECTIONS     HEARTBEAT  18.484 +/- 2.041      53.608 +/- 13.118     180.66 +/- 0.92       0.00 +/- 0.00     0.9272 +/- 0.0010
+SERVER_FAILURE  RANDOM                POLLING    30.807 +/- 4.015      102.622 +/- 26.179    180.65 +/- 0.91       0.00 +/- 0.00     0.9402 +/- 0.0033
+SERVER_FAILURE  RANDOM                HEARTBEAT  30.807 +/- 4.015      102.622 +/- 26.179    180.65 +/- 0.91       0.00 +/- 0.00     0.9402 +/- 0.0033
+SERVER_FAILURE  ADAPTIVE              POLLING    18.467 +/- 2.031      53.871 +/- 12.787     180.67 +/- 0.92       0.00 +/- 0.00     0.9496 +/- 0.0024
+SERVER_FAILURE  ADAPTIVE              HEARTBEAT  18.467 +/- 2.031      53.871 +/- 12.787     180.67 +/- 0.92       0.00 +/- 0.00     0.9496 +/- 0.0024
 BURST           ROUND_ROBIN           POLLING    202.363 +/- 2.002     1009.506 +/- 0.068    167.73 +/- 1.59       25.68 +/- 0.57    0.9891 +/- 0.0086
 BURST           ROUND_ROBIN           HEARTBEAT  202.363 +/- 2.002     1009.506 +/- 0.068    167.73 +/- 1.59       25.68 +/- 0.57    0.9891 +/- 0.0086
 BURST           WEIGHTED_ROUND_ROBIN  POLLING    202.363 +/- 2.002     1009.549 +/- 0.050    167.73 +/- 1.59       25.68 +/- 0.57    0.9999 +/- 0.0002
@@ -301,9 +301,9 @@ BURST           RANDOM                POLLING    205.726 +/- 2.052     1009.545 
 BURST           RANDOM                HEARTBEAT  205.726 +/- 2.052     1009.545 +/- 0.079    167.70 +/- 1.60       25.69 +/- 0.57    0.9999 +/- 0.0001
 BURST           ADAPTIVE              POLLING    202.620 +/- 2.015     1009.583 +/- 0.028    167.73 +/- 1.59       25.68 +/- 0.57    0.9970 +/- 0.0024
 BURST           ADAPTIVE              HEARTBEAT  202.620 +/- 2.015     1009.583 +/- 0.028    167.73 +/- 1.59       25.68 +/- 0.57    0.9970 +/- 0.0024
-Results written to /tmp/campaign-y1c_tu9x/first/base/2026-11-18T19-04-58_EQUAL.csv
-Results written to /tmp/campaign-y1c_tu9x/first/base/2026-11-18T19-04-58_HETEROGENEOUS.csv
-Results written to /tmp/campaign-y1c_tu9x/first/base/2026-11-18T19-04-58_HOT_SPOT.csv
-Results written to /tmp/campaign-y1c_tu9x/first/base/2026-11-18T19-04-58_SERVER_FAILURE.csv
-Results written to /tmp/campaign-y1c_tu9x/first/base/2026-11-18T19-04-58_BURST.csv
-Wall-clock time: 14.2 s
+Results written to /tmp/campaign-fs04pycn/first/base/2026-11-18T21-09-31_EQUAL.csv
+Results written to /tmp/campaign-fs04pycn/first/base/2026-11-18T21-09-31_HETEROGENEOUS.csv
+Results written to /tmp/campaign-fs04pycn/first/base/2026-11-18T21-09-31_HOT_SPOT.csv
+Results written to /tmp/campaign-fs04pycn/first/base/2026-11-18T21-09-31_SERVER_FAILURE.csv
+Results written to /tmp/campaign-fs04pycn/first/base/2026-11-18T21-09-31_BURST.csv
+Wall-clock time: 14.8 s

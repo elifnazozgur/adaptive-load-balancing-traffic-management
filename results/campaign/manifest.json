@@ -1,7 +1,7 @@
 {
-  "source_commit": "85a23a205a75d56585dc77e671336355eb366517",
-  "production_source_tree": "2633e129ba3ad1692a0f97fb351652fbcd501c0d",
-  "jar_sha256": "1cab2016cb8cd6556f374ca14a222ab04f8b432428bba4f771e9b9f68d3d465b",
+  "source_commit": "e52594c7ab6ea9b2418dde07e08441b8d8f3475e",
+  "production_source_tree": "5d975d0274ad43c34470613bae645dcce1bf5c6c",
+  "jar_sha256": "e1d75e652e62a7a5fce149be166fc7692f1efb7267ee6945e8e086b573b95c85",
   "machine": {
     "os": "Linux-6.18.57-x86_64-with-glibc2.41",
     "architecture": "x86_64",
@@ -21,6 +21,7 @@
   "requests_for_nonfixed_scenarios": 100000,
   "fixed_scenario_duration_seconds": 100,
   "timezone_for_filenames": "Europe/Istanbul",
+  "monitor_start_phase": "fourth independent split stream; uniform [0, selected monitor interval)",
   "counts": {
     "base": 250,
     "sweep": 200,
@@ -29,22 +30,22 @@
   "total_runs": 650,
   "replay_byte_identical": true,
   "csv_sha256": {
-    "base/2026-11-18T19-04-58_BURST.csv": "8e878bb19caa160ca7fd344179faf697f0e98daf44401bc7701b04f4bfd07b70",
-    "base/2026-11-18T19-04-58_EQUAL.csv": "56055a9f52b14075717be4ef8e374e63434681d07b54909db1789d6de67c13a8",
-    "base/2026-11-18T19-04-58_HETEROGENEOUS.csv": "9294aceac8811d352c1cb83af81cc2200fb8db93030b20d6bd87e08f56f8d60e",
-    "base/2026-11-18T19-04-58_HOT_SPOT.csv": "1d8295ad567ddbc8a9ed08238a167339901f915ecbd382331e9c8f54b2fa5cb0",
-    "base/2026-11-18T19-04-58_SERVER_FAILURE.csv": "9ea6cb5a4b36a8cee73ceb829742fb9f591cfaf88ccb045744a2d995a63de6ef",
-    "grid/2026-11-18T19-05-16_BURST_breaker-off_retry-off.csv": "e3819f7891b394442249787d7400f8d7cfc8f48d7e36bf20bf1a7f03320484b1",
-    "grid/2026-11-18T19-05-16_BURST_breaker-off_retry-on.csv": "c83357de318e92eda620753511ea3e7cba354980d8fcb5518dccfd0bbdfc7ec5",
-    "grid/2026-11-18T19-05-16_BURST_breaker-on_retry-off.csv": "e3819f7891b394442249787d7400f8d7cfc8f48d7e36bf20bf1a7f03320484b1",
-    "grid/2026-11-18T19-05-16_BURST_breaker-on_retry-on.csv": "c83357de318e92eda620753511ea3e7cba354980d8fcb5518dccfd0bbdfc7ec5",
-    "grid/2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-off.csv": "87cdc35088c2b16e888fea05cdcc216a8ec5f7284c3821816441ac391dc54269",
-    "grid/2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-on.csv": "8a0c4eb563877b6015630d1feb38d07b0f72b8c76c0b66986af1ab1a45156be3",
-    "grid/2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-off.csv": "87cdc35088c2b16e888fea05cdcc216a8ec5f7284c3821816441ac391dc54269",
-    "grid/2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-on.csv": "8a0c4eb563877b6015630d1feb38d07b0f72b8c76c0b66986af1ab1a45156be3",
-    "sweep/2026-11-18T19-05-13_SERVER_FAILURE_interval-1000ms.csv": "1813ecf1b275f41606da833dd971cc462f29519e1fc05b33dfdfebe8db665de4",
-    "sweep/2026-11-18T19-05-13_SERVER_FAILURE_interval-2000ms.csv": "f7e34c2010a32d24718ec4ab2e9cfcdabe6492299e7ded2180470d1fdb631a6f",
-    "sweep/2026-11-18T19-05-13_SERVER_FAILURE_interval-250ms.csv": "a056769a65437b984dbb6f4581ebc8e986eaf2706c057fdf2cc8ea96e96abf54",
-    "sweep/2026-11-18T19-05-13_SERVER_FAILURE_interval-500ms.csv": "31db7a19aadd4a6f9e258f9ec93fa1315d592754e97de3654580b6053b3f79f6"
+    "base/2026-11-18T21-09-31_BURST.csv": "bc60bbe1239483ec66a227a367d683d491a920355e3d528027258efdd8421ea9",
+    "base/2026-11-18T21-09-31_EQUAL.csv": "2d31c69df9eaedb28abc9ca12252fc12e36f6eaa4fcde61643a14d9e95114a48",
+    "base/2026-11-18T21-09-31_HETEROGENEOUS.csv": "b1ea99997c9d1f90db03767658ad4a207377cd5924121d40e927e23cbccc74da",
+    "base/2026-11-18T21-09-31_HOT_SPOT.csv": "64f58113dafefe272cc3fb328380e79e37f4caef004f51989e9951c935100a13",
+    "base/2026-11-18T21-09-31_SERVER_FAILURE.csv": "27080b6d02130e7553efc4ea38d3f864dcfd0bd5dada8adbe79488295190f052",
+    "grid/2026-11-18T21-09-49_BURST_breaker-off_retry-off.csv": "7c15cc5ab35f229b2e13c340c51ae5aa43e79f62a46b585e43468e07e55ae096",
+    "grid/2026-11-18T21-09-49_BURST_breaker-off_retry-on.csv": "2aad1914ebf7570fc9ccf193bf8ae61fcc37c43694cb99e9c38525fbf8694a9d",
+    "grid/2026-11-18T21-09-49_BURST_breaker-on_retry-off.csv": "7c15cc5ab35f229b2e13c340c51ae5aa43e79f62a46b585e43468e07e55ae096",
+    "grid/2026-11-18T21-09-49_BURST_breaker-on_retry-on.csv": "2aad1914ebf7570fc9ccf193bf8ae61fcc37c43694cb99e9c38525fbf8694a9d",
+    "grid/2026-11-18T21-09-49_SERVER_FAILURE_breaker-off_retry-off.csv": "72677b56a371036552d084f6e99174776aa53328b95ec9f98ed8e8e159f21a6d",
+    "grid/2026-11-18T21-09-49_SERVER_FAILURE_breaker-off_retry-on.csv": "0ba73d3e88ebb624d0d1edcbd98c9efa0cd50cbb8de5176518b74cbdc3fdbe41",
+    "grid/2026-11-18T21-09-49_SERVER_FAILURE_breaker-on_retry-off.csv": "247f4ae8f636888c2783583aaca25a6e230caf4d39cde118a3b35cb592a50451",
+    "grid/2026-11-18T21-09-49_SERVER_FAILURE_breaker-on_retry-on.csv": "0b8f2a2501b7ace62edc22b554aee2bc5124e0908be39b432525cc269e0a4928",
+    "sweep/2026-11-18T21-09-46_SERVER_FAILURE_interval-1000ms.csv": "14cedfd76b297be5ece4877447762ba62488f1ff1d5f7b8353a91204e469da22",
+    "sweep/2026-11-18T21-09-46_SERVER_FAILURE_interval-2000ms.csv": "06fefe6885990bb4272f1a965e5b7830f7efafd8084a9dd83dc19afbdb36dca4",
+    "sweep/2026-11-18T21-09-46_SERVER_FAILURE_interval-250ms.csv": "def4b7aa2bdf69a1d0de3cd9ef070e96ac87b271329e3206c253f07652b690f7",
+    "sweep/2026-11-18T21-09-46_SERVER_FAILURE_interval-500ms.csv": "fe4cd237078efddbc48204c04a6064f38cf367992899569422deb47944f040ae"
   }
 }

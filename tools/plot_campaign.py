@@ -48,7 +48,11 @@ def grouped(rows, keys, fields):
 
 def save(fig, out, name):
     fig.savefig(out / (name + ".png"), dpi=180, metadata={"Software": "plot_campaign.py"})
-    fig.savefig(out / (name + ".svg"), metadata={"Date": None, "Creator": "plot_campaign.py"})
+    svg = out / (name + ".svg")
+    fig.savefig(svg, metadata={"Date": None, "Creator": "plot_campaign.py"})
+    # Matplotlib puts insignificant trailing spaces in path records. Keep exported
+    # vector diffs clean without changing the SVG geometry or text.
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 
@@ -120,7 +124,7 @@ def sweep(rows, out):
             ax.grid(alpha=0.2)
             ax.legend()
     axes[0].set_ylabel("Detection time (ms)")
-    axes[0].set_title("Polling failure is phase-aligned with every interval")
+    axes[0].set_title("Independent seeded start phase in [0, interval)")
     axes[1].set_ylabel("Approx. monitoring messages / simulated second")
     axes[1].set_title("Rate inferred from rounded CSV throughput")
     save(fig, out, "monitoring-sweep")
@@ -180,6 +184,7 @@ def main():
     sweep(sweeps, args.out)
     grid(grids, args.out)
     summary = {"source_manifest_sha256": hashlib.sha256((args.campaign / "manifest.json").read_bytes()).hexdigest(),
+               "monitor_start_phase": manifest.get("monitor_start_phase", "unspecified"),
                "statistics": "mean and sample SD across five seeds; descriptive, not confidence intervals",
                "base": grouped(base, ["scenario", "strategy", "monitor"], FIELDS),
                "grid": grouped(grids, ["file", "strategy"], ["availability_pct", "failed", "timed_out",

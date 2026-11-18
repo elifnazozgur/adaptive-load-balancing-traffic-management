@@ -27,7 +27,7 @@ public final class Summary {
     /** Mean and sample standard deviation of one column. */
     public record Stat(double mean, double sd) {
 
-        static Stat of(List<RunReport> reports, ToDoubleFunction<RunReport> column) {
+        public static Stat of(List<RunReport> reports, ToDoubleFunction<RunReport> column) {
             int n = reports.size();
             double mean = reports.stream().mapToDouble(column).sum() / n;
             if (n < 2) {

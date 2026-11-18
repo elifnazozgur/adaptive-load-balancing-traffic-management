@@ -120,7 +120,7 @@ def sweep(rows, out):
             ax.grid(alpha=0.2)
             ax.legend()
     axes[0].set_ylabel("Detection time (ms)")
-    axes[0].set_title("Polling failure is phase-aligned with every interval")
+    axes[0].set_title("Independent seeded start phase in [0, interval)")
     axes[1].set_ylabel("Approx. monitoring messages / simulated second")
     axes[1].set_title("Rate inferred from rounded CSV throughput")
     save(fig, out, "monitoring-sweep")
@@ -180,6 +180,7 @@ def main():
     sweep(sweeps, args.out)
     grid(grids, args.out)
     summary = {"source_manifest_sha256": hashlib.sha256((args.campaign / "manifest.json").read_bytes()).hexdigest(),
+               "monitor_start_phase": manifest.get("monitor_start_phase", "unspecified"),
                "statistics": "mean and sample SD across five seeds; descriptive, not confidence intervals",
                "base": grouped(base, ["scenario", "strategy", "monitor"], FIELDS),
                "grid": grouped(grids, ["file", "strategy"], ["availability_pct", "failed", "timed_out",

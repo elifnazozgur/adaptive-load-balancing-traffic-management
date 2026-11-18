@@ -154,7 +154,9 @@ public final class HeartbeatHealthMonitor implements HealthMonitor {
             ServerState afterSuccess = start.onProbeSuccess(now);                   // 2b, 2c, R1, R4
             steps = List.of(afterSuccess,
                     afterSuccess.onDegradationSignal(server.slowdownFactor(), now)); // 2a, 2c
-        } else if (now - lastHeartbeat.get(server.id()) >= timeout) {
+        } else if (now >= lastHeartbeat.get(server.id()) + timeout) {
+            // Compared as a deadline, not as an elapsed time: the subtraction of two rounded
+            // round times can fall just below the timeout and delay detection by one round.
             steps = List.of(start.onProbeFailure(now)); // step 2: no heartbeat within the timeout
         } else {
             return; // still within the timeout
@@ -170,6 +172,9 @@ public final class HeartbeatHealthMonitor implements HealthMonitor {
             return;
         }
         for (ServerState step : steps) {
+            if (stopped) {
+                return; // a subscriber stopped the monitor after the previous step's event
+            }
             HealthStatus previous = server.changeState(step);
             if (previous != step.status()) {
                 bus.publish(new HealthEvent(server.id(), previous, step.status(), now)); // step 4

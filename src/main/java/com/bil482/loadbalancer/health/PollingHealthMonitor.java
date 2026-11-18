@@ -160,6 +160,9 @@ public final class PollingHealthMonitor implements HealthMonitor {
             return;
         }
         for (ServerState step : steps) {
+            if (stopped) {
+                return; // a subscriber stopped the monitor after the previous step's event
+            }
             HealthStatus previous = server.changeState(step);
             if (previous != step.status()) {
                 bus.publish(new HealthEvent(server.id(), previous, step.status(), now)); // step 4

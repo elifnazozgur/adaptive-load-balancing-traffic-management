@@ -47,6 +47,8 @@ class ExperimentsTest {
         RunSpec spec = variants.get(3).specs().get(0);
         assertEquals(2.0, spec.parameters().probeInterval());
         assertEquals(2.0, spec.parameters().heartbeatInterval());
+        assertEquals(6.0, spec.parameters().heartbeatTimeout());
+        assertEquals(0.75, variants.get(0).specs().get(0).parameters().heartbeatTimeout());
         assertEquals(ScenarioType.SERVER_FAILURE, spec.scenario());
     }
 

@@ -84,6 +84,13 @@ public record SimulationParameters(
                 degradedAdmission, recoveringInitialAdmission, ewmaAlpha, seedsPerConfiguration);
     }
 
+    /** Returns a copy with another heartbeat timeout (SRS §5.5.3 sweep). */
+    public SimulationParameters withHeartbeatTimeout(double seconds) {
+        return new SimulationParameters(probeInterval, probeTimeout, heartbeatInterval, seconds,
+                requestTimeout, queueLimit, maxRetries, circuitBreaker, slowStartWindow,
+                degradedAdmission, recoveringInitialAdmission, ewmaAlpha, seedsPerConfiguration);
+    }
+
     private static void requirePositive(double value, String name) {
         if (!Double.isFinite(value) || value <= 0) {
             throw new IllegalArgumentException(name + " must be finite and > 0, was " + value);

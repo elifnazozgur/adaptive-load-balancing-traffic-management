@@ -24,9 +24,9 @@ import java.util.List;
 import java.util.SplittableRandom;
 
 /**
- * C1 composition root for the PA2 UC-02 demonstration (SDD §6.2, SAO §10).
+ * The PA2 UC-02 demonstration run (SDD §6.2, §10), kept as test evidence for AT-05 after
+ * the command-line interface replaced the demo main (#88, SDD §17.1).
  * Each call builds a fresh run; no strategy, subscription or random stream is shared.
- * The full experiment runner and CLI belong to UC-04.
  */
 final class Uc02Demo {
     static final long SEED = 42;

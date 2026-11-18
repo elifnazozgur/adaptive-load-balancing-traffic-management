@@ -46,6 +46,13 @@ def grouped(rows, keys, fields):
             for key, values in sorted(groups.items())]
 
 
+def validate_percentiles(rows):
+    for row in rows:
+        p50, p95, p99 = (float(row[field]) for field in ("p50_ms", "p95_ms", "p99_ms"))
+        if not 0 <= p50 <= p95 <= p99:
+            raise ValueError("Unordered latency percentiles: " + str(row))
+
+
 def save(fig, out, name):
     fig.savefig(out / (name + ".png"), dpi=180, metadata={"Software": "plot_campaign.py"})
     svg = out / (name + ".svg")
@@ -59,10 +66,15 @@ def save(fig, out, name):
 def scenarios(rows, out):
     for scenario in sorted({r["scenario"] for r in rows}):
         selected = [r for r in rows if r["scenario"] == scenario]
-        fig, axes = plt.subplots(2, 2, figsize=(12, 8), layout="constrained")
+        fig = plt.figure(figsize=(15, 8), layout="constrained")
+        layout = fig.add_gridspec(2, 3)
+        axes = [fig.add_subplot(layout[0, i]) for i in range(3)]
+        axes.append(fig.add_subplot(layout[1, 0]))
         fig.suptitle(scenario + " — mean ± sample SD across five seeds", fontsize=15)
-        for ax, field, title in zip(axes.flat, ["p95_ms", "availability_pct", "fairness"],
-                                   ["P95 successful latency (ms, log scale)", "Availability (%)", "Capacity-normalized fairness"]):
+        for ax, field, title in zip(axes, ["p95_ms", "p99_ms", "availability_pct", "fairness"],
+                                   ["P95 successful latency (ms, log scale)",
+                                    "P99 successful latency (ms, log scale)",
+                                    "Availability (%)", "Capacity-normalized fairness"]):
             for m, monitor in enumerate(MONITORS):
                 stats = [stat(float(r[field]) for r in selected if r["strategy"] == s and r["monitor"] == monitor)
                          for s in STRATEGIES]
@@ -72,12 +84,12 @@ def scenarios(rows, out):
             ax.set_title(title)
             ax.grid(axis="y", alpha=0.2)
             ax.set_axisbelow(True)
-            if field == "p95_ms":
+            if field in ("p95_ms", "p99_ms"):
                 ax.set_yscale("log")
                 ax.legend(fontsize=8)
             else:
                 ax.set_ylim(0, 105 if field == "availability_pct" else 1.05)
-        ax = axes[1, 1]
+        ax = fig.add_subplot(layout[1, 1:])
         pairs = [(s, m) for s in STRATEGIES for m in MONITORS]
         bottoms = [0.0] * 10
         for i in range(3):
@@ -180,15 +192,18 @@ def main():
     plt.rcParams.update({"font.family": "DejaVu Sans", "svg.hashsalt": "adaptive-load-balancer",
                          "axes.spines.top": False, "axes.spines.right": False, "font.size": 9})
     base, sweeps, grids = [read(args.campaign / g) for g in ("base", "sweep", "grid")]
+    validate_percentiles(base + sweeps + grids)
     scenarios(base, args.out)
     sweep(sweeps, args.out)
     grid(grids, args.out)
     summary = {"source_manifest_sha256": hashlib.sha256((args.campaign / "manifest.json").read_bytes()).hexdigest(),
                "monitor_start_phase": manifest.get("monitor_start_phase", "unspecified"),
                "statistics": "mean and sample SD across five seeds; descriptive, not confidence intervals",
+               "latency_percentiles": "per-run nearest-rank percentiles of successful requests; seed means are not pooled-request percentiles",
                "base": grouped(base, ["scenario", "strategy", "monitor"], FIELDS),
+               "sweep": grouped(sweeps, ["file", "strategy", "monitor"], ["p95_ms", "p99_ms"]),
                "grid": grouped(grids, ["file", "strategy"], ["availability_pct", "failed", "timed_out",
-                                                            "rejected", "failed_before_detection"])}
+                                                            "rejected", "failed_before_detection", "p95_ms", "p99_ms"])}
     (args.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print("Verified 650 input rows; wrote seven PNG/SVG figure pairs and independent seed summaries.")
 

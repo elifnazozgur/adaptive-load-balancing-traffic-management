@@ -12,8 +12,9 @@ import java.util.Objects;
 /**
  * Receives a heartbeat from every running backend at a fixed interval and marks a backend
  * DOWN when no heartbeat has arrived within the heartbeat timeout; publishes a
- * {@link HealthEvent} when the observed health changes (SRS UC-03 steps 1–4; Architecture C4,
- * ADR-06). The polling alternative is {@link PollingHealthMonitor}.
+ * {@link HealthEvent} when the observed health changes (SRS UC-03 steps 1–4, 2a–2c; UC-03.1
+ * R1, R3a, R4; Architecture C4, ADR-06). The polling alternative is
+ * {@link PollingHealthMonitor}.
  *
  * <p><b>Design pattern: Observer</b> (role: the publisher whose notifications the
  * {@link EventBus} Subject delivers to the Observers); see {@link PollingHealthMonitor} for
@@ -32,6 +33,10 @@ import java.util.Objects;
  *       so in every round a running server counts as having sent its heartbeat and a
  *       crashed server sends nothing. The simulation has no network delay, so a heartbeat
  *       arrives at the time it is sent.</li>
+ *   <li>A heartbeat carries the server's slowdown factor (decision on #81), and an arriving
+ *       heartbeat reports success and then the slowdown, exactly like an answered probe of
+ *       the polling monitor. Both monitors therefore produce the same transitions; they
+ *       differ only in detection time and message count (SRS §5.5.3).</li>
  *   <li>Every heartbeat is 1 monitoring message; heartbeats have no reply, and a crashed
  *       server sends none ("heartbeats", SRS §5.5.4).</li>
  *   <li>The interval and the timeout are constructor parameters (defaults 0.5 s and 1.5 s,
@@ -145,7 +150,8 @@ public final class HeartbeatHealthMonitor implements HealthMonitor {
             // A running server sends its heartbeat (see the class comment).
             messages++;
             lastHeartbeat.put(server.id(), now);
-            next = server.state().onProbeSuccess(now);
+            next = server.state().onProbeSuccess(now)                     // 2b, 2c, R1, R4
+                    .onDegradationSignal(server.slowdownFactor(), now); // 2a, 2c
         } else if (now - lastHeartbeat.get(server.id()) >= timeout) {
             next = server.state().onProbeFailure(now); // step 2: no heartbeat within the timeout
         } else {

@@ -8,7 +8,7 @@ Course project for **BIL 482/582 Design Patterns**, TOBB ETÜ, Fall 2026.
 The CLI replaces the PA2 demo entry point. The historical demo remains in
 [src/test/java/com/bil482/loadbalancer/Uc02Demo.java](src/test/java/com/bil482/loadbalancer/Uc02Demo.java).
 The historical PA2 contribution matrix is [docs/TASK_MATRIX.md](docs/TASK_MATRIX.md).
-The separate PA3 task matrix is tracked in [#143](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/143).
+The separate [PA3 task matrix](docs/assignment-3/TASK_MATRIX.md) records the full-system implementation, SDD sections and test-report ownership (#143).
 
 ## Build and run
 
@@ -166,7 +166,8 @@ synchronous event bus:
 
 - `src/main/java/`: production packages; `src/test/java/`: unit and AT acceptance checks.
 - `src/jmh/java/`: optional dispatch benchmark; `tools/`: reproduction/analysis utilities.
-- `docs/evidence/`: issue-specific validation; `docs/sdd-sections/`: editable SDD sections.
+- `docs/evidence/`: issue-specific validation; `docs/sdd-sections/`: historical PA2 SDD sections.
+- `docs/assignment-3/`: PA3 section sources, the separate task matrix and later assembled deliverables.
 - `docs/assignment-1/`: Project Definition, Plan, SRS, Architecture and Pattern Mapping.
 - `results/`: full campaign, provenance, charts and findings.
 
@@ -183,8 +184,8 @@ should require no publisher changes. Follow existing source comments and tests.
 The PA2 Software Design Document is available as
 [docs/SoftwareDesignDocument.pdf](docs/SoftwareDesignDocument.pdf) and
 [docs/SoftwareDesignDocument.docx](docs/SoftwareDesignDocument.docx). The full-system PA3 SDD sections and assembly are tracked in #130–#138; the PA2
-documents and task matrix stay unchanged. The separate PA3 task matrix is tracked in
-#143, and the final report in #102. Release/presentation work remains tracked in
+documents and task matrix stay unchanged. See the [PA3 matrix](docs/assignment-3/TASK_MATRIX.md)
+for contribution/status details. The final report remains tracked in #102. Release/presentation work remains tracked in
 #103/#104.
 
 ## Team

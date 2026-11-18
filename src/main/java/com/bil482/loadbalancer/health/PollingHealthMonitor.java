@@ -123,7 +123,7 @@ public final class PollingHealthMonitor implements HealthMonitor {
         }
     }
 
-        private void probe(BackendServer server) {
+    private void probe(BackendServer server) {
         double now = scheduler.now();
         boolean answered = server.probe();
         messages += 2;

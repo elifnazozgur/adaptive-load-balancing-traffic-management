@@ -143,7 +143,7 @@ public final class HeartbeatHealthMonitor implements HealthMonitor {
         }
     }
 
-        private void check(BackendServer server) {
+    private void check(BackendServer server) {
         double now = scheduler.now();
         ServerState start = server.state();
         List<ServerState> steps;

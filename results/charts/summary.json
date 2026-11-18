@@ -1,0 +1,4168 @@
+{
+  "source_manifest_sha256": "6013a8aec97058c8f82a10791d68599dcab81cc02b3947b428db1ddde9872d7d",
+  "statistics": "mean and sample SD across five seeds; descriptive, not confidence intervals",
+  "base": [
+    {
+      "scenario": "BURST",
+      "strategy": "ADAPTIVE",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 202.61960000000002,
+        "sd": 2.014712336786572
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 1009.5834,
+        "sd": 0.02816558183317066
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 1009.9258,
+        "sd": 0.008927485648260175
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 167.73,
+        "sd": 1.590628806478747
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.997,
+        "sd": 0.0024423349483639846
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.324,
+        "sd": 1.2893525507013204
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.83,
+        "sd": 2.521725599663849
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 32.85,
+        "sd": 1.9948433522459863
+      }
+    },
+    {
+      "scenario": "BURST",
+      "strategy": "ADAPTIVE",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 202.61960000000002,
+        "sd": 2.014712336786572
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 1009.5834,
+        "sd": 0.02816558183317066
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 1009.9258,
+        "sd": 0.008927485648260175
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 167.73,
+        "sd": 1.590628806478747
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.997,
+        "sd": 0.0024423349483639846
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.324,
+        "sd": 1.2893525507013204
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.83,
+        "sd": 2.521725599663849
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 32.85,
+        "sd": 1.9948433522459863
+      }
+    },
+    {
+      "scenario": "BURST",
+      "strategy": "LEAST_CONNECTIONS",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 202.6208,
+        "sd": 2.028464616403249
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 1009.525,
+        "sd": 0.058587541337719456
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 1009.9176,
+        "sd": 0.008561541917183719
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 167.73,
+        "sd": 1.590628806478747
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.95054,
+        "sd": 0.0031816662301378993
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 31.86,
+        "sd": 0.23864199127563407
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 24.85,
+        "sd": 0.17958284996067955
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 43.288,
+        "sd": 0.40776218559351485
+      }
+    },
+    {
+      "scenario": "BURST",
+      "strategy": "LEAST_CONNECTIONS",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 202.6208,
+        "sd": 2.028464616403249
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 1009.525,
+        "sd": 0.058587541337719456
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 1009.9176,
+        "sd": 0.008561541917183719
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 167.73,
+        "sd": 1.590628806478747
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.95054,
+        "sd": 0.0031816662301378993
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 31.86,
+        "sd": 0.23864199127563407
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 24.85,
+        "sd": 0.17958284996067955
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 43.288,
+        "sd": 0.40776218559351485
+      }
+    },
+    {
+      "scenario": "BURST",
+      "strategy": "RANDOM",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 205.7262,
+        "sd": 2.052242602617925
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 1009.5452,
+        "sd": 0.0794713784956811
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 1009.921,
+        "sd": 0.008803408430824727
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 167.698,
+        "sd": 1.5991622806957397
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.31,
+        "sd": 0.572057689398544
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.99986,
+        "sd": 0.00016733200530679669
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5798.4,
+        "sd": 136.36825143705553
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.554,
+        "sd": 0.4400908997014129
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.326,
+        "sd": 0.3621187650481536
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 33.12,
+        "sd": 0.287054001888147
+      }
+    },
+    {
+      "scenario": "BURST",
+      "strategy": "RANDOM",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 205.7262,
+        "sd": 2.052242602617925
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 1009.5452,
+        "sd": 0.0794713784956811
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 1009.921,
+        "sd": 0.008803408430824727
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 167.698,
+        "sd": 1.5991622806957397
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.31,
+        "sd": 0.572057689398544
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.99986,
+        "sd": 0.00016733200530679669
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5798.4,
+        "sd": 136.36825143705553
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.554,
+        "sd": 0.4400908997014129
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.326,
+        "sd": 0.3621187650481536
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 33.12,
+        "sd": 0.287054001888147
+      }
+    },
+    {
+      "scenario": "BURST",
+      "strategy": "ROUND_ROBIN",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 202.3628,
+        "sd": 2.0014962403162277
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 1009.5058,
+        "sd": 0.06798308613175492
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 1009.915,
+        "sd": 0.012747548783952532
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 167.73,
+        "sd": 1.590628806478747
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.9890800000000001,
+        "sd": 0.008604475579603896
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 34.513999999999996,
+        "sd": 2.5985342021993856
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 30.332,
+        "sd": 3.2874108352927243
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 35.158,
+        "sd": 3.3973622120698286
+      }
+    },
+    {
+      "scenario": "BURST",
+      "strategy": "ROUND_ROBIN",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 202.3628,
+        "sd": 2.0014962403162277
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 1009.5058,
+        "sd": 0.06798308613175492
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 1009.915,
+        "sd": 0.012747548783952532
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 167.73,
+        "sd": 1.590628806478747
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.9890800000000001,
+        "sd": 0.008604475579603896
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 34.513999999999996,
+        "sd": 2.5985342021993856
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 30.332,
+        "sd": 3.2874108352927243
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 35.158,
+        "sd": 3.3973622120698286
+      }
+    },
+    {
+      "scenario": "BURST",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 202.3632,
+        "sd": 2.001768518085945
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 1009.5486,
+        "sd": 0.04989288526432657
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 1009.9234,
+        "sd": 0.008619744775802603
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 167.73,
+        "sd": 1.590628806478747
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.99992,
+        "sd": 0.00017888543819996348
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.204,
+        "sd": 0.48931584891560537
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.448,
+        "sd": 0.28048172846016173
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 33.348,
+        "sd": 0.21487205495363945
+      }
+    },
+    {
+      "scenario": "BURST",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 202.3632,
+        "sd": 2.001768518085945
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 1009.5486,
+        "sd": 0.04989288526432657
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 1009.9234,
+        "sd": 0.008619744775802603
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 167.73,
+        "sd": 1.590628806478747
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.99992,
+        "sd": 0.00017888543819996348
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.204,
+        "sd": 0.48931584891560537
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.448,
+        "sd": 0.28048172846016173
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 33.348,
+        "sd": 0.21487205495363945
+      }
+    },
+    {
+      "scenario": "EQUAL",
+      "strategy": "ADAPTIVE",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 16.244600000000002,
+        "sd": 0.19332951145647603
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 31.1224,
+        "sd": 1.1720517480043284
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 43.9296,
+        "sd": 2.4905643537158397
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 240.2,
+        "sd": 0.7461568199782131
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.328,
+        "sd": 0.07259476565152619
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.318,
+        "sd": 0.06457553716385041
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 33.356,
+        "sd": 0.026076809620811128
+      }
+    },
+    {
+      "scenario": "EQUAL",
+      "strategy": "ADAPTIVE",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 16.244600000000002,
+        "sd": 0.19332951145647603
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 31.1224,
+        "sd": 1.1720517480043284
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 43.9296,
+        "sd": 2.4905643537158397
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 240.2,
+        "sd": 0.7461568199782131
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.328,
+        "sd": 0.07259476565152619
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.318,
+        "sd": 0.06457553716385041
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 33.356,
+        "sd": 0.026076809620811128
+      }
+    },
+    {
+      "scenario": "EQUAL",
+      "strategy": "LEAST_CONNECTIONS",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 16.2884,
+        "sd": 0.18718119563674185
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 30.951,
+        "sd": 1.4099012376758877
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 44.1576,
+        "sd": 2.580170788920766
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 240.2,
+        "sd": 0.7461568199782131
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.98936,
+        "sd": 0.00031304951684999106
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 37.372,
+        "sd": 0.06379655163094432
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.694,
+        "sd": 0.01949358868961751
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 28.934,
+        "sd": 0.06387487769068494
+      }
+    },
+    {
+      "scenario": "EQUAL",
+      "strategy": "LEAST_CONNECTIONS",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 16.2884,
+        "sd": 0.18718119563674185
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 30.951,
+        "sd": 1.4099012376758877
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 44.1576,
+        "sd": 2.580170788920766
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 240.2,
+        "sd": 0.7461568199782131
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.98936,
+        "sd": 0.00031304951684999106
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 37.372,
+        "sd": 0.06379655163094432
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.694,
+        "sd": 0.01949358868961751
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 28.934,
+        "sd": 0.06387487769068494
+      }
+    },
+    {
+      "scenario": "EQUAL",
+      "strategy": "RANDOM",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 29.621199999999998,
+        "sd": 0.4639608819717447
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 74.3232,
+        "sd": 1.5119583988985947
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 108.9174,
+        "sd": 4.785861448057182
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 240.186,
+        "sd": 0.7571855783095699
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.39,
+        "sd": 0.14212670403551905
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.19,
+        "sd": 0.12308533625091306
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 33.42,
+        "sd": 0.08246211251235361
+      }
+    },
+    {
+      "scenario": "EQUAL",
+      "strategy": "RANDOM",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 29.621199999999998,
+        "sd": 0.4639608819717447
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 74.3232,
+        "sd": 1.5119583988985947
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 108.9174,
+        "sd": 4.785861448057182
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 240.186,
+        "sd": 0.7571855783095699
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.39,
+        "sd": 0.14212670403551905
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.19,
+        "sd": 0.12308533625091306
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 33.42,
+        "sd": 0.08246211251235361
+      }
+    },
+    {
+      "scenario": "EQUAL",
+      "strategy": "ROUND_ROBIN",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 15.53,
+        "sd": 0.19312042874848873
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 30.6006,
+        "sd": 0.7877123840590543
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 42.5538,
+        "sd": 2.238986757441857
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 240.2,
+        "sd": 0.7461568199782131
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.33,
+        "sd": 0.0
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.33,
+        "sd": 0.0
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 33.33,
+        "sd": 0.0
+      }
+    },
+    {
+      "scenario": "EQUAL",
+      "strategy": "ROUND_ROBIN",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 15.53,
+        "sd": 0.19312042874848873
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 30.6006,
+        "sd": 0.7877123840590543
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 42.5538,
+        "sd": 2.238986757441857
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 240.2,
+        "sd": 0.7461568199782131
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.33,
+        "sd": 0.0
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.33,
+        "sd": 0.0
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 33.33,
+        "sd": 0.0
+      }
+    },
+    {
+      "scenario": "EQUAL",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 15.53,
+        "sd": 0.19312042874848873
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 30.6006,
+        "sd": 0.7877123840590543
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 42.5538,
+        "sd": 2.238986757441857
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 240.2,
+        "sd": 0.7461568199782131
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.33,
+        "sd": 0.0
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.33,
+        "sd": 0.0
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 33.33,
+        "sd": 0.0
+      }
+    },
+    {
+      "scenario": "EQUAL",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 15.53,
+        "sd": 0.19312042874848873
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 30.6006,
+        "sd": 0.7877123840590543
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 42.5538,
+        "sd": 2.238986757441857
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 240.2,
+        "sd": 0.7461568199782131
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 33.33,
+        "sd": 0.0
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 33.33,
+        "sd": 0.0
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 33.33,
+        "sd": 0.0
+      }
+    },
+    {
+      "scenario": "HETEROGENEOUS",
+      "strategy": "ADAPTIVE",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 17.1284,
+        "sd": 0.19558450858899773
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 33.745,
+        "sd": 0.626160921808444
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 43.986,
+        "sd": 2.1333280338475853
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 280.226,
+        "sd": 0.87148149722183
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.83956,
+        "sd": 0.002110213259365008
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 67.692,
+        "sd": 0.08983317872589974
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 27.57,
+        "sd": 0.05477225575051674
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 4.74,
+        "sd": 0.059160797830995836
+      }
+    },
+    {
+      "scenario": "HETEROGENEOUS",
+      "strategy": "ADAPTIVE",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 17.1284,
+        "sd": 0.19558450858899773
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 33.745,
+        "sd": 0.626160921808444
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 43.986,
+        "sd": 2.1333280338475853
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 280.226,
+        "sd": 0.87148149722183
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.83956,
+        "sd": 0.002110213259365008
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 67.692,
+        "sd": 0.08983317872589974
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 27.57,
+        "sd": 0.05477225575051674
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 4.74,
+        "sd": 0.059160797830995836
+      }
+    },
+    {
+      "scenario": "HETEROGENEOUS",
+      "strategy": "LEAST_CONNECTIONS",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 13.6814,
+        "sd": 0.1638819697221141
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 35.9898,
+        "sd": 0.5060599766826073
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 57.4372,
+        "sd": 0.7544512575375586
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 280.226,
+        "sd": 0.8676001383125804
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.99994,
+        "sd": 5.4772255750510576e-05
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 57.304,
+        "sd": 0.029664793948382617
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 28.302,
+        "sd": 0.02489979919597679
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 14.392,
+        "sd": 0.020493901531919455
+      }
+    },
+    {
+      "scenario": "HETEROGENEOUS",
+      "strategy": "LEAST_CONNECTIONS",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 13.6814,
+        "sd": 0.1638819697221141
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 35.9898,
+        "sd": 0.5060599766826073
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 57.4372,
+        "sd": 0.7544512575375586
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 280.226,
+        "sd": 0.8676001383125804
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.99994,
+        "sd": 5.4772255750510576e-05
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 57.304,
+        "sd": 0.029664793948382617
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 28.302,
+        "sd": 0.02489979919597679
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 14.392,
+        "sd": 0.020493901531919455
+      }
+    },
+    {
+      "scenario": "HETEROGENEOUS",
+      "strategy": "RANDOM",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 722.5298,
+        "sd": 1.5796736055274299
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 2472.9342,
+        "sd": 336.8495329389667
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 3006.0406,
+        "sd": 0.5355266566660883
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 278.684,
+        "sd": 0.8695573586601447
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.79652,
+        "sd": 0.002738065010185133
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 60.578,
+        "sd": 0.16392071254115512
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 35.792,
+        "sd": 0.10592450141492392
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 3.634,
+        "sd": 0.0882043082847998
+      }
+    },
+    {
+      "scenario": "HETEROGENEOUS",
+      "strategy": "RANDOM",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 722.5298,
+        "sd": 1.5796736055274299
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 2472.9342,
+        "sd": 336.8495329389667
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 3006.0406,
+        "sd": 0.5355266566660883
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 278.684,
+        "sd": 0.8695573586601447
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.79652,
+        "sd": 0.002738065010185133
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 60.578,
+        "sd": 0.16392071254115512
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 35.792,
+        "sd": 0.10592450141492392
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 3.634,
+        "sd": 0.0882043082847998
+      }
+    },
+    {
+      "scenario": "HETEROGENEOUS",
+      "strategy": "ROUND_ROBIN",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 730.1208,
+        "sd": 2.040117079973589
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 2291.5858,
+        "sd": 379.11872982774156
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 3007.5574,
+        "sd": 0.7574198307410426
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 278.684,
+        "sd": 0.869758587195315
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.73306,
+        "sd": 0.0033930811956096748
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 62.382,
+        "sd": 0.11903780911962436
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 35.804,
+        "sd": 0.11148990985734812
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 1.816,
+        "sd": 0.09071934744033379
+      }
+    },
+    {
+      "scenario": "HETEROGENEOUS",
+      "strategy": "ROUND_ROBIN",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 730.1208,
+        "sd": 2.040117079973589
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 2291.5858,
+        "sd": 379.11872982774156
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 3007.5574,
+        "sd": 0.7574198307410426
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 278.684,
+        "sd": 0.869758587195315
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.73306,
+        "sd": 0.0033930811956096748
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 62.382,
+        "sd": 0.11903780911962436
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 35.804,
+        "sd": 0.11148990985734812
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 1.816,
+        "sd": 0.09071934744033379
+      }
+    },
+    {
+      "scenario": "HETEROGENEOUS",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 13.558200000000001,
+        "sd": 0.1617766979512194
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 28.4104,
+        "sd": 0.5535479202381677
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 38.8188,
+        "sd": 1.7487240205361172
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 280.226,
+        "sd": 0.87148149722183
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 57.14,
+        "sd": 0.0
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 28.57,
+        "sd": 0.0
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 14.29,
+        "sd": 0.0
+      }
+    },
+    {
+      "scenario": "HETEROGENEOUS",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 13.558200000000001,
+        "sd": 0.1617766979512194
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 28.4104,
+        "sd": 0.5535479202381677
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 38.8188,
+        "sd": 1.7487240205361172
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 280.226,
+        "sd": 0.87148149722183
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 1.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 57.14,
+        "sd": 0.0
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 28.57,
+        "sd": 0.0
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 14.29,
+        "sd": 0.0
+      }
+    },
+    {
+      "scenario": "HOT_SPOT",
+      "strategy": "ADAPTIVE",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 31.8978,
+        "sd": 0.5480444325052498
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 82.9858,
+        "sd": 2.050634340880886
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 124.6122,
+        "sd": 5.143356656892463
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 160.126,
+        "sd": 0.4936901862504469
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.90774,
+        "sd": 0.0018822858443923879
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 40.798,
+        "sd": 0.14618481453283802
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 18.306,
+        "sd": 0.1647118696390764
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 40.898,
+        "sd": 0.14889593681494492
+      }
+    },
+    {
+      "scenario": "HOT_SPOT",
+      "strategy": "ADAPTIVE",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 31.8978,
+        "sd": 0.5480444325052498
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 82.9858,
+        "sd": 2.050634340880886
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 124.6122,
+        "sd": 5.143356656892463
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 160.126,
+        "sd": 0.4936901862504469
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.90774,
+        "sd": 0.0018822858443923879
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 40.798,
+        "sd": 0.14618481453283802
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 18.306,
+        "sd": 0.1647118696390764
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 40.898,
+        "sd": 0.14889593681494492
+      }
+    },
+    {
+      "scenario": "HOT_SPOT",
+      "strategy": "LEAST_CONNECTIONS",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 29.493,
+        "sd": 0.4913913918659952
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 78.6728,
+        "sd": 1.458065910718716
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 117.6704,
+        "sd": 3.894100961711192
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 160.12800000000001,
+        "sd": 0.49134509257751113
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.93758,
+        "sd": 0.0009934787365615918
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 42.467999999999996,
+        "sd": 0.14024977718342418
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 21.812,
+        "sd": 0.08258329128825062
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 35.722,
+        "sd": 0.1008464178838293
+      }
+    },
+    {
+      "scenario": "HOT_SPOT",
+      "strategy": "LEAST_CONNECTIONS",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 29.493,
+        "sd": 0.4913913918659952
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 78.6728,
+        "sd": 1.458065910718716
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 117.6704,
+        "sd": 3.894100961711192
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 160.12800000000001,
+        "sd": 0.49134509257751113
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.93758,
+        "sd": 0.0009934787365615918
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 42.467999999999996,
+        "sd": 0.14024977718342418
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 21.812,
+        "sd": 0.08258329128825062
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 35.722,
+        "sd": 0.1008464178838293
+      }
+    },
+    {
+      "scenario": "HOT_SPOT",
+      "strategy": "RANDOM",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 69.198,
+        "sd": 1.705296894971667
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 201.97979999999998,
+        "sd": 8.679629755928525
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 306.7266,
+        "sd": 9.14825695419626
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 160.10999999999999,
+        "sd": 0.4989989979949844
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.88874,
+        "sd": 0.0019217179813906247
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 41.624,
+        "sd": 0.28448198536989966
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 16.654,
+        "sd": 0.16425589791541667
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 41.722,
+        "sd": 0.26233566284438065
+      }
+    },
+    {
+      "scenario": "HOT_SPOT",
+      "strategy": "RANDOM",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 69.198,
+        "sd": 1.705296894971667
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 201.97979999999998,
+        "sd": 8.679629755928525
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 306.7266,
+        "sd": 9.14825695419626
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 160.10999999999999,
+        "sd": 0.4989989979949844
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.88874,
+        "sd": 0.0019217179813906247
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 41.624,
+        "sd": 0.28448198536989966
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 16.654,
+        "sd": 0.16425589791541667
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 41.722,
+        "sd": 0.26233566284438065
+      }
+    },
+    {
+      "scenario": "HOT_SPOT",
+      "strategy": "ROUND_ROBIN",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 57.5838,
+        "sd": 0.8721534841987382
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 167.575,
+        "sd": 4.632518807301273
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 258.7754,
+        "sd": 12.873729851911595
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 160.104,
+        "sd": 0.4984275273297051
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.88832,
+        "sd": 0.000645755371638511
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 41.73,
+        "sd": 0.08999999999999986
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 16.622,
+        "sd": 0.055407580708780824
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 41.65,
+        "sd": 0.04847679857416317
+      }
+    },
+    {
+      "scenario": "HOT_SPOT",
+      "strategy": "ROUND_ROBIN",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 57.5838,
+        "sd": 0.8721534841987382
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 167.575,
+        "sd": 4.632518807301273
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 258.7754,
+        "sd": 12.873729851911595
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 160.104,
+        "sd": 0.4984275273297051
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.88832,
+        "sd": 0.000645755371638511
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 41.73,
+        "sd": 0.08999999999999986
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 16.622,
+        "sd": 0.055407580708780824
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 41.65,
+        "sd": 0.04847679857416317
+      }
+    },
+    {
+      "scenario": "HOT_SPOT",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 47.3138,
+        "sd": 0.6107329203506234
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 135.7254,
+        "sd": 1.2336698504867514
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 207.8302,
+        "sd": 3.8527189360242766
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 160.12199999999999,
+        "sd": 0.49524741291601304
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.8887,
+        "sd": 0.00044721359549995833
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 41.378,
+        "sd": 0.017888543819998333
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 16.656,
+        "sd": 0.033615472627943295
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 41.967999999999996,
+        "sd": 0.03701351104664477
+      }
+    },
+    {
+      "scenario": "HOT_SPOT",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 47.3138,
+        "sd": 0.6107329203506234
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 135.7254,
+        "sd": 1.2336698504867514
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 207.8302,
+        "sd": 3.8527189360242766
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 160.12199999999999,
+        "sd": 0.49524741291601304
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.8887,
+        "sd": 0.00044721359549995833
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 41.378,
+        "sd": 0.017888543819998333
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 16.656,
+        "sd": 0.033615472627943295
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 41.967999999999996,
+        "sd": 0.03701351104664477
+      }
+    },
+    {
+      "scenario": "SERVER_FAILURE",
+      "strategy": "ADAPTIVE",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 18.3374,
+        "sd": 1.8638377880062411
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 52.954,
+        "sd": 10.947188314813989
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 86.564,
+        "sd": 23.972098896425397
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 180.666,
+        "sd": 0.9217266406044647
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.95058,
+        "sd": 0.0022587607221660065
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 38.83,
+        "sd": 0.08602325267042732
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 22.586,
+        "sd": 0.25812787528665004
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 38.582,
+        "sd": 0.19942417105255922
+      }
+    },
+    {
+      "scenario": "SERVER_FAILURE",
+      "strategy": "ADAPTIVE",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 18.3374,
+        "sd": 1.8638377880062411
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 52.954,
+        "sd": 10.947188314813989
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 86.564,
+        "sd": 23.972098896425397
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 180.666,
+        "sd": 0.9217266406044647
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.95058,
+        "sd": 0.0022587607221660065
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 38.83,
+        "sd": 0.08602325267042732
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 22.586,
+        "sd": 0.25812787528665004
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 38.582,
+        "sd": 0.19942417105255922
+      }
+    },
+    {
+      "scenario": "SERVER_FAILURE",
+      "strategy": "LEAST_CONNECTIONS",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 18.3494,
+        "sd": 1.8852153192672725
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 52.6352,
+        "sd": 11.23021897382237
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 86.5108,
+        "sd": 24.02030493561645
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 180.66400000000002,
+        "sd": 0.9229463689727536
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.9279,
+        "sd": 0.0012020815280171207
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 45.322,
+        "sd": 0.04764451699828399
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 22.684,
+        "sd": 0.20032473636573214
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 31.994,
+        "sd": 0.16979399282660126
+      }
+    },
+    {
+      "scenario": "SERVER_FAILURE",
+      "strategy": "LEAST_CONNECTIONS",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 18.3494,
+        "sd": 1.8852153192672725
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 52.6352,
+        "sd": 11.23021897382237
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 86.5108,
+        "sd": 24.02030493561645
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 180.66400000000002,
+        "sd": 0.9229463689727536
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.9279,
+        "sd": 0.0012020815280171207
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 45.322,
+        "sd": 0.04764451699828399
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 22.684,
+        "sd": 0.20032473636573214
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 31.994,
+        "sd": 0.16979399282660126
+      }
+    },
+    {
+      "scenario": "SERVER_FAILURE",
+      "strategy": "RANDOM",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 30.647,
+        "sd": 3.905551369525178
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 102.8742,
+        "sd": 26.327440384511362
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 184.0398,
+        "sd": 49.47309521042725
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 180.654,
+        "sd": 0.9206410809865051
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.94048,
+        "sd": 0.002826128093346088
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 39.172,
+        "sd": 0.22687000683210873
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 21.482,
+        "sd": 0.29583779339360966
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 39.346,
+        "sd": 0.2992991814222021
+      }
+    },
+    {
+      "scenario": "SERVER_FAILURE",
+      "strategy": "RANDOM",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 30.7508,
+        "sd": 4.052466927687381
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 102.32079999999999,
+        "sd": 26.01723852948271
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 184.8278,
+        "sd": 51.07745444616441
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 180.654,
+        "sd": 0.9161768388253394
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.94026,
+        "sd": 0.002700555498411417
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 39.144,
+        "sd": 0.32623611081546294
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 21.458,
+        "sd": 0.28708883642524274
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 39.398,
+        "sd": 0.28908476265621585
+      }
+    },
+    {
+      "scenario": "SERVER_FAILURE",
+      "strategy": "ROUND_ROBIN",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 18.6262,
+        "sd": 2.1289969938917244
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 54.6772,
+        "sd": 12.538474875358643
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 85.9166,
+        "sd": 23.43441648089408
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 180.67,
+        "sd": 0.9146584061823321
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.94282,
+        "sd": 0.0016238842323269297
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 39.162,
+        "sd": 0.1056882207249222
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 21.722,
+        "sd": 0.1758408371226668
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 39.114,
+        "sd": 0.07797435475847068
+      }
+    },
+    {
+      "scenario": "SERVER_FAILURE",
+      "strategy": "ROUND_ROBIN",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 18.567,
+        "sd": 2.158793992024251
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 54.4172,
+        "sd": 12.768237200177632
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 85.5596,
+        "sd": 23.740442262097815
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 180.67,
+        "sd": 0.9146584061823321
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.9433,
+        "sd": 0.0015297058540778466
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 39.112,
+        "sd": 0.083785440262615
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 21.778,
+        "sd": 0.16917446615846124
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 39.111999999999995,
+        "sd": 0.09203260291874837
+      }
+    },
+    {
+      "scenario": "SERVER_FAILURE",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "monitor": "HEARTBEAT",
+      "avg_ms": {
+        "n": 5,
+        "mean": 18.3128,
+        "sd": 2.1625448434656795
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 53.7904,
+        "sd": 13.104882174212783
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 85.3178,
+        "sd": 23.87773831835838
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 180.67,
+        "sd": 0.9146584061823321
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.94306,
+        "sd": 0.0014099645385611947
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 39.106,
+        "sd": 0.08080841540334845
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 21.75,
+        "sd": 0.1518222645068891
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 39.142,
+        "sd": 0.07463243262818131
+      }
+    },
+    {
+      "scenario": "SERVER_FAILURE",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "monitor": "POLLING",
+      "avg_ms": {
+        "n": 5,
+        "mean": 18.3064,
+        "sd": 2.1451314178856267
+      },
+      "p95_ms": {
+        "n": 5,
+        "mean": 53.63,
+        "sd": 12.71213066326806
+      },
+      "p99_ms": {
+        "n": 5,
+        "mean": 85.377,
+        "sd": 23.8430637293113
+      },
+      "throughput_rps": {
+        "n": 5,
+        "mean": 180.67,
+        "sd": 0.9146584061823321
+      },
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "fairness": {
+        "n": 5,
+        "mean": 0.94308,
+        "sd": 0.0014463747785411893
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "share_S1": {
+        "n": 5,
+        "mean": 39.102,
+        "sd": 0.06833739825307952
+      },
+      "share_S2": {
+        "n": 5,
+        "mean": 21.752,
+        "sd": 0.15546703830716008
+      },
+      "share_S3": {
+        "n": 5,
+        "mean": 39.146,
+        "sd": 0.09289779329994716
+      }
+    }
+  ],
+  "grid": [
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-off_retry-off.csv",
+      "strategy": "ADAPTIVE",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-off_retry-off.csv",
+      "strategy": "LEAST_CONNECTIONS",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-off_retry-off.csv",
+      "strategy": "RANDOM",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.306,
+        "sd": 0.5679612662849508
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5799.6,
+        "sd": 135.50571943648725
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-off_retry-off.csv",
+      "strategy": "ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.8,
+        "sd": 135.42784056463427
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-off_retry-off.csv",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.8,
+        "sd": 135.42784056463427
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-off_retry-on.csv",
+      "strategy": "ADAPTIVE",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-off_retry-on.csv",
+      "strategy": "LEAST_CONNECTIONS",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-off_retry-on.csv",
+      "strategy": "RANDOM",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.31,
+        "sd": 0.572057689398544
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5798.4,
+        "sd": 136.36825143705553
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-off_retry-on.csv",
+      "strategy": "ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-off_retry-on.csv",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-on_retry-off.csv",
+      "strategy": "ADAPTIVE",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-on_retry-off.csv",
+      "strategy": "LEAST_CONNECTIONS",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-on_retry-off.csv",
+      "strategy": "RANDOM",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.306,
+        "sd": 0.5679612662849508
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5799.6,
+        "sd": 135.50571943648725
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-on_retry-off.csv",
+      "strategy": "ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.8,
+        "sd": 135.42784056463427
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-on_retry-off.csv",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.8,
+        "sd": 135.42784056463427
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-on_retry-on.csv",
+      "strategy": "ADAPTIVE",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-on_retry-on.csv",
+      "strategy": "LEAST_CONNECTIONS",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-on_retry-on.csv",
+      "strategy": "RANDOM",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.31,
+        "sd": 0.572057689398544
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5798.4,
+        "sd": 136.36825143705553
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-on_retry-on.csv",
+      "strategy": "ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_BURST_breaker-on_retry-on.csv",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 74.318,
+        "sd": 0.568216508031929
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 5796.4,
+        "sd": 135.669819783178
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-off.csv",
+      "strategy": "ADAPTIVE",
+      "availability_pct": {
+        "n": 5,
+        "mean": 99.996,
+        "sd": 0.005477225575054463
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.4,
+        "sd": 0.5477225575051661
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.4,
+        "sd": 0.5477225575051661
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-off.csv",
+      "strategy": "LEAST_CONNECTIONS",
+      "availability_pct": {
+        "n": 5,
+        "mean": 99.994,
+        "sd": 0.005477225575054463
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.6,
+        "sd": 0.5477225575051661
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.6,
+        "sd": 0.5477225575051661
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-off.csv",
+      "strategy": "RANDOM",
+      "availability_pct": {
+        "n": 5,
+        "mean": 99.994,
+        "sd": 0.005477225575054463
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.6,
+        "sd": 0.5477225575051661
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.6,
+        "sd": 0.5477225575051661
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-off.csv",
+      "strategy": "ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 99.996,
+        "sd": 0.005477225575054463
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.4,
+        "sd": 0.5477225575051661
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.4,
+        "sd": 0.5477225575051661
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-off.csv",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 99.996,
+        "sd": 0.005477225575054463
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.4,
+        "sd": 0.5477225575051661
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.4,
+        "sd": 0.5477225575051661
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-on.csv",
+      "strategy": "ADAPTIVE",
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-on.csv",
+      "strategy": "LEAST_CONNECTIONS",
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-on.csv",
+      "strategy": "RANDOM",
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-on.csv",
+      "strategy": "ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-off_retry-on.csv",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-off.csv",
+      "strategy": "ADAPTIVE",
+      "availability_pct": {
+        "n": 5,
+        "mean": 99.996,
+        "sd": 0.005477225575054463
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.4,
+        "sd": 0.5477225575051661
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.4,
+        "sd": 0.5477225575051661
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-off.csv",
+      "strategy": "LEAST_CONNECTIONS",
+      "availability_pct": {
+        "n": 5,
+        "mean": 99.994,
+        "sd": 0.005477225575054463
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.6,
+        "sd": 0.5477225575051661
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.6,
+        "sd": 0.5477225575051661
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-off.csv",
+      "strategy": "RANDOM",
+      "availability_pct": {
+        "n": 5,
+        "mean": 99.994,
+        "sd": 0.005477225575054463
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.6,
+        "sd": 0.5477225575051661
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.6,
+        "sd": 0.5477225575051661
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-off.csv",
+      "strategy": "ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 99.996,
+        "sd": 0.005477225575054463
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.4,
+        "sd": 0.5477225575051661
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.4,
+        "sd": 0.5477225575051661
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-off.csv",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 99.996,
+        "sd": 0.005477225575054463
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.4,
+        "sd": 0.5477225575051661
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.4,
+        "sd": 0.5477225575051661
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-on.csv",
+      "strategy": "ADAPTIVE",
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-on.csv",
+      "strategy": "LEAST_CONNECTIONS",
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-on.csv",
+      "strategy": "RANDOM",
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-on.csv",
+      "strategy": "ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    },
+    {
+      "file": "2026-11-18T19-05-16_SERVER_FAILURE_breaker-on_retry-on.csv",
+      "strategy": "WEIGHTED_ROUND_ROBIN",
+      "availability_pct": {
+        "n": 5,
+        "mean": 100.0,
+        "sd": 0.0
+      },
+      "failed": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "timed_out": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "rejected": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      },
+      "failed_before_detection": {
+        "n": 5,
+        "mean": 0.0,
+        "sd": 0.0
+      }
+    }
+  ]
+}

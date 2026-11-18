@@ -18,6 +18,7 @@ import com.bil482.loadbalancer.engine.WorkloadGenerator;
 import com.bil482.loadbalancer.health.EventBus;
 import com.bil482.loadbalancer.health.HealthEvent;
 import com.bil482.loadbalancer.health.HealthMonitor;
+import com.bil482.loadbalancer.health.HeartbeatHealthMonitor;
 import com.bil482.loadbalancer.health.PollingHealthMonitor;
 import com.bil482.loadbalancer.metrics.MetricsCollector;
 import com.bil482.loadbalancer.metrics.RunReport;
@@ -33,6 +34,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.SplittableRandom;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 /**
  * Runs every scenario × strategy × monitor × seed of an experiment, each in a fresh
@@ -67,13 +69,20 @@ public final class ScenarioRunner {
     static final double DRAIN_LIMIT = 3600.0;
 
     private final Consumer<String> progress;
+    private final Function<RunSpec, RunReport> execute;
 
     /**
      * @param progress receives one progress line per run, for example
      *                 {@code "run 1/25  HETEROGENEOUS  ROUND_ROBIN  seed 42"} (UI-5)
      */
     public ScenarioRunner(Consumer<String> progress) {
+        this(progress, spec -> new Run(spec).execute());
+    }
+
+    /** Test seam: runs each spec with {@code execute} instead of a real simulation. */
+    ScenarioRunner(Consumer<String> progress, Function<RunSpec, RunReport> execute) {
         this.progress = Objects.requireNonNull(progress, "progress");
+        this.execute = Objects.requireNonNull(execute, "execute");
     }
 
     /**
@@ -124,7 +133,7 @@ public final class ScenarioRunner {
     public RunResult runOne(RunSpec spec) {
         Objects.requireNonNull(spec, "spec");
         try {
-            return RunResult.completed(spec, new Run(spec).execute());
+            return RunResult.completed(spec, execute.apply(spec));
         } catch (RuntimeException e) {
             String message = e.getMessage() == null ? e.getClass().getSimpleName()
                     : e.getClass().getSimpleName() + ": " + e.getMessage();
@@ -228,8 +237,8 @@ public final class ScenarioRunner {
         private HealthMonitor monitor(List<BackendServer> servers, SimulationParameters p) {
             return switch (spec.monitor()) {
                 case POLLING -> new PollingHealthMonitor(servers, bus, scheduler, p.probeInterval());
-                case HEARTBEAT -> throw new UnsupportedOperationException(
-                        "the heartbeat monitor is not implemented yet (#81)");
+                case HEARTBEAT -> new HeartbeatHealthMonitor(servers, bus, scheduler,
+                        p.heartbeatInterval(), p.heartbeatTimeout());
             };
         }
 

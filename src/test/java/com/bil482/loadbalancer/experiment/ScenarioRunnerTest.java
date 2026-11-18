@@ -94,16 +94,48 @@ class ScenarioRunnerTest {
 
     @Test
     void failedRunIsReportedAndTheOthersContinue() {
-        // UC-04 4a: the heartbeat monitor (#81) does not exist yet, so its run fails.
+        // UC-04 4a: a run that throws is reported as failed and the next run still starts.
+        ScenarioRunner real = new ScenarioRunner(progress::add);
+        ScenarioRunner failingOnSeed42 = new ScenarioRunner(progress::add, spec -> {
+            if (spec.seed() == 42) {
+                throw new IllegalStateException("boom");
+            }
+            return real.runOne(spec).report().orElseThrow();
+        });
         ExperimentConfig config = new ExperimentConfig(List.of(ScenarioType.EQUAL),
-                List.of(StrategyType.ROUND_ROBIN), List.of(MonitorType.HEARTBEAT, MonitorType.POLLING),
-                List.of(42L), 500, SimulationParameters.DEFAULTS);
-        List<RunResult> results = runner.run(config);
+                List.of(StrategyType.ROUND_ROBIN), List.of(MonitorType.POLLING),
+                List.of(42L, 43L), 500, SimulationParameters.DEFAULTS);
+        List<RunResult> results = failingOnSeed42.run(config);
 
         assertEquals(2, results.size());
         assertFalse(results.get(0).succeeded());
-        assertTrue(results.get(0).error().orElseThrow().contains("#81"));
+        assertEquals("IllegalStateException: boom", results.get(0).error().orElseThrow());
         assertTrue(results.get(1).succeeded());
+    }
+
+    @Test
+    void heartbeatRunDetectsTheFailureAndCountsHeartbeats() {
+        // #81 wired in: the heartbeat monitor marks S1 DOWN within the 1.5 s timeout.
+        RunResult result = runner.runOne(RunSpec.of(ScenarioType.SERVER_FAILURE, StrategyType.ROUND_ROBIN,
+                MonitorType.HEARTBEAT, 42, 10, SimulationParameters.DEFAULTS));
+        assertTrue(result.succeeded(), () -> result.error().orElse(""));
+        RunReport r = result.report().orElseThrow();
+        assertEquals("HEARTBEAT", r.monitor());
+        assertTrue(r.detectionMs().isPresent());
+        assertTrue(r.detectionMs().getAsDouble() > 0 && r.detectionMs().getAsDouble() <= 1500.0,
+                () -> "detection " + r.detectionMs());
+        assertTrue(r.recoveryMs().isPresent());
+        assertTrue(r.monitoringMsgs() > 0);
+    }
+
+    @Test
+    void heartbeatAndPollingSeeTheSameWorkload() {
+        // PF-6: the monitor does not change the offered workload.
+        RunReport polling = report(ScenarioType.EQUAL, StrategyType.ROUND_ROBIN, 1_000);
+        RunReport heartbeat = runner.runOne(RunSpec.of(ScenarioType.EQUAL, StrategyType.ROUND_ROBIN,
+                MonitorType.HEARTBEAT, 42, 1_000, SimulationParameters.DEFAULTS)).report().orElseThrow();
+        assertEquals(polling.requests(), heartbeat.requests());
+        assertEquals(polling.succeeded(), heartbeat.succeeded());
     }
 
     @Test

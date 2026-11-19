@@ -31,7 +31,9 @@ public record RecoveringState(double startedAt) implements ServerState {
     public ServerState onProbeSuccess(double time) {
         requireRecoveryTime(time);
         // UC-03.1 R4: elapsed time alone does not change observed health.
-        return time - startedAt >= WINDOW_SECONDS ? new HealthyState() : this;
+        // Compare deadlines: subtracting rounded probe times can yield 9.999999... at
+        // the confirming probe and incorrectly defer recovery by a whole interval.
+        return time >= startedAt + WINDOW_SECONDS ? new HealthyState() : this;
     }
 
     @Override

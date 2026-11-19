@@ -86,6 +86,6 @@ CSV bodies are byte-identical on replay. All 650 offered request counts and all 
 in the 300 non-SERVER_FAILURE runs are unchanged. Among the 50 default SERVER_FAILURE
 runs, recovery previously exceeded 10.5 s in 20 runs (maximum 10.832 s); now all 50 meet
 the bound (maximum 10.443 s). `campaign/recovery-validation.json` records the comparison.
-Detection and offered work are unchanged; recovery-dependent routing and latency values
-are regenerated rather than mixed with the earlier campaign. The prior dataset remains
+Only 80 `recovery_ms` values changed; every other CSV field, including detection,
+latency percentiles, availability and request outcomes, is identical. The prior dataset remains
 in Git history at `37d6cf6a5a30b3e78b34bd7b7a81c155b83185e5`.

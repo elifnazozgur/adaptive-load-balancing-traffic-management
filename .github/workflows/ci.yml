@@ -20,5 +20,11 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
           cache: maven
-      - name: Build, test and coverage
+      - name: Build, test and coverage (fails below 70 % line coverage)
         run: mvn -B verify
+      - name: Package-cycle check (ADR-09)
+        # The package graph does not depend on the OS or the JDK, so it is checked once.
+        if: matrix.os == 'ubuntu-latest' && matrix.java == '17'
+        run: |
+          python3 -m unittest discover -s tools
+          python3 tools/package_deps.py

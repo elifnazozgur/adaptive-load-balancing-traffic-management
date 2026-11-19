@@ -1,0 +1,38 @@
+{
+  "check": "AT-18",
+  "status": "PASS",
+  "probe_commit": "ebe554f2d617d62b4a94d899da0bdad5f11210bd",
+  "production_files": [
+    "src/main/java/com/bil482/loadbalancer/balancer/strategy/DummyStrategy.java",
+    "src/main/java/com/bil482/loadbalancer/balancer/strategy/StrategyType.java"
+  ],
+  "changed_production_file_count": 2,
+  "expected_maximum": 2,
+  "cli_command": "java -jar target/adaptive-load-balancer.jar --scenario EQUAL --strategy DUMMY --requests 100 --seeds 1 --monitor POLLING --out <temporary-directory>",
+  "report": {
+    "scenario": "EQUAL",
+    "strategy": "DUMMY",
+    "monitor": "POLLING",
+    "seed": "42",
+    "requests": "100",
+    "avg_ms": "285.006",
+    "p50_ms": "279.685",
+    "p95_ms": "546.488",
+    "p99_ms": "573.047",
+    "throughput_rps": "99.63",
+    "succeeded": "100",
+    "failed": "0",
+    "timed_out": "0",
+    "rejected": "0",
+    "availability_pct": "100.00",
+    "fairness": "0.3333",
+    "detection_ms": "",
+    "recovery_ms": "",
+    "failed_before_detection": "0",
+    "monitoring_msgs": "24",
+    "share_S1": "100.00",
+    "share_S2": "0.00",
+    "share_S3": "0.00"
+  },
+  "dummy_removed_after_probe": true
+}

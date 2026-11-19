@@ -1,0 +1,136 @@
+23557 close(3)                          = 0
+23557 close(3)                          = 0
+23557 close(3)                          = 0
+23557 close(3)                          = 0
+23557 close(3)                          = 0
+23557 close(3)                          = 0
+23557 close(3)                          = 0
+23557 close(3)                          = 0
+23557 close(3)                          = 0
+23557 close(3)                          = 0
+23557 close(3)                          = 0
+23558 close(3)                          = 0
+23558 close(3)                          = 0
+23558 close(3)                          = 0
+23558 close(3)                          = 0
+23558 close(3)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 4
+23558 connect(4, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+23558 close(4)                          = 0
+23558 socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, 0) = 4
+23558 connect(4, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(5)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(5)                          = 0
+23558 close(6)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 --- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_MAPERR, si_addr=NULL} ---
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23566 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(4)                          = 0
+23558 close(5)                          = 0
+23558 close(5)                          = 0
+23558 close(4)                          = 0
+23558 close(5)                          = 0
+23558 close(5)                          = 0
+23558 close(5)                          = 0
+23570 close(5)                          = 0
+23570 close(5)                          = 0
+23576 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23558 --- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_MAPERR, si_addr=0x8} ---
+23558 --- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_MAPERR, si_addr=0x8} ---
+23558 close(6)                          = 0
+23558 socket(AF_INET, SOCK_STREAM, IPPROTO_IP) = 6
+23558 close(6)                          = 0
+23558 socket(AF_INET6, SOCK_STREAM, IPPROTO_IP) = 6
+23558 getsockname(0, 0x7fc378afbe40, [28]) = -1 ENOTSOCK (Socket operation on non-socket)
+23558 close(7)                          = 0
+23558 close(6)                          = 0
+23558 socket(AF_INET, SOCK_STREAM, IPPROTO_IP) = 6
+23558 setsockopt(6, SOL_SOCKET, SO_REUSEPORT, [1], 4) = 0
+23558 close(6)                          = 0
+23558 socketpair(AF_UNIX, SOCK_STREAM, 0, [6, 7]) = 0
+23558 close(7)                          = 0
+23558 close(5)                          = 0
+23558 close(5)                          = 0
+23558 close(5)                          = 0
+23558 close(5)                          = 0
+23558 close(5)                          = 0
+23564 close(5)                          = 0
+23564 close(5)                          = 0
+23574 +++ exited with 0 +++
+23562 +++ exited with 0 +++
+23563 +++ exited with 0 +++
+23560 +++ exited with 0 +++
+23567 +++ exited with 0 +++
+23578 +++ exited with 0 +++
+23577 +++ exited with 0 +++
+23576 +++ exited with 0 +++
+23572 +++ exited with 0 +++
+23570 +++ exited with 0 +++
+23568 +++ exited with 0 +++
+23566 +++ exited with 0 +++
+23575 +++ exited with 0 +++
+23565 +++ exited with 0 +++
+23573 +++ exited with 0 +++
+23558 +++ exited with 0 +++
+23561 +++ exited with 0 +++
+23571 +++ exited with 0 +++
+23559 +++ exited with 0 +++
+23569 +++ exited with 0 +++
+23564 +++ exited with 0 +++
+23557 +++ exited with 0 +++

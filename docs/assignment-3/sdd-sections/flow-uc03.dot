@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=TB; nodesep=0.4; ranksep=0.45;
+  node [shape=box style="rounded,filled" fillcolor="#dde7f3" fontname="Helvetica" fontsize=13];
+  edge [fontname="Helvetica" fontsize=11.5];
+  CMD [label=<<B>FailServerCommand</B><BR/><FONT POINT-SIZE="11.5">UC-05, at t = 30 s</FONT>> fillcolor="#dde7f3" shape=box];
+  BS [label=<<B>BackendServer S2</B><BR/><FONT POINT-SIZE="11.5">actual: CRASHED<BR/>observed: unchanged</FONT>> fillcolor="#dde7f3" shape=box];
+  MON [label=<<B>HealthMonitor</B><BR/><FONT POINT-SIZE="11.5">C4: probe refused, or<BR/>no heartbeat within 1.5 s</FONT>> fillcolor="#dde7f3" shape=box];
+  SS [label=<<B>ServerState</B><BR/><FONT POINT-SIZE="11.5">onProbeFailure → DownState</FONT>> fillcolor="#dde7f3" shape=box];
+  EB [label=<<B>EventBus</B><BR/><FONT POINT-SIZE="11.5">HealthEvent(S2, HEALTHY, DOWN)</FONT>> fillcolor="#fff4d6" shape=cylinder];
+  LB [label=<<B>LoadBalancer</B><BR/><FONT POINT-SIZE="11.5">S2 leaves the pool (step 5)</FONT>> fillcolor="#dde7f3" shape=box];
+  FT [label=<<B>FaultToleranceManager</B><BR/><FONT POINT-SIZE="11.5">failover logged (step 6)</FONT>> fillcolor="#dde7f3" shape=box];
+  HM [label=<<B>HealthMetrics</B><BR/><FONT POINT-SIZE="11.5">detection time (step 7)</FONT>> fillcolor="#dde7f3" shape=box];
+  REC [label=<<B>RecoverServerCommand</B><BR/><FONT POINT-SIZE="11.5">restart at t = 60 s</FONT>> fillcolor="#dde7f3" shape=box];
+  RS [label=<<B>RecoveringState</B><BR/><FONT POINT-SIZE="11.5">admission 0.1 → 1.0 over 10 s</FONT>> fillcolor="#dde7f3" shape=box];
+  EB2 [label=<<B>EventBus</B><BR/><FONT POINT-SIZE="11.5">DOWN → RECOVERING, later RECOVERING → HEALTHY</FONT>> fillcolor="#fff4d6" shape=cylinder];
+  RES [label=<<B>pool again; breaker reset (R2);<BR/>recovery time recorded (R4)</B>> fillcolor="#e8f3e3" shape=box];
+  CMD -> BS [label="1 crash()"];
+  MON -> BS [label="2 each interval"];
+  MON -> SS [label="3 next state"];
+  SS -> EB [label="4 publish" style=dashed];
+  EB -> LB [label="" style=dashed];
+  EB -> FT [label="" style=dashed];
+  EB -> HM [label="" style=dashed];
+  REC -> BS [label="5 restart()"];
+  MON -> RS [label="5 next success: R1"];
+  RS -> EB2 [label="6-7 publish" style=dashed];
+  EB2 -> RES [label="" style=dashed];
+  { rank=same; CMD; REC; }
+}

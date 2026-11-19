@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph L1["Layer 1: Control"]
+    C1["<b>C1 Experiment Control</b><br/>App, CliOptions, ScenarioRunner, Experiments,<br/>ExperimentConfig, Scenario, UC-05 commands"]
+  end
+  subgraph L2["Layer 2: Traffic and Resilience"]
+    C2["<b>C2 Traffic Management</b><br/>LoadBalancer (filter, retry, timeout),<br/>5 strategies, StrategyType"]
+    C5["<b>C5 Resilience</b><br/>CircuitBreakerProxy (per backend),<br/>FaultToleranceManager"]
+    C4["<b>C4 Health Monitoring</b><br/>PollingHealthMonitor | HeartbeatHealthMonitor"]
+    EB[("<b>EventBus</b> (C4)<br/>HealthEvent, RequestCompletedEvent,<br/>StrategyChangedEvent")]
+  end
+  subgraph L3["Layer 3: Domain"]
+    C3["<b>C3 Backend Cluster</b><br/>BackendServer (actual condition),<br/>ServerState (observed health), ServerRegistry"]
+  end
+  subgraph L4["Layer 4: Infrastructure"]
+    C6["<b>C6 Simulation Engine</b><br/>SimulationClock, EventScheduler, WorkloadGenerator"]
+    C7["<b>C7 Metrics and Reporting</b><br/>MetricsCollector, HealthMetrics, RunReport, CsvExporter"]
+  end
+  C1 -->|wires and runs each simulation| C6
+  C1 -->|UC-05 commands| C3
+  C1 -->|RunReport to CSV and summary| C7
+  C6 -->|arrivals via RequestHandler| C2
+  C2 -->|dispatch via Backend| C5
+  C5 -->|forward via Backend| C3
+  C4 -->|probe / heartbeat, changeState| C3
+  C3 -->|completions via SimulationScheduler| C6
+  C4 -.->|HealthEvent| EB
+  C2 -.->|RequestCompleted, StrategyChanged| EB
+  EB -.->|pool; adaptive latency| C2
+  EB -.->|failover, breaker reset| C5
+  EB -.->|metrics| C7

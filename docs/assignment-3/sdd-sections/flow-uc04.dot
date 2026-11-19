@@ -1,0 +1,21 @@
+digraph G {
+  rankdir=TB; nodesep=0.4; ranksep=0.45;
+  node [shape=box style="rounded,filled" fillcolor="#dde7f3" fontname="Helvetica" fontsize=13];
+  edge [fontname="Helvetica" fontsize=11.5];
+  CLI [label=<<B>App / CliOptions</B><BR/><FONT POINT-SIZE="11.5">parse options; invalid → exit 2</FONT>> fillcolor="#dde7f3" shape=box];
+  CFG [label=<<B>ExperimentConfig</B><BR/><FONT POINT-SIZE="11.5">scenario × strategy × monitor × seed</FONT>> fillcolor="#f7f7f7" shape=note];
+  SR [label=<<B>ScenarioRunner</B><BR/><FONT POINT-SIZE="11.5">per RunSpec: fresh object graph,<BR/>seeded split streams,<BR/>timeline → UC-05 commands</FONT>> fillcolor="#dde7f3" shape=box];
+  SIM [label=<<B>EventScheduler run</B><BR/><FONT POINT-SIZE="11.5">C6, C2–C5</FONT>> fillcolor="#dde7f3" shape=box];
+  MC [label=<<B>MetricsCollector</B><BR/><FONT POINT-SIZE="11.5">events → RunReport</FONT>> fillcolor="#dde7f3" shape=box];
+  FAIL [label=<<B>RunResult.failed</B><BR/><FONT POINT-SIZE="11.5">exception: listed, others continue (4a)</FONT>> fillcolor="#f9e1e1" shape=box];
+  CSV [label=<<B>CsvExporter</B><BR/><FONT POINT-SIZE="11.5">&lt;out&gt;/&lt;timestamp&gt;_&lt;scenario&gt;.csv<BR/>not writable → exit 3</FONT>> fillcolor="#dde7f3" shape=box];
+  SUM [label=<<B>Summary</B><BR/><FONT POINT-SIZE="11.5">mean ± SD over seeds</FONT>> fillcolor="#e8f3e3" shape=box];
+  CLI -> CFG [label="1-2"];
+  CFG -> SR [label="3 RunSpec list"];
+  SR -> SIM [label="4 run"];
+  SIM -> MC [label="5 events"];
+  MC -> SR [label="RunReport"];
+  SR -> FAIL [label="throws" style=dotted];
+  SR -> CSV [label="6 one file per scenario"];
+  SR -> SUM [label="7 summary"];
+}

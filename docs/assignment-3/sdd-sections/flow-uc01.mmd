@@ -1,0 +1,12 @@
+flowchart LR
+  WG["WorkloadGenerator (C6)"] -->|1 Request| LB["LoadBalancer (C2)<br/>candidates: pool, acceptsTraffic, admission f"]
+  LB -->|2-3 candidates| ST["active strategy<br/>select()"]
+  ST -->|4 chosen backend| PX["CircuitBreakerProxy (C5)<br/>allowsRequest(now)?"]
+  PX -->|5 forward| BS["BackendServer (C3)<br/>FIFO queue"]
+  BS -->|6 outcome| PX
+  PX -->|6 counted, response| LB
+  LB -.->|7 FAILED / TIMEOUT / rejected: retry on untried backend| LB
+  LB -.->|no candidate| RJ["REJECTED_NO_BACKEND (2a)"]
+  PX -.->|OPEN| CO["REJECTED_CIRCUIT_OPEN (4a)"]
+  LB -.->|8 final outcome| EB[("EventBus<br/>RequestCompletedEvent")]
+  EB -.-> SUB["AdaptiveStrategy, MetricsCollector"]

@@ -1,7 +1,7 @@
 package com.bil482.loadbalancer.health;
 
 /**
- * Receives events of one type from the {@link EventBus}.
+ * Receives events of one type from the {@link EventBus} (SRS UC-02, UC-03, UC-04).
  *
  * <p>Design pattern: Observer (role: Observer). Components that react to events
  * implement this interface and register with the bus; see {@link EventBus} for the

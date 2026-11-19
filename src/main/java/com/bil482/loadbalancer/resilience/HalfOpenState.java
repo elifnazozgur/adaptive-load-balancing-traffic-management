@@ -3,7 +3,7 @@ package com.bil482.loadbalancer.resilience;
 import java.util.Objects;
 
 /**
- * HALF_OPEN: exactly one trial request may pass (SRS Figure 5.3). A counted success
+ * HALF_OPEN: exactly one trial request may pass (SRS UC-01 4a, Figure 5.3). A counted success
  * closes the circuit; a counted failure opens it again with a new cool-down.
  *
  * <p>Design pattern: State (ConcreteState role); see {@link CircuitBreakerProxy}.

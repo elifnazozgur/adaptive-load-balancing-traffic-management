@@ -1,7 +1,7 @@
 package com.bil482.loadbalancer.resilience;
 
 /**
- * One state of a backend's circuit breaker (SRS Figure 5.3, Architecture C5).
+ * One state of a backend's circuit breaker (SRS UC-01 4a, 5b; Figure 5.3; Architecture C5).
  *
  * <p><b>Design pattern: State</b> (role: State). {@link CircuitBreakerProxy} is the
  * Context; {@link ClosedState}, {@link OpenState} and {@link HalfOpenState} are the

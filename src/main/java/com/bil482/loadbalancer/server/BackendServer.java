@@ -23,12 +23,12 @@ import java.util.Objects;
  * outstanding requests immediately and invalidates their scheduled completions.</p>
  *
  * <p>Design pattern: Proxy (RealSubject role). This class supplies the real service
- * behind the {@link Backend} subject; see that interface for intent, motivation,
+ * behind the {@link Backend} subject (SRS UC-01 step 5); see that interface for intent, motivation,
  * improvement and the caller-change metric. Scheduling is injected through a
  * core port, so this domain model does not depend on an engine implementation.</p>
  *
  * <p>Pattern: State (Context). Intent: delegate observed health to ServerState.
- * Motivation: fault injection and monitoring must remain independent. Improvement:
+ * Motivation: fault injection (UC-05) and monitoring (UC-03) must remain independent. Improvement:
  * no health-transition switch is needed here. Metric: crash/restart/degrade change zero
  * observed states; transitions are tested against SRS Figure 5.2.</p>
  */

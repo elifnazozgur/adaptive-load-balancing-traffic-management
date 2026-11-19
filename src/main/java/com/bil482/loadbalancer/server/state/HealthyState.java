@@ -1,7 +1,7 @@
 package com.bil482.loadbalancer.server.state;
 
 /**
- * Pattern: State (ConcreteState). Intent: represent normal observed service.
+ * Pattern: State (ConcreteState). Intent: represent normal observed service (UC-03).
  * Motivation: healthy probes preserve full admission. Improvement: owns healthy transition rules.
  * Metric: slowdown and refusal each follow one tested Figure 5.2 edge; see ServerState.
  */

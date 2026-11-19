@@ -1,7 +1,7 @@
 package com.bil482.loadbalancer.server.state;
 
 /**
- * Pattern: State (ConcreteState). Intent: exclude an observed failed server from admission.
+ * Pattern: State (ConcreteState). Intent: exclude a failed server from admission (UC-03).
  * Motivation: a successful probe starts controlled recovery. Improvement: owns the DOWN exit rule.
  * Metric: recovery requires one successful probe; repeated failures keep the same state; see ServerState.
  */

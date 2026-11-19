@@ -1,0 +1,63 @@
+classDiagram
+    direction LR
+    class Backend {
+        <<interface>>
+        +id() String
+        +weight() int
+        +capacity() int
+        +activeConnections() int
+        +status() HealthStatus
+        +acceptsTraffic() boolean
+        +admissionFactor() double
+        +handle(Request, ResponseCallback)
+    }
+    class BackendServer {
+        +QUEUE_LIMIT = 100
+        -condition OperatingCondition
+        -slowdownFactor double
+        -state ServerState
+        +condition() OperatingCondition
+        +state() ServerState
+        +changeState(ServerState) HealthStatus
+        +probe() boolean
+        +crash()
+        +restart()
+        +setSlowdownFactor(double)
+    }
+    class OperatingCondition {
+        <<enumeration>>
+        OPERATIONAL
+        CRASHED
+        DEGRADED
+    }
+    class ServerState {
+        <<sealed interface>>
+        +status() HealthStatus
+        +admissionFactor(double) double
+        +acceptsTraffic(double) boolean
+        +onProbeSuccess(double) ServerState
+        +onProbeFailure(double) ServerState
+        +onDegradationSignal(double, double) ServerState
+    }
+    class HealthyState { admission 1.0 }
+    class DegradedState { admission 0.5 }
+    class DownState { admission 0 }
+    class RecoveringState {
+        +startedAt double
+        admission 0.1 to 1.0 over 10 s
+    }
+    class HealthStatus {
+        <<enumeration>>
+        HEALTHY
+        DEGRADED
+        DOWN
+        RECOVERING
+    }
+    Backend <|.. BackendServer : RealSubject
+    BackendServer --> OperatingCondition : actual
+    BackendServer --> ServerState : observed (Context)
+    ServerState <|.. HealthyState
+    ServerState <|.. DegradedState
+    ServerState <|.. DownState
+    ServerState <|.. RecoveringState
+    ServerState ..> HealthStatus

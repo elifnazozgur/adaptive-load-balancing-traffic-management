@@ -1,0 +1,25 @@
+digraph G {
+  rankdir=BT; nodesep=0.35; ranksep=0.6;
+  node [shape=plaintext fontname="Helvetica" fontsize=10];
+  edge [fontname="Helvetica" fontsize=9];
+  "Backend" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><B>Backend</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle(Request, ResponseCallback)<BR/>+acceptsTraffic(): boolean<BR/>(+ id, weight, capacity, ...)</TD></TR></TABLE>>];
+  "BackendServer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><B>BackendServer</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">RealSubject</TD></TR></TABLE>>];
+  "CircuitBreakerProxy" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><B>CircuitBreakerProxy</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-target: Backend<BR/>-state: CircuitState</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle(Request, ResponseCallback)<BR/>+acceptsTraffic(): boolean<BR/>+circuitStatus(): CircuitStatus<BR/>+reset()</TD></TR></TABLE>>];
+  "CircuitState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><B>CircuitState</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+status(): CircuitStatus<BR/>+refresh(now): CircuitState<BR/>+allowsRequest(now): boolean<BR/>+admitsTraffic(): boolean<BR/>+onSuccess(t): CircuitState<BR/>+onFailure(t): CircuitState<BR/>+onNeutral(t): CircuitState</TD></TR></TABLE>>];
+  "ClosedState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><B>ClosedState</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-consecutiveFailures: int</TD></TR></TABLE>>];
+  "OpenState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><B>OpenState</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-openedAt: double</TD></TR></TABLE>>];
+  "HalfOpenState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><B>HalfOpenState</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-trialInFlight: boolean</TD></TR></TABLE>>];
+  "CircuitBreakerConfig" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;record&raquo;</FONT><BR/><B>CircuitBreakerConfig</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">failureThreshold = 5<BR/>coolDown = 2.0 s</TD></TR></TABLE>>];
+  "FaultToleranceManager" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><B>FaultToleranceManager</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">-failovers: List&lt;HealthEvent&gt;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+onEvent(HealthEvent)<BR/>+failovers(): List&lt;HealthEvent&gt;</TD></TR></TABLE>>];
+  "EventListener<HealthEvent>" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><B>EventListener&lt;HealthEvent&gt;</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+onEvent(HealthEvent)</TD></TR></TABLE>>];
+  "BackendServer" -> "Backend" [style=dashed arrowhead=onormal];
+  "CircuitBreakerProxy" -> "Backend" [style=dashed arrowhead=onormal label="Proxy"];
+  "CircuitBreakerProxy" -> "BackendServer" [arrowhead=vee label="target"];
+  "CircuitBreakerProxy" -> "CircuitState" [arrowhead=vee label="Context"];
+  "CircuitBreakerProxy" -> "CircuitBreakerConfig" [style=dashed arrowhead=vee];
+  "ClosedState" -> "CircuitState" [style=dashed arrowhead=onormal];
+  "OpenState" -> "CircuitState" [style=dashed arrowhead=onormal];
+  "HalfOpenState" -> "CircuitState" [style=dashed arrowhead=onormal];
+  "FaultToleranceManager" -> "EventListener<HealthEvent>" [style=dashed arrowhead=onormal label="Observer"];
+  "FaultToleranceManager" -> "CircuitBreakerProxy" [arrowhead=vee label="reset() on DOWN to RECOVERING"];
+}

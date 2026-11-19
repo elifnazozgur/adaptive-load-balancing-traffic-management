@@ -1,0 +1,53 @@
+classDiagram
+    direction LR
+    class EventBus {
+        +subscribe(Class, EventListener)
+        +unsubscribe(Class, EventListener) boolean
+        +publish(SystemEvent)
+    }
+    class EventListener~E~ {
+        <<interface>>
+        +onEvent(E)
+    }
+    class SystemEvent {
+        <<sealed interface>>
+        +time() double
+    }
+    class HealthEvent {
+        <<record>>
+        +backend String
+        +from HealthStatus
+        +to HealthStatus
+        +time double
+    }
+    class HealthMonitor {
+        <<interface>>
+        +start()
+        +stop()
+        +messagesExchanged() long
+    }
+    class PollingHealthMonitor {
+        +PROBE_INTERVAL = 0.5 s
+        2 messages per probe
+    }
+    class HeartbeatHealthMonitor {
+        +HEARTBEAT_INTERVAL = 0.5 s
+        +HEARTBEAT_TIMEOUT = 1.5 s
+        1 message per heartbeat
+    }
+    class BackendServer {
+        +probe() boolean
+        +state() ServerState
+        +changeState(ServerState) HealthStatus
+    }
+    SystemEvent <|.. HealthEvent
+    HealthMonitor <|.. PollingHealthMonitor
+    HealthMonitor <|.. HeartbeatHealthMonitor
+    PollingHealthMonitor --> BackendServer : probes
+    HeartbeatHealthMonitor --> BackendServer : heartbeats
+    PollingHealthMonitor ..> EventBus : publish HealthEvent
+    HeartbeatHealthMonitor ..> EventBus : publish HealthEvent
+    EventBus --> EventListener : delivers
+    LoadBalancer ..> EventListener : subscribes onHealthEvent (pool)
+    EventListener <|.. FaultToleranceManager
+    EventListener <|.. HealthMetrics

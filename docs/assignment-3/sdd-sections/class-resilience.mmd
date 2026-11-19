@@ -1,0 +1,51 @@
+classDiagram
+    direction LR
+    class Backend {
+        <<interface>>
+        +handle(Request, ResponseCallback)
+        +acceptsTraffic() boolean
+    }
+    class BackendServer
+    class CircuitBreakerProxy {
+        -target Backend
+        -state CircuitState
+        +handle(Request, ResponseCallback)
+        +acceptsTraffic() boolean
+        +circuitStatus() CircuitStatus
+        +reset()
+    }
+    class CircuitState {
+        <<interface>>
+        +status() CircuitStatus
+        +refresh(double) CircuitState
+        +allowsRequest(double) boolean
+        +admitsTraffic() boolean
+        +onSuccess(double) CircuitState
+        +onFailure(double) CircuitState
+        +onNeutral(double) CircuitState
+    }
+    class ClosedState { -consecutiveFailures int }
+    class OpenState { -openedAt double }
+    class HalfOpenState { -trialInFlight boolean }
+    class CircuitBreakerConfig {
+        <<record>>
+        +failureThreshold = 5
+        +coolDown = 2.0 s
+    }
+    class FaultToleranceManager {
+        +onEvent(HealthEvent)
+        +failovers() List~HealthEvent~
+    }
+    class EventListener~HealthEvent~ {
+        <<interface>>
+    }
+    Backend <|.. BackendServer
+    Backend <|.. CircuitBreakerProxy
+    CircuitBreakerProxy --> Backend : target
+    CircuitBreakerProxy --> CircuitState : Context
+    CircuitBreakerProxy --> CircuitBreakerConfig
+    CircuitState <|.. ClosedState
+    CircuitState <|.. OpenState
+    CircuitState <|.. HalfOpenState
+    EventListener <|.. FaultToleranceManager
+    FaultToleranceManager --> CircuitBreakerProxy : reset() on DOWN to RECOVERING

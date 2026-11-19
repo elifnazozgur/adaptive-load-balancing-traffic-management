@@ -208,8 +208,8 @@ POLLING     1.00 s    549.248 +/- 219.899     6.00 +/- 0.00
 HEARTBEAT   1.00 s    2549.248 +/- 219.899    2.70 +/- 0.00
 POLLING     2.00 s    1098.496 +/- 439.798    2.96 +/- 0.03
 HEARTBEAT   2.00 s    5098.496 +/- 439.798    1.33 +/- 0.02
-Results written to /tmp/campaign-fs04pycn/first/sweep/2026-11-18T21-09-46_SERVER_FAILURE_interval-250ms.csv
-Results written to /tmp/campaign-fs04pycn/first/sweep/2026-11-18T21-09-46_SERVER_FAILURE_interval-500ms.csv
-Results written to /tmp/campaign-fs04pycn/first/sweep/2026-11-18T21-09-46_SERVER_FAILURE_interval-1000ms.csv
-Results written to /tmp/campaign-fs04pycn/first/sweep/2026-11-18T21-09-46_SERVER_FAILURE_interval-2000ms.csv
-Wall-clock time: 3.3 s
+Results written to /tmp/campaign-_7tw83al/first/sweep/2026-11-19T22-59-59_SERVER_FAILURE_interval-250ms.csv
+Results written to /tmp/campaign-_7tw83al/first/sweep/2026-11-19T22-59-59_SERVER_FAILURE_interval-500ms.csv
+Results written to /tmp/campaign-_7tw83al/first/sweep/2026-11-19T22-59-59_SERVER_FAILURE_interval-1000ms.csv
+Results written to /tmp/campaign-_7tw83al/first/sweep/2026-11-19T22-59-59_SERVER_FAILURE_interval-2000ms.csv
+Wall-clock time: 3.4 s

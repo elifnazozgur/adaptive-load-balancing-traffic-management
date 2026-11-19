@@ -44,7 +44,7 @@ The SDD section files and eventual assembled version2.0 document belong under `d
 
 | Issue | Work | Responsible | Size | Delivery PR(s) | Status |
 |---|---|---|---|---|---|
-| [#130](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/130) | sdd: §1–4 System Overview, Context, Key Features, Assumptions for the full system | `baseru` | S | — | Resumed by user; implementation in progress |
+| [#130](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/130) | sdd: §1–4 System Overview, Context, Key Features, Assumptions for the full system | `baseru` | S | [#149](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/149) | PR open |
 | [#131](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/131) | sdd: §5 Architectural Design for the full system | `afeyza` | M | — | Open |
 | [#132](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/132) | sdd: §6 Component Design: server.state, resilience, health | `afeyza` | M | — | Open |
 | [#133](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/133) | sdd: §6 Component Design: balancer, metrics, experiment, CLI | `elifnazozgur` | M | — | Open |
@@ -52,7 +52,7 @@ The SDD section files and eventual assembled version2.0 document belong under `d
 | [#135](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/135) | sdd: §8 Design Patterns for UC-01, UC-03 and UC-04 | `elifnazozgur` | L | — | Open |
 | [#136](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/136) | sdd: §9–13 Implementation Notes, UI, External Interfaces, Performance, Error Handling | `elifnazozgur` | M | — | Open |
 | [#137](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/137) | sdd: §14–17 Testability, Deployment, Change Log, Future Work | `afeyza` | M | — | Open |
-| [#138](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/138) | sdd: assemble the PA3 Software Design Document (DOCX and PDF) | `baseru` | M | — | Blocked: remaining sections #130–#137 |
+| [#138](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/138) | sdd: assemble the PA3 Software Design Document (DOCX and PDF) | `baseru` | M | — | Blocked: missing #131/#132/#133/#135/#136/#137; #130/#134 have section PRs |
 | [#139](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/139) | test: Excel test report template and unit-test summary | `elifnazozgur` | M | — | Open |
 | [#140](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/140) | test: test report rows for UC-01 and the CSV rows of UC-04 | `baseru` | M | — | Blocked: #139 template; #84/#85 are merged |
 | [#141](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/141) | test: test report rows for UC-03 (and UC-03.1) and UC-05 | `elifnazozgur` | M | — | Open |
@@ -109,7 +109,7 @@ The counted scope is 19 implementation issues (#72–#90) plus 16 PA3 issues (#1
 
 The runtime prerequisites #118–#124, CI checks #116 and own-work parents #125–#127 have merged. The remaining own-work stack is #128 → #129 → #146 → #147 → this PR. Parents must merge first and child bases should then be retargeted to main; teammate approval is still required.
 
-#138 cannot assemble a complete SDD until #130–#137 are delivered; #130 was explicitly resumed by the user on 19 November and is being implemented separately. #140 cannot invent the missing #139 workbook/template. #144 waits for the pattern section and report rows. No incomplete deliverable or missing teammate contract is replaced with a placeholder implementation.
+#138 cannot assemble a complete SDD until #130–#137 are delivered; #130 was explicitly resumed by the user on 19 November and is delivered in ready-for-review PR #149 after this PR. #134 has section PR #147; the other six section contributions remain missing. #140 cannot invent the missing #139 workbook/template. #144 waits for the pattern section and report rows. No incomplete deliverable or missing teammate contract is replaced with a placeholder implementation.
 
 Repository protection is an external outstanding AT-21 item in #96: main was reported unprotected, and the rulesets API indicated a private-repository plan restriction. This matrix records the limitation; it does not claim protection was enabled or change repository visibility.
 

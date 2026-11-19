@@ -301,9 +301,9 @@ BURST           RANDOM                POLLING    205.726 +/- 2.052     1009.545 
 BURST           RANDOM                HEARTBEAT  205.726 +/- 2.052     1009.545 +/- 0.079    167.70 +/- 1.60       25.69 +/- 0.57    0.9999 +/- 0.0001
 BURST           ADAPTIVE              POLLING    202.620 +/- 2.015     1009.583 +/- 0.028    167.73 +/- 1.59       25.68 +/- 0.57    0.9970 +/- 0.0024
 BURST           ADAPTIVE              HEARTBEAT  202.620 +/- 2.015     1009.583 +/- 0.028    167.73 +/- 1.59       25.68 +/- 0.57    0.9970 +/- 0.0024
-Results written to /tmp/campaign-fs04pycn/first/base/2026-11-18T21-09-31_EQUAL.csv
-Results written to /tmp/campaign-fs04pycn/first/base/2026-11-18T21-09-31_HETEROGENEOUS.csv
-Results written to /tmp/campaign-fs04pycn/first/base/2026-11-18T21-09-31_HOT_SPOT.csv
-Results written to /tmp/campaign-fs04pycn/first/base/2026-11-18T21-09-31_SERVER_FAILURE.csv
-Results written to /tmp/campaign-fs04pycn/first/base/2026-11-18T21-09-31_BURST.csv
-Wall-clock time: 14.8 s
+Results written to /tmp/campaign-_7tw83al/first/base/2026-11-19T22-59-42_EQUAL.csv
+Results written to /tmp/campaign-_7tw83al/first/base/2026-11-19T22-59-42_HETEROGENEOUS.csv
+Results written to /tmp/campaign-_7tw83al/first/base/2026-11-19T22-59-42_HOT_SPOT.csv
+Results written to /tmp/campaign-_7tw83al/first/base/2026-11-19T22-59-42_SERVER_FAILURE.csv
+Results written to /tmp/campaign-_7tw83al/first/base/2026-11-19T22-59-42_BURST.csv
+Wall-clock time: 16.1 s

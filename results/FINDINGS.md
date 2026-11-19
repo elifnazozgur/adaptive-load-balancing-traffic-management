@@ -91,6 +91,18 @@ comparison is in [charts/p99-validation.json](charts/p99-validation.json); sweep
 P99 summaries are retained in [charts/summary.json](charts/summary.json).
 [P99 validation evidence](../docs/evidence/100-p99.md) records the checks and limits.
 
+## Recovery deadline validation
+
+After the independent-phase change exposed a rounded-time boundary in slow start,
+the simulator was corrected to compare successful probes against the recovery deadline.
+The complete 650-run campaign was regenerated and replayed. Only 80 `recovery_ms`
+values changed; all other CSV fields, including P95/P99, detection, availability and
+request outcomes, are identical to the preceding phased dataset. Among the 50 default
+SERVER_FAILURE runs, mean recovery fell from 10474.624 to 10274.624 ms and maximum
+recovery from 10832.306 to 10442.858 ms; all now meet the 10500 ms bound. The
+independent P99 check still passes all 130 groups. See
+[campaign/recovery-validation.json](campaign/recovery-validation.json) for the exact comparison.
+
 ## Monitoring interval sweep
 
 ![Detection and monitoring message rate](charts/monitoring-sweep.png)

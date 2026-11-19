@@ -51,6 +51,14 @@ class ServerStateTest {
     }
 
     @Test
+    void fractionalRecoveryStartConfirmsAtTheDeadlineButNeverBeforeIt() {
+        ServerState recovering = new RecoveringState(60.1);
+        double deadline = 60.1 + RecoveringState.WINDOW_SECONDS;
+        assertSame(recovering, recovering.onProbeSuccess(Math.nextDown(deadline)));
+        assertEquals(HealthStatus.HEALTHY, recovering.onProbeSuccess(deadline).status());
+    }
+
+    @Test
     void normalAndDegradedAdmissionAreIndependentOfProbeTiming() {
         assertEquals(1, new HealthyState().admissionFactor(100));
         assertEquals(0.5, new DegradedState().admissionFactor(100));

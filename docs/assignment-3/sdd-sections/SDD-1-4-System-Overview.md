@@ -65,7 +65,7 @@ The console displays progress, output paths, seed summaries, wall-clock duration
 
 ## 3.6 Applied patterns and scope
 
-Strategy and Factory Method isolate routing choice and construction. Command encapsulates switch/fault actions; Observer distributes health and completion events; State models observed health and circuit state; Proxy guards forwarding behind `RequestHandler`. The circuit breaker is a resilience mechanism composed with State and Proxy. Detailed pattern collaborations and measured improvements belong to SDD §8. Chain of Responsibility and Builder remain future work.
+Strategy and Factory Method isolate routing choice and construction. Command encapsulates switch/fault actions; Observer distributes health and completion events; State models observed health and circuit state. `CircuitBreakerProxy` implements `Backend` and guards forwarding to the wrapped server. The circuit breaker is a resilience mechanism composed with State and Proxy. Detailed pattern collaborations and measured improvements belong to SDD §8. Chain of Responsibility and Builder remain future work.
 
 # 4. Assumptions and Dependencies
 

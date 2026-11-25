@@ -38,7 +38,8 @@ Table 7.2 — SRS §5.5.1 defaults represented by SimulationParameters.
 
 | Field | Default and unit |
 |---|---|
-| `probeInterval`, `probeTimeout` | 0.5 s and 0.2 s |
+| `probeInterval` | 0.5 s |
+| `probeTimeout` | 0.2 s in the SRS. Simulated probes return immediately. |
 | `heartbeatInterval`, `heartbeatTimeout` | 0.5 s and 1.5 s |
 | `requestTimeout` | 2 s per attempt |
 | `queueLimit`, `maxRetries` | 100 waiting requests; 2 additional attempts |

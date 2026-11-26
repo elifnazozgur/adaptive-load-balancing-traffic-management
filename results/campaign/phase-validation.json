@@ -1,0 +1,19 @@
+{
+  "previous_campaign_source": "85a23a205a75d56585dc77e671336355eb366517",
+  "current_campaign_source": "94a1206b89f126857f91788ba8d285d2395f22b8",
+  "offered_request_counts_identical": 650,
+  "fault_free_base_runs_identical_except_monitoring_msgs": 100,
+  "java_tests_passed": 541,
+  "phase_stream": "fourth independent split after arrivals/cost/routing",
+  "default_polling_detection_ms_range": [
+    157.415,
+    442.858
+  ],
+  "default_polling_detection_ms_mean": 274.624,
+  "default_heartbeat_detection_ms_range": [
+    1157.415,
+    1442.858
+  ],
+  "default_heartbeat_detection_ms_mean": 1274.624,
+  "full_campaign_replayed_byte_identically": true
+}

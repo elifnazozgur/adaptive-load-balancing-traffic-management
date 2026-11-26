@@ -1,0 +1,30 @@
+{
+  "previous_campaign_head": "37d6cf6a5a30b3e78b34bd7b7a81c155b83185e5",
+  "current_campaign_source": "94a1206b89f126857f91788ba8d285d2395f22b8",
+  "fix": "compare probe time against startedAt + WINDOW_SECONDS, without an early-completion tolerance",
+  "java_tests_passed": 541,
+  "completed_runs": 650,
+  "replayed_runs": 650,
+  "byte_identical_replay_files": 17,
+  "offered_request_counts_identical": 650,
+  "non_failure_runs_identical": 300,
+  "changed_csv_fields": {
+    "recovery_ms": 80
+  },
+  "default_server_failure_runs": 50,
+  "recovery_bound_ms": [
+    10000,
+    10500
+  ],
+  "before": {
+    "exceeds_10500_ms": 20,
+    "maximum_ms": 10832.306,
+    "mean_ms": 10474.624
+  },
+  "after": {
+    "exceeds_10500_ms": 0,
+    "maximum_ms": 10442.858,
+    "mean_ms": 10274.624
+  },
+  "acceptance_integration": "AT10HealthTransitionsTest from PR150 fails with the previous campaign source and passes after the deadline correction"
+}

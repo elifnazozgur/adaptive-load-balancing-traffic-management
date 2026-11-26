@@ -4,7 +4,7 @@ import java.util.Objects;
 
 /**
  * CLOSED: every request passes and consecutive counted failures are counted
- * (SRS Figure 5.3). The threshold-th consecutive failure opens the circuit.
+ * (SRS UC-01 5b, Figure 5.3). The threshold-th consecutive failure opens the circuit.
  *
  * <p>Design pattern: State (ConcreteState role); see {@link CircuitBreakerProxy}.
  *

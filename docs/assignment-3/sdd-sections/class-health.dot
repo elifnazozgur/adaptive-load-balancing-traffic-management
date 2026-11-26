@@ -1,0 +1,32 @@
+digraph G {
+  rankdir=TB; nodesep=0.5; ranksep=0.55; newrank=true;
+  node [shape=plaintext fontname="Helvetica" fontsize=10];
+  edge [fontname="Helvetica" fontsize=9];
+  "EventBus" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><B>EventBus</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+subscribe(Class, EventListener)<BR/>+unsubscribe(Class, EventListener): boolean<BR/>+publish(SystemEvent)</TD></TR></TABLE>>];
+  "EventListener<E>" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><B>EventListener&lt;E&gt;</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+onEvent(E)</TD></TR></TABLE>>];
+  "SystemEvent" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;sealed interface&raquo;</FONT><BR/><B>SystemEvent</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+time(): double</TD></TR></TABLE>>];
+  "HealthEvent" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;record&raquo;</FONT><BR/><B>HealthEvent</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">backend: String<BR/>from: HealthStatus<BR/>to: HealthStatus<BR/>time: double</TD></TR></TABLE>>];
+  "HealthMonitor" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><B>HealthMonitor</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+start()<BR/>+stop()<BR/>+messagesExchanged(): long</TD></TR></TABLE>>];
+  "PollingHealthMonitor" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><B>PollingHealthMonitor</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PROBE_INTERVAL = 0.5 s<BR/>2 messages per probe</TD></TR></TABLE>>];
+  "HeartbeatHealthMonitor" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><B>HeartbeatHealthMonitor</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">HEARTBEAT_INTERVAL = 0.5 s<BR/>HEARTBEAT_TIMEOUT = 1.5 s<BR/>1 message per heartbeat</TD></TR></TABLE>>];
+  "BackendServer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><B>BackendServer</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+probe(): boolean<BR/>+state(): ServerState<BR/>+changeState(ServerState): HealthStatus</TD></TR></TABLE>>];
+  "LoadBalancer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;C2&raquo;</FONT><BR/><B>LoadBalancer</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">routing pool</TD></TR></TABLE>>];
+  "FaultToleranceManager" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;C5&raquo;</FONT><BR/><B>FaultToleranceManager</B></TD></TR></TABLE>>];
+  "HealthMetrics" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;C7&raquo;</FONT><BR/><B>HealthMetrics</B></TD></TR></TABLE>>];
+  "HealthMonitor" -> "PollingHealthMonitor" [style=dashed dir=back arrowtail=onormal];
+  "HealthMonitor" -> "HeartbeatHealthMonitor" [style=dashed dir=back arrowtail=onormal];
+  "SystemEvent" -> "HealthEvent" [style=dashed dir=back arrowtail=onormal];
+  "PollingHealthMonitor" -> "BackendServer" [arrowhead=vee label="probes"];
+  "HeartbeatHealthMonitor" -> "BackendServer" [arrowhead=vee label="heartbeats"];
+  "PollingHealthMonitor" -> "EventBus" [style=dashed arrowhead=vee label="publish"];
+  "HeartbeatHealthMonitor" -> "EventBus" [style=dashed arrowhead=vee label="publish"];
+  "EventBus" -> "HealthEvent" [style=dotted arrowhead=none label="carries"];
+  "EventBus" -> "EventListener<E>" [arrowhead=vee label="delivers"];
+  "EventListener<E>" -> "FaultToleranceManager" [style=dashed dir=back arrowtail=onormal];
+  "EventListener<E>" -> "HealthMetrics" [style=dashed dir=back arrowtail=onormal];
+  "EventListener<E>" -> "LoadBalancer" [style=dashed dir=back arrowtail=vee label="subscribes onHealthEvent"];
+  { rank=same; "HealthMonitor"; "SystemEvent"; }
+  { rank=same; "PollingHealthMonitor"; "HeartbeatHealthMonitor"; "HealthEvent"; }
+  { rank=same; "BackendServer"; "EventBus"; }
+  { rank=same; "LoadBalancer"; "FaultToleranceManager"; "HealthMetrics"; }
+}

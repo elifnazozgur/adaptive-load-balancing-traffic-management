@@ -1,0 +1,22 @@
+digraph G {
+  rankdir=BT; nodesep=0.35; ranksep=0.6;
+  node [shape=plaintext fontname="Helvetica" fontsize=10];
+  edge [fontname="Helvetica" fontsize=9];
+  "Backend" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;interface&raquo;</FONT><BR/><B>Backend</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+id(): String<BR/>+weight(): int<BR/>+capacity(): int<BR/>+activeConnections(): int<BR/>+status(): HealthStatus<BR/>+acceptsTraffic(): boolean<BR/>+admissionFactor(): double<BR/>+handle(Request, ResponseCallback)</TD></TR></TABLE>>];
+  "BackendServer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><B>BackendServer</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+QUEUE_LIMIT = 100<BR/>-condition: OperatingCondition<BR/>-slowdownFactor: double<BR/>-state: ServerState</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+condition(): OperatingCondition<BR/>+state(): ServerState<BR/>+changeState(ServerState): HealthStatus<BR/>+probe(): boolean<BR/>+crash()<BR/>+restart()<BR/>+setSlowdownFactor(double)</TD></TR></TABLE>>];
+  "OperatingCondition" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;enumeration&raquo;</FONT><BR/><B>OperatingCondition</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">OPERATIONAL<BR/>CRASHED<BR/>DEGRADED</TD></TR></TABLE>>];
+  "ServerState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;sealed interface&raquo;</FONT><BR/><B>ServerState</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+status(): HealthStatus<BR/>+admissionFactor(t): double<BR/>+acceptsTraffic(t): boolean<BR/>+onProbeSuccess(t): ServerState<BR/>+onProbeFailure(t): ServerState<BR/>+onDegradationSignal(s, t): ServerState</TD></TR></TABLE>>];
+  "HealthyState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;record&raquo;</FONT><BR/><B>HealthyState</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">admission 1.0</TD></TR></TABLE>>];
+  "DegradedState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;record&raquo;</FONT><BR/><B>DegradedState</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">admission 0.5</TD></TR></TABLE>>];
+  "DownState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;record&raquo;</FONT><BR/><B>DownState</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">admission 0</TD></TR></TABLE>>];
+  "RecoveringState" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;record&raquo;</FONT><BR/><B>RecoveringState</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+startedAt: double<BR/>admission 0.1 to 1.0 over 10 s</TD></TR></TABLE>>];
+  "HealthStatus" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#f7f7f7"><TR><TD BGCOLOR="#dde7f3"><FONT POINT-SIZE="9">&laquo;enumeration&raquo;</FONT><BR/><B>HealthStatus</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">HEALTHY<BR/>DEGRADED<BR/>DOWN<BR/>RECOVERING</TD></TR></TABLE>>];
+  "BackendServer" -> "Backend" [style=dashed arrowhead=onormal label="RealSubject"];
+  "BackendServer" -> "OperatingCondition" [arrowhead=vee label="actual"];
+  "BackendServer" -> "ServerState" [arrowhead=vee label="observed (Context)"];
+  "HealthyState" -> "ServerState" [style=dashed arrowhead=onormal];
+  "DegradedState" -> "ServerState" [style=dashed arrowhead=onormal];
+  "DownState" -> "ServerState" [style=dashed arrowhead=onormal];
+  "RecoveringState" -> "ServerState" [style=dashed arrowhead=onormal];
+  "ServerState" -> "HealthStatus" [style=dashed arrowhead=vee label="status()"];
+}

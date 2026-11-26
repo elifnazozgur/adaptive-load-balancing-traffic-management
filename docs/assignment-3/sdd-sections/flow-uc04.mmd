@@ -1,0 +1,9 @@
+flowchart LR
+  CLI["App / CliOptions<br/>invalid -> exit 2"] -->|1-2| CFG["ExperimentConfig<br/>scenario x strategy x monitor x seed"]
+  CFG -->|3 RunSpec list| SR["ScenarioRunner<br/>fresh object graph, seeded split streams,<br/>timeline -> UC-05 commands"]
+  SR -->|4 run| SIM["EventScheduler run<br/>C6, C2-C5"]
+  SIM -->|5 events| MC["MetricsCollector<br/>RunReport"]
+  MC -->|RunReport| SR
+  SR -.->|throws| FAIL["RunResult.failed (4a)"]
+  SR -->|6 one file per scenario| CSV["CsvExporter<br/>not writable -> exit 3"]
+  SR -->|7| SUM["Summary: mean +/- SD"]

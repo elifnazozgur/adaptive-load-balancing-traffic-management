@@ -1,0 +1,12 @@
+flowchart LR
+  CMD["FailServerCommand<br/>UC-05, t = 30 s"] -->|1 crash| BS["BackendServer S2<br/>actual CRASHED, observed unchanged"]
+  MON["HealthMonitor (C4)<br/>probe refused / no heartbeat in 1.5 s"] -->|2 each interval| BS
+  MON -->|3 next state| SS["ServerState<br/>onProbeFailure -> DownState"]
+  SS -.->|4 publish| EB[("EventBus<br/>HealthEvent S2 HEALTHY -> DOWN")]
+  EB -.-> LB["LoadBalancer: S2 leaves the pool (5)"]
+  EB -.-> FT["FaultToleranceManager: failover (6)"]
+  EB -.-> HM["HealthMetrics: detection time (7)"]
+  REC["RecoverServerCommand<br/>t = 60 s"] -->|5 restart| BS
+  MON -->|5 next success R1| RS["RecoveringState<br/>admission 0.1 -> 1.0 over 10 s"]
+  RS -.->|6-7 publish| EB2[("EventBus<br/>DOWN -> RECOVERING, RECOVERING -> HEALTHY")]
+  EB2 -.-> RES["pool again; breaker reset (R2); recovery time (R4)"]

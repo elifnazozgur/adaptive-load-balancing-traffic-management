@@ -1,0 +1,38 @@
+digraph G {
+  rankdir=TB; compound=true; nodesep=0.5; ranksep=0.5; newrank=true;
+  node [shape=box style="rounded,filled" fillcolor="#f7f7f7" fontname="Helvetica" fontsize=13];
+  edge [fontname="Helvetica" fontsize=12];
+  subgraph cluster_l1 { label="Layer 1: Control"; fontname="Helvetica-Bold"; fontsize=13; color="#9aa7b8"; style=rounded;
+    C1 [label=<<B>C1 Experiment Control</B><BR/><FONT POINT-SIZE="11.5">App, CliOptions, ScenarioRunner, Experiments,<BR/>ExperimentConfig, Scenario, UC-05 commands</FONT>> fillcolor="#dde7f3"]; }
+  subgraph cluster_l2 { label="Layer 2: Traffic and Resilience"; fontname="Helvetica-Bold"; fontsize=13; color="#9aa7b8"; style=rounded;
+    C2 [label=<<B>C2 Traffic Management</B><BR/><FONT POINT-SIZE="11.5">LoadBalancer (filter, retry, timeout),<BR/>5 strategies, StrategyType</FONT>> fillcolor="#dde7f3"];
+    C5 [label=<<B>C5 Resilience</B><BR/><FONT POINT-SIZE="11.5">CircuitBreakerProxy (per backend),<BR/>FaultToleranceManager</FONT>> fillcolor="#dde7f3"];
+    C4 [label=<<B>C4 Health Monitoring</B><BR/><FONT POINT-SIZE="11.5">PollingHealthMonitor | HeartbeatHealthMonitor</FONT>> fillcolor="#dde7f3"];
+    EB [shape=cylinder label=<<B>EventBus</B> (C4)<BR/><FONT POINT-SIZE="11.5">synchronous, ordered<BR/>HealthEvent, RequestCompletedEvent,<BR/>StrategyChangedEvent</FONT>> fillcolor="#fff4d6"]; }
+  subgraph cluster_l3 { label="Layer 3: Domain"; fontname="Helvetica-Bold"; fontsize=13; color="#9aa7b8"; style=rounded;
+    C3 [label=<<B>C3 Backend Cluster</B><BR/><FONT POINT-SIZE="11.5">BackendServer (actual condition),<BR/>ServerState (observed health), ServerRegistry</FONT>> fillcolor="#dde7f3"]; }
+  subgraph cluster_l4 { label="Layer 4: Infrastructure"; fontname="Helvetica-Bold"; fontsize=13; color="#9aa7b8"; style=rounded;
+    C6 [label=<<B>C6 Simulation Engine</B><BR/><FONT POINT-SIZE="11.5">SimulationClock, EventScheduler,<BR/>WorkloadGenerator</FONT>> fillcolor="#dde7f3"];
+    C7 [label=<<B>C7 Metrics and Reporting</B><BR/><FONT POINT-SIZE="11.5">MetricsCollector, HealthMetrics,<BR/>RunReport, CsvExporter</FONT>> fillcolor="#dde7f3"]; }
+  { rank=same; C2; C5; }
+  { rank=same; C4; EB; }
+  { rank=same; C6; C7; }
+  C1 -> C2 [style=invis weight=10];
+  C2 -> C4 [style=invis weight=10];
+  C5 -> EB [style=invis weight=10];
+  EB -> C3 [style=invis weight=10];
+  C3 -> C7 [style=invis weight=10];
+  C6 -> C2 [label="arrivals via RequestHandler" constraint=false];
+  C2 -> C5 [label="dispatch via Backend"];
+  C5 -> C3 [label="forward via Backend"];
+  C3 -> C6 [label="completions via SimulationScheduler"];
+  C4 -> C3 [label="probe / heartbeat, changeState"];
+  C1 -> C3 [label="UC-05 commands"];
+  C1 -> C6 [label="wires and runs each simulation"];
+  C1 -> C7 [label="RunReport to CSV and summary"];
+  C4 -> EB [style=dashed label="HealthEvent"];
+  C2 -> EB [style=dashed label="RequestCompleted, StrategyChanged"];
+  EB -> C2 [style=dashed label="pool; adaptive latency" constraint=false];
+  EB -> C5 [style=dashed label="failover, breaker reset" constraint=false];
+  EB -> C7 [style=dashed label="metrics"];
+}

@@ -1,0 +1,52 @@
+classDiagram
+  direction LR
+  class EventListener~E~ {
+    <<interface>>
+    +onEvent(E)
+  }
+  class MetricsCollector {
+    -outcomes: long[]
+    -backendCounts: Map
+    +recordFailure(id, t)
+    +recordRestart(id, t)
+    +onEvent(RequestCompletedEvent)
+    +report(scenario, strategy, monitor, seed, duration) RunReport
+    +close()
+  }
+  class HealthMetrics {
+    -episodes per backend
+    +onEvent(HealthEvent)
+    ~detectionMs() OptionalDouble
+    ~recoveryMs() OptionalDouble
+    ~failedBeforeDetection() long
+  }
+  class LatencyRecorder {
+    +record(seconds)
+    +mean() double
+    +percentile(q) double
+  }
+  class FairnessIndex {
+    +jain(double...) double
+  }
+  class RunReport {
+    <<record>>
+    20 fixed columns of SRS 5.5.4
+    backendShares: Map~String, Double~
+  }
+  class CsvExporter {
+    +write(Path, List~RunReport~)
+    +fileFor(Path, LocalDateTime, String) Path
+    +toCsv(List~RunReport~) String
+  }
+  class HealthMonitor {
+    <<interface>>
+    +messagesExchanged() long
+  }
+  EventListener <|.. MetricsCollector : RequestCompletedEvent
+  EventListener <|.. HealthMetrics : HealthEvent
+  MetricsCollector *-- HealthMetrics
+  MetricsCollector *-- LatencyRecorder
+  MetricsCollector ..> FairnessIndex
+  MetricsCollector ..> RunReport : creates
+  HealthMetrics ..> HealthMonitor : message count
+  CsvExporter ..> RunReport : one row each

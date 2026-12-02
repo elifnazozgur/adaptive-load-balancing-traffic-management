@@ -1,0 +1,35 @@
+classDiagram
+  direction LR
+  class RequestHandler {
+    <<interface>>
+    +handle(Request, ResponseCallback)
+  }
+  class WorkloadGenerator
+  class LoadBalancer {
+    +handle(Request, ResponseCallback)
+  }
+  class Backend {
+    <<interface>>
+    +handle(Request, ResponseCallback)
+    +acceptsTraffic() boolean
+    +admissionFactor() double
+  }
+  class CircuitBreakerProxy {
+    -target: Backend
+    -state: CircuitState
+    +handle(Request, ResponseCallback)
+    +acceptsTraffic() boolean
+    +circuitStatus() CircuitStatus
+    +reset()
+  }
+  class BackendServer {
+    +handle(Request, ResponseCallback)
+    +crash()
+    +restart()
+  }
+  WorkloadGenerator --> RequestHandler : Client
+  RequestHandler <|.. LoadBalancer : Proxy (reverse)
+  LoadBalancer --> Backend : forwards to chosen backend
+  Backend <|.. CircuitBreakerProxy : Proxy (protection)
+  Backend <|.. BackendServer : RealSubject
+  CircuitBreakerProxy --> BackendServer : target

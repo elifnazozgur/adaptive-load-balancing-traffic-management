@@ -1,0 +1,33 @@
+sequenceDiagram
+  participant U as Researcher
+  participant A as App / CliOptions
+  participant ST as StrategyType<br/>(Factory Method)
+  participant R as ScenarioRunner<br/>(Client)
+  participant SC as SimulationContext<br/>(Invoker)
+  participant MC as MetricsCollector<br/>(Observer)
+  participant CSV as CsvExporter
+  participant SU as Summary
+
+  U->>A: java -jar ... --scenario --strategy ... (steps 1-2)
+  A->>ST: fromName(name)
+  alt 2a: invalid option
+    A-->>U: message with valid values, exit code 2
+  else valid
+    A->>R: run(ExperimentConfig)
+    loop every scenario x strategy x monitor x seed (3)
+      R->>ST: create(dependencies)
+      R->>SC: schedule(ScheduledCommand) per TimelineEvent
+      R->>R: run simulation (4)
+      MC-->>R: report(...) RunReport (5)
+      opt 4a: exception in the run
+        R->>R: RunResult.failed(message), next run
+      end
+    end
+    R-->>A: List of RunResult
+    A->>CSV: write(file per scenario) (6)
+    alt 6a: not writable
+      A-->>U: error, exit code 3
+    end
+    A->>SU: format(results) (7)
+    SU-->>U: mean +/- SD table
+  end

@@ -1,0 +1,28 @@
+sequenceDiagram
+  participant SC as SimulationContext<br/>(Invoker)
+  participant S as BackendServer S2<br/>(State context)
+  participant M as HealthMonitor<br/>(publisher)
+  participant EB as EventBus<br/>(Subject)
+  participant LB as LoadBalancer
+  participant FTM as FaultToleranceManager
+  participant HM as HealthMetrics
+
+  Note over SC,S: t = 30 s, UC-05
+  SC->>S: FailServerCommand.execute: crash()
+  Note over S: actual condition CRASHED, observed still HEALTHY
+  M->>S: probe() refused / heartbeat missing (steps 1-2)
+  M->>S: changeState(HealthyState.onProbeFailure) (3)
+  M->>EB: publish(HealthEvent S2 HEALTHY to DOWN) (4)
+  EB->>LB: onHealthEvent: remove S2 from pool (5)
+  EB->>FTM: onEvent: log failover (6)
+  EB->>HM: onEvent: detection = t_DOWN - 30 s (7)
+  Note over SC,S: t = 60 s, UC-03.1
+  SC->>S: RecoverServerCommand.execute: restart()
+  M->>S: probe() answered: changeState(DownState.onProbeSuccess = RECOVERING)
+  M->>EB: publish(HealthEvent S2 DOWN to RECOVERING)
+  EB->>LB: return S2 to pool (R1)
+  EB->>FTM: reset circuit of S2 (R2)
+  Note over S: admission 0.1 to 1.0 over 10 s
+  M->>S: probe after the window: changeState(HEALTHY)
+  M->>EB: publish(HealthEvent S2 RECOVERING to HEALTHY)
+  EB->>HM: recovery = t_HEALTHY - 60 s (R4)

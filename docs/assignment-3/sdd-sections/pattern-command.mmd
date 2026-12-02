@@ -1,0 +1,52 @@
+classDiagram
+  direction TB
+  class ScenarioRunner {
+    Client
+  }
+  class TimelineEvent {
+    <<record>>
+    time, action, backendId, slowdownFactor
+  }
+  class ScheduledCommand {
+    <<record>>
+    time, command
+  }
+  class SimulationContext {
+    +schedule(ScheduledCommand)
+    +server(String) BackendServer
+    +loadBalancer() LoadBalancer
+  }
+  class Command {
+    <<interface>>
+    +execute(SimulationContext)
+    +description() String
+  }
+  class FailServerCommand
+  class RecoverServerCommand
+  class DegradeServerCommand
+  class SwitchStrategyCommand
+  class CommandLog {
+    +applied(time, description)
+    +rejected(time, description, reason)
+  }
+  class BackendServer {
+    +crash()
+    +restart()
+    +setSlowdownFactor(f)
+  }
+  class LoadBalancer {
+    +setStrategy(LoadBalancingStrategy)
+  }
+  ScenarioRunner ..> TimelineEvent : reads
+  ScenarioRunner ..> ScheduledCommand : creates
+  ScenarioRunner --> SimulationContext : schedule
+  SimulationContext --> CommandLog : 1 entry per command
+  SimulationContext ..> Command : Invoker
+  Command <|.. FailServerCommand
+  Command <|.. RecoverServerCommand
+  Command <|.. DegradeServerCommand
+  Command <|.. SwitchStrategyCommand
+  FailServerCommand ..> BackendServer : Receiver
+  RecoverServerCommand ..> BackendServer : Receiver
+  DegradeServerCommand ..> BackendServer : Receiver
+  SwitchStrategyCommand ..> LoadBalancer : Receiver

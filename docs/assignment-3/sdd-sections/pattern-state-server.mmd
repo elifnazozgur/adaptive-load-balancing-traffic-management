@@ -1,0 +1,43 @@
+classDiagram
+  direction TB
+  class BackendServer {
+    -state: ServerState
+    +status() HealthStatus
+    +acceptsTraffic() boolean
+    +admissionFactor() double
+    +changeState(ServerState) HealthStatus
+  }
+  class ServerState {
+    <<sealed interface>>
+    +status() HealthStatus
+    +admissionFactor(t) double
+    +onProbeSuccess(t) ServerState
+    +onProbeFailure(t) ServerState
+    +onDegradationSignal(s, t) ServerState
+  }
+  class HealthyState {
+    <<record>>
+    admission 1.0
+  }
+  class DegradedState {
+    <<record>>
+    admission 0.5
+  }
+  class DownState {
+    <<record>>
+    admission 0
+  }
+  class RecoveringState {
+    <<record>>
+    startedAt
+    admission 0.1 to 1.0 over 10 s
+  }
+  class PollingHealthMonitor
+  class HeartbeatHealthMonitor
+  BackendServer o-- ServerState : Context
+  ServerState <|.. HealthyState
+  ServerState <|.. DegradedState
+  ServerState <|.. DownState
+  ServerState <|.. RecoveringState
+  PollingHealthMonitor ..> BackendServer : changeState(next)
+  HeartbeatHealthMonitor ..> BackendServer : changeState(next)

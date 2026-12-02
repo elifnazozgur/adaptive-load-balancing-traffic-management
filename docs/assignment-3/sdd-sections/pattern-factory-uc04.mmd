@@ -1,0 +1,23 @@
+classDiagram
+  direction LR
+  class StrategyType {
+    <<enumeration>>
+    ROUND_ROBIN, WEIGHTED_ROUND_ROBIN,
+    LEAST_CONNECTIONS, RANDOM, ADAPTIVE
+    +create(StrategyDependencies)* LoadBalancingStrategy
+    +fromName(String) StrategyType
+  }
+  class LoadBalancingStrategy {
+    <<interface>>
+    +select(Request, List~Backend~) Optional~Backend~
+  }
+  class StrategyDependencies {
+    <<record>>
+    routingStream, bus
+  }
+  class CliOptions
+  class ScenarioRunner
+  CliOptions ..> StrategyType : fromName (2a)
+  ScenarioRunner ..> StrategyType : create once per run
+  StrategyType ..> LoadBalancingStrategy : Product
+  StrategyType ..> StrategyDependencies

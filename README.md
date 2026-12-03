@@ -135,7 +135,9 @@ Build normally again with `mvn clean verify` after using the benchmark profile.
 
 AT-18's two-file dummy-strategy experiment and AT-21's runtime/dependency inspection
 are in [docs/evidence/96-extensibility-security.md](docs/evidence/96-extensibility-security.md).
-AT-21's branch-protection check remains open in #96.
+AT-21 is Partial because the private repository's GitHub plan does not support
+branch protection. The team checks teammate approval and green CI before
+merging PRs to `main`.
 
 ## Use cases, patterns and architecture
 

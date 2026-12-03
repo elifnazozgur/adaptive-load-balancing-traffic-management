@@ -1,0 +1,64 @@
+name: CSV parity
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/csv-parity.yml
+      - tools/check_csv_parity.py
+  workflow_dispatch:
+    inputs:
+      release_ref:
+        description: Release tag or commit to verify
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  campaign:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_ref || github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the simulator
+        run: mvn -B -DskipTests package
+      - name: Run the seeded campaign
+        run: python tools/run_campaign.py --out target/csv-parity
+      - uses: actions/upload-artifact@v4
+        with:
+          name: csv-parity-${{ runner.os }}
+          path: target/csv-parity/
+          if-no-files-found: error
+
+  compare:
+    needs: campaign
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: csv-parity-*
+          path: target/csv-parity
+      - name: Compare CSV bytes by scenario and variant
+        run: python tools/check_csv_parity.py target/csv-parity

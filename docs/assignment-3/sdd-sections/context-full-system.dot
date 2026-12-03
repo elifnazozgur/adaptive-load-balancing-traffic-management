@@ -1,0 +1,26 @@
+digraph Context {
+  graph [layout=neato, overlap=true, splines=line, fontname="DejaVu Sans", fontsize=18, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef4fa", color="#486987", fontname="DejaVu Sans", fontsize=16, margin="0.18,0.12", pin=true];
+  edge [fontname="DejaVu Sans", fontsize=12, color="#425466", arrowsize=0.8];
+  // Fixed frame keeps the outer subject visible with neato -n2.
+  FRAME [pos="500,310!", shape=box, fixedsize=true, width=16, height=8.4, style=rounded, label="", color="#486987"];
+  FRAME_TITLE [pos="180,590!", shape=plaintext, style="", fontsize=17, label="Simulation Framework — one JVM / one event loop"];
+  OP [pos="500,680!", shape=oval, fillcolor="#fff1db", label="Operator / Experimenter\nCLI input / console results"];
+  OUT [pos="500,-30!", shape=note, fillcolor="#fff1db", label="Local CSV files\nDerived charts: separate analysis"];
+  subgraph cluster_framework {
+    label="Simulation Framework — one JVM / one event loop"; labeljust=l; color="#486987"; style=rounded; margin=24;
+    CTRL [pos="500,520!", label="C1 Experiment Control\nCLI / run configuration / commands"];
+    ENGINE [pos="100,310!", label="C6 Simulation Engine\nClient: seeded workload\nTimer: virtual clock / scheduler"];
+    SUBJECT [pos="500,310!", shape=record, style=filled, fillcolor="#fffaf3", color="#b9702c", label="{Load Balancer under Study|C2 Traffic Management\lC4 Health Monitoring\lC5 Resilience\l}"];
+    BACKEND [pos="900,310!", label="C3 Backend Servers\nQueues / actual condition\nObserved health / admission"];
+    METRICS [pos="500,110!", label="C7 Metrics and Reporting\nFinal outcomes / health timings\nRunReport / CsvExporter"];
+    CTRL -> ENGINE [label="configure / schedule"];
+    CTRL -> SUBJECT [label="configuration / UC-02"];
+    CTRL -> BACKEND [style=dashed, label="UC-05 fault actions"];
+    ENGINE -> SUBJECT [dir=both, label="UC-01 traffic\nUC-03 ticks"];
+    SUBJECT -> BACKEND [dir=both, label="forward / complete\nprobe / heartbeat"];
+    SUBJECT -> METRICS [style=dashed, label="completion / health events"];
+  }
+  OP -> CTRL [dir=both];
+  METRICS -> OUT [label="one CSV row per completed run"];
+}

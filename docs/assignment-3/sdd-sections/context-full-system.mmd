@@ -1,0 +1,20 @@
+flowchart TB
+  OP(["Operator / Experimenter<br/>CLI input / console results"])
+  OUT["Local CSV files<br/>derived charts: separate analysis"]
+  subgraph SF["Simulation Framework — one JVM / one event loop"]
+    CTRL["C1 Experiment Control<br/>CLI / run configuration / commands"]
+    ENGINE["C6 Simulation Engine<br/>Client: seeded workload<br/>Timer: virtual clock / scheduler"]
+    subgraph LB["Load Balancer under Study"]
+      SUBJECT["C2 Traffic Management<br/>C4 Health Monitoring<br/>C5 Resilience"]
+    end
+    BACKEND["C3 Backend Servers<br/>Queues / actual condition<br/>Observed health / admission"]
+    METRICS["C7 Metrics and Reporting<br/>Final outcomes / health timings<br/>RunReport / CsvExporter"]
+    CTRL -->|"configure / schedule"| ENGINE
+    CTRL -->|"configuration / UC-02"| SUBJECT
+    CTRL -.->|"UC-05 fault actions"| BACKEND
+    ENGINE <-->|"UC-01 traffic / final responses; UC-03 timer ticks"| SUBJECT
+    SUBJECT <-->|"forward / complete; probe / heartbeat"| BACKEND
+    SUBJECT -.->|"completion / health events"| METRICS
+  end
+  OP <--> CTRL
+  METRICS -->|"one CSV row per completed run"| OUT

@@ -1,0 +1,86 @@
+classDiagram
+  direction TB
+  class App {
+    +main(String[])
+    ~run(args, out, err, clock) int
+  }
+  class CliOptions {
+    <<record>>
+    +parse(String[]) CliOptions
+    +toConfig() ExperimentConfig
+    +helpText() String
+  }
+  class Experiments {
+    +main(String[])
+    ~run(args, out, err, clock) int
+  }
+  class ExperimentConfig {
+    <<record>>
+    scenarios, strategies, monitors, seeds, requests, parameters
+    +runCount() int
+  }
+  class RunSpec {
+    <<record>>
+    scenario, strategy, monitor, seed, requests,
+    parameters, circuitBreaker, retry
+  }
+  class ScenarioRunner {
+    +run(ExperimentConfig) List~RunResult~
+    +runOne(RunSpec) RunResult
+  }
+  class RunResult {
+    <<record>>
+    spec, report: Optional~RunReport~, error: Optional~String~
+  }
+  class Summary {
+    +format(List~RunResult~, boolean) String
+  }
+  class ScenarioType {
+    <<enumeration>>
+    EQUAL, HETEROGENEOUS, HOT_SPOT, SERVER_FAILURE, BURST
+    +scenario() Scenario
+  }
+  class Scenario {
+    <<record>>
+    name, backends, arrivals, cost, timeline, duration
+  }
+  class TimelineEvent {
+    <<record>>
+    time, action: FAIL|RECOVER|DEGRADE, backendId, slowdownFactor
+  }
+  class SimulationContext {
+    +schedule(ScheduledCommand)
+    +server(String) BackendServer
+    +commandLog() CommandLog
+  }
+  class Command {
+    <<interface>>
+    +execute(SimulationContext)
+    +description() String
+  }
+  class FailServerCommand
+  class RecoverServerCommand
+  class DegradeServerCommand
+  class SwitchStrategyCommand
+  class CommandLog {
+    +applied(time, description)
+    +rejected(time, description, reason)
+    +entries() List~Entry~
+  }
+  App --> CliOptions
+  App --> ScenarioRunner
+  App --> Summary
+  Experiments --> ScenarioRunner
+  CliOptions ..> ExperimentConfig : creates
+  ScenarioRunner ..> RunSpec : one per combination
+  ScenarioRunner ..> RunResult : one per run
+  RunSpec --> ScenarioType
+  ScenarioType --> Scenario
+  Scenario o-- TimelineEvent
+  ScenarioRunner ..> SimulationContext : Client, schedules timeline
+  SimulationContext --> CommandLog
+  SimulationContext ..> Command : Invoker
+  Command <|.. FailServerCommand
+  Command <|.. RecoverServerCommand
+  Command <|.. DegradeServerCommand
+  Command <|.. SwitchStrategyCommand

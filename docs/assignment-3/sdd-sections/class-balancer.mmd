@@ -1,0 +1,56 @@
+classDiagram
+  direction LR
+  class RequestHandler {
+    <<interface>>
+    +handle(Request, ResponseCallback)
+  }
+  class LoadBalancer {
+    -strategy: LoadBalancingStrategy
+    -removedFromPool: Set~String~
+    -routingStream: RandomGenerator
+    -retryPolicy: RetryPolicy
+    +handle(Request, ResponseCallback)
+    +setStrategy(LoadBalancingStrategy)
+    +retryPolicy() RetryPolicy
+    ~candidates() List~Backend~
+    -onHealthEvent(HealthEvent)
+  }
+  class RetryPolicy {
+    <<record>>
+    maxRetries = 2
+    attemptTimeout = 2.0 s
+    +maxAttempts() int
+    +withoutRetries() RetryPolicy
+  }
+  class LoadBalancingStrategy {
+    <<interface>>
+    +select(Request, List~Backend~) Optional~Backend~
+    +name() String
+  }
+  class StrategyType {
+    <<enumeration>>
+    ROUND_ROBIN, WEIGHTED_ROUND_ROBIN,
+    LEAST_CONNECTIONS, RANDOM, ADAPTIVE
+    +create(StrategyDependencies) LoadBalancingStrategy
+    +fromName(String) StrategyType
+  }
+  class ServerRegistry {
+    +all() List~Backend~
+  }
+  class Backend {
+    <<interface>>
+    +handle(Request, ResponseCallback)
+    +acceptsTraffic() boolean
+    +admissionFactor() double
+  }
+  class EventBus {
+    +publish(SystemEvent)
+    +subscribe(Class, EventListener)
+  }
+  RequestHandler <|.. LoadBalancer
+  LoadBalancer --> LoadBalancingStrategy : Strategy context
+  LoadBalancer --> RetryPolicy
+  LoadBalancer --> ServerRegistry
+  ServerRegistry o-- Backend : proxies in a run
+  LoadBalancer ..> EventBus : events (publish + observe)
+  StrategyType ..> LoadBalancingStrategy : creates

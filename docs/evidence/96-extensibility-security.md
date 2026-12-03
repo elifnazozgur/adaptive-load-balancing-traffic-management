@@ -25,7 +25,7 @@ The old fixed-five-strategy tests are intentionally excluded during this tempora
 addition; the end-to-end CLI verifies the extension. After removal, `mvn clean verify`
 passes all 538 tests. `git diff 900b9e8 HEAD -- src/main/java` is empty.
 
-## AT-21: incomplete — repository protection is blocked
+## AT-21: Partial
 
 `96-security.json` records the dependency versions and repository API observations.
 The default simulator has no third-party runtime dependencies. JUnit, JMH, annotation
@@ -51,9 +51,12 @@ javac -d /tmp docs/evidence/96-JvmIoBaseline.java
 strace -f -e trace=network,close -o baseline.trace java -cp /tmp JvmIoBaseline
 ```
 
-On 18 November 2026, GitHub reported `main.protected=false`. The repository rulesets
-API returned HTTP 403: "Upgrade to GitHub Pro or make this repository public to enable
-this feature." A repository owner must resolve that plan/protection limitation and
-verify required teammate approval and CI. No repository settings or visibility were
-changed. This evidence PR can be reviewed independently, but **#96 remains open and
-AT-21 is not marked passed** until protection is in place.
+GitHub reports `main.protected=false`. Branch protection is unavailable for this
+private repository on its current GitHub plan. Before merging to `main`, the team
+checks that the pull request has one teammate approval and all four
+[CI builds](../../.github/workflows/ci.yml) pass (Linux and Windows with Java 17
+and 21).
+
+AT-21 is **Partial** for this delivery. The runtime and dependency evidence is
+recorded above. The branch-protection criterion remains unmet because GitHub does
+not enforce the merge checks on `main`.

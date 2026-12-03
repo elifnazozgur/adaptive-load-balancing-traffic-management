@@ -4,7 +4,7 @@ The Adaptive Load Balancing and Fault-Tolerant Traffic Management System is a de
 
 The full-system design extends the PA2 strategy-switching delivery with health-aware routing, circuit breakers, retry and timeout handling, fault injection, polling and heartbeat monitoring, reproducible experiments, and CSV metrics. Routing, monitoring and failures run in one JVM against simulated backends. The application does not forward real HTTP requests or deploy a distributed load balancer.
 
-Authorship: Umut Başer (`baseru`), PA3 section #130. This section describes the implementation in the parent delivery stack, including #128's independent monitor-phase correction. The historical PA2 section in `docs/sdd-sections/` is unchanged. Detailed architecture, components, patterns, data design and acceptance evidence belong to SDD §§5–17 and their separate section contributions.
+Author — Umut Başer.
 
 # 2. System Context
 
@@ -115,8 +115,8 @@ Table 4.2 — Required software and external boundaries.
 | Optional analysis/document tooling | Python and pinned Matplotlib packages reproduce figures; Graphviz and python-docx build documentation previews/DOCX. They are separate from Java runtime execution. |
 | Requirements baseline | SRS §§1–5.6, especially §5.5.1/§5.5.4; Architecture C1–C7 and ADR-04–ADR-09; PA3 retains UC-02 and extends to the remaining use cases. |
 
-## 4.4 Verification and delivery boundaries
+## 4.4 Verification
 
-Existing unit and acceptance checks cover routing/resilience, monitor transitions, command execution and reproducibility. `AT05RuntimeStrategySwitchTest` preserves UC-02, `AT12ExperimentCsvTest` exercises the experiment/CSV boundary, and `AT13ReproducibleCsvTest` / `AT19CsvLocaleTest` check seed/locale invariance. `MonitorStartPhaseTest` checks phase variation and offered-workload independence. Exact validation evidence and current measurements belong to the evidence files, campaign manifest and test report rather than being inferred from this overview.
+`AT05RuntimeStrategySwitchTest` verifies UC-02. `AT12ExperimentCsvTest` checks the experiment CSV, and `AT13ReproducibleCsvTest` and `AT19CsvLocaleTest` check reproducibility across reruns and locales. `MonitorStartPhaseTest` checks phase variation and offered-workload independence.
 
-This section does not claim the final PA3 SDD or test workbook is assembled. SDD assembly requires the remaining section contributions; the test report uses its separately agreed workbook contract and independent recorders. Repository protection is also an outstanding administrative acceptance item in #96, even though its evidence PR has merged. Simulation performance and five-seed findings are not guarantees about deployed network systems.
+The performance results describe the simulated workloads and tested settings.

@@ -2,7 +2,7 @@
 """Build PA3 SDD sections 1–4 from Markdown and the retained context DOT layout.
 
 Requires Python 3, python-docx 1.2.0 and Graphviz neato. Mermaid carries the same
-context relationships. PA2 files remain unchanged; full SDD assembly belongs to #138.
+context relationships.
 """
 from pathlib import Path
 import re
@@ -11,6 +11,7 @@ import subprocess
 
 from docx import Document
 from docx.enum.section import WD_SECTION_START, WD_ORIENT
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt
@@ -35,8 +36,14 @@ def main():
     for element in list(doc.element.body):
         if not element.tag.endswith("sectPr"):
             doc.element.body.remove(element)
+    # The template's document properties describe the PA2 document.
+    package = doc.part.package
+    for rel_id, rel in list(package.rels.items()):
+        if rel.reltype in (RT.CORE_PROPERTIES, RT.EXTENDED_PROPERTIES):
+            del package.rels[rel_id]
     doc.core_properties.author = "Umut Başer"
     doc.core_properties.title = "PA3 SDD Sections 1–4: Full-System Overview and Context"
+    doc.core_properties.subject = "Full-system overview and context"
     doc.add_heading("Software Design Document", 0)
     doc.add_paragraph("Adaptive Load Balancing and Fault-Tolerant Traffic Management System")
     portrait_size = (doc.sections[0].page_width, doc.sections[0].page_height)

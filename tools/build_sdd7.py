@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build only PA3 SDD section 7; leaves all PA2 files and the paused section130 untouched.
+"""Build the figures and Word document for PA3 SDD Section 7.
 
 Requires Python3, python-docx1.2.0 and Graphviz dot. Mermaid sources carry the same
-model/flow; these previews use the retained DOT layout. Full SDD assembly is #138.
+model and flow. The build uses the DOT layouts for the previews.
 """
 from pathlib import Path
 import re
@@ -10,6 +10,7 @@ import struct
 import subprocess
 from docx import Document
 from docx.enum.section import WD_SECTION_START, WD_ORIENT
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.shared import Inches, Pt
 from docx.oxml import OxmlElement
 
@@ -35,8 +36,14 @@ def main():
     for element in list(doc.element.body):
         if not element.tag.endswith('sectPr'):
             doc.element.body.remove(element)
-    doc.core_properties.title = 'PA3 SDD v2.0 — Section7 Data Design'
-    doc.core_properties.author = 'Umut Başer (baseru)'
+    # The template's document properties describe the PA2 document.
+    package = doc.part.package
+    for rel_id, rel in list(package.rels.items()):
+        if rel.reltype in (RT.CORE_PROPERTIES, RT.EXTENDED_PROPERTIES):
+            del package.rels[rel_id]
+    doc.core_properties.title = 'PA3 SDD v2.0 — Section 7 Data Design'
+    doc.core_properties.author = 'Umut Başer'
+    doc.core_properties.subject = 'Full-system data design'
     doc.add_paragraph('Software Design Document — PA3 section', style='Subtitle')
     portrait_size = (doc.sections[0].page_width, doc.sections[0].page_height)
     landscape_figure = False

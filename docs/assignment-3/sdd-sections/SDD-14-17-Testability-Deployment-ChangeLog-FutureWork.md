@@ -40,9 +40,9 @@ Table 14.2 — Acceptance tests of Plan §11 and where each is checked on `main`
 | AT-04 | All backends DOWN → 100 % REJECTED_NO_BACKEND, no exception | `AT04AllBackendsDownTest` | Automated |
 | AT-05 | Runtime strategy switch | `command.AT05RuntimeStrategySwitchTest` | Automated (PA2) |
 | AT-06 | Unknown name lists the five names; exit code 2 | `command.AT06InvalidStrategyNameTest`, `AT06InvalidStrategyExitCodeTest` | Automated |
-| AT-07 | Detection ≤ 0.7 s (polling), ≤ 1.5 s (heartbeat) | #93 | Not yet on `main` |
+| AT-07 | Detection ≤ 0.7 s (polling), ≤ 1.5 s (heartbeat) | `AT07FailureDetectionBoundTest` (#158) | Automated |
 | AT-08 | 0 requests to a backend after its DOWN event | `AT08NoTrafficToDownBackendTest` | Automated |
-| AT-09 | Circuit breaker states and trial | #93 | Not yet on `main` |
+| AT-09 | Circuit breaker states and trial | `AT09CircuitBreakerTest` (#158) | Automated |
 | AT-10 | Figure 5.2 transitions; linear slow start; recovery ≤ 10.5 s | `AT10HealthTransitionsTest` | Automated |
 | AT-11 | Availability ≥ 99 % in SERVER_FAILURE for every strategy | `AT11AvailabilityUnderServerFailureTest` | Automated |
 | AT-12 | All scenarios run; CSV columns; one row per run | `AT12ExperimentCsvTest` | Automated |
@@ -185,7 +185,6 @@ Table 17.2 — Remaining future work.
 
 ## 17.2 Open Issues
 
-- AT-07 and AT-09 are not on `main` yet (#93); until they merge, their criteria are covered only by unit tests (`HeartbeatHealthMonitorTest`, `CircuitBreakerProxyTest`) and by the campaign detection times.
 - AT-21 is incomplete: branch protection on `main` could not be enabled because of a plan restriction of the private repository (#96). The review rule is kept by team practice.
-- AT-15 and AT-16 were measured on a shared cloud machine, not a designated reference machine (`docs/evidence/90-performance.md`); #101 decides whether this is accepted.
+- AT-15 uses the shared-cloud run-time measurement accepted in #101. AT-16 has separate cloud and Windows laptop evidence in the test report.
 - Five seeds per configuration give descriptive results only; FINDINGS makes no significance claim.

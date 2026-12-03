@@ -16,11 +16,11 @@ Table 8.1 — Applied design patterns and their participants in the full system.
 |---|---|---|---|---|
 | Strategy | Behavioral | Context → `LoadBalancer`; Strategy → `LoadBalancingStrategy`; ConcreteStrategy → the five strategies | UC-01 (3), UC-02 | `balancer`, `balancer.strategy` |
 | Factory Method | Creational | Creator → `StrategyType` (abstract `create`); ConcreteCreator → each enum constant; Product → `LoadBalancingStrategy` | UC-02 (2, 3, 2a), UC-04 (3, 2a) | `balancer.strategy` |
-| Proxy (reverse proxy) | Structural | Subject → `RequestHandler`; Proxy → `LoadBalancer`; RealSubject → the backends in the pool; Client → `WorkloadGenerator` | UC-01 (1, 5, 6) | `core`, `balancer` |
+| Proxy (reverse proxy) | Structural | Subject → `RequestHandler`; Proxy → `LoadBalancer`; RealSubject → the backends in the pool; Client → `WorkloadGenerator` | UC-01 (1, 4, 7) | `core`, `balancer` |
 | Proxy (protection proxy) | Structural | Subject → `Backend`; Proxy → `CircuitBreakerProxy`; RealSubject → `BackendServer`; Client → `LoadBalancer` | UC-01 (4, 4a, 5), UC-03 | `resilience`, `server` |
 | State (server health) | Behavioral | Context → `BackendServer`; State → `ServerState`; ConcreteState → `HealthyState`, `DegradedState`, `DownState`, `RecoveringState` | UC-03 (2–4), UC-03.1 | `server`, `server.state` |
 | State (circuit breaker) | Behavioral | Context → `CircuitBreakerProxy`; State → `CircuitState`; ConcreteState → `ClosedState`, `OpenState`, `HalfOpenState` | UC-01 (4a, 5b), UC-03.1 R2 | `resilience` |
-| Observer | Behavioral | Subject → `EventBus`; Observer → `EventListener<E>`; ConcreteObserver → `LoadBalancer`, `FaultToleranceManager`, `MetricsCollector`, `HealthMetrics`, `AdaptiveStrategy`; events → `HealthEvent`, `RequestCompletedEvent`, `StrategyChangedEvent`; publishers → `PollingHealthMonitor`, `HeartbeatHealthMonitor`, `LoadBalancer` | UC-03 (4–7), UC-04 (5), UC-01 (6) | `health`, `metrics`, `resilience`, `balancer` |
+| Observer | Behavioral | Subject → `EventBus`; Observer → `EventListener<E>`; ConcreteObserver → `LoadBalancer`, `FaultToleranceManager`, `MetricsCollector`, `HealthMetrics`, `AdaptiveStrategy`; events → `HealthEvent`, `RequestCompletedEvent`, `StrategyChangedEvent`; publishers → `PollingHealthMonitor`, `HeartbeatHealthMonitor`, `LoadBalancer` | UC-03 (4–7), UC-04 (5), UC-01 (7) | `health`, `metrics`, `resilience`, `balancer` |
 | Command | Behavioral | Command → `Command`; ConcreteCommand → `FailServerCommand`, `RecoverServerCommand`, `DegradeServerCommand`, `SwitchStrategyCommand`; Invoker → `SimulationContext` (scheduled by `ScenarioRunner`); Receiver → `BackendServer`, `LoadBalancer`; Client → `ScenarioRunner` | UC-04 (3), UC-05 (1–5, 1a, 3a), UC-02 | `command`, `experiment` |
 
 The patterns meet in one request path and one fault path. On the request path the `LoadBalancer` (reverse proxy and Strategy context) forwards to a `CircuitBreakerProxy` (protection proxy and circuit State context), which forwards to a `BackendServer`. On the fault path a UC-05 command (Command) changes the `BackendServer`, the monitor drives its `ServerState` (State) and publishes a `HealthEvent` (Observer) to the load balancer, the fault-tolerance manager and the metrics.
@@ -59,7 +59,7 @@ Table 8.7 — State: context and justification.
 | Alternatives considered | Pattern Mapping §5.4: State 16, enum + switch in every method 13, boolean flags 8. |
 | How it improves the implementation | Every transition is inside the state classes, and each state has its own tests. The contexts and the monitors contain no `if` or `switch` on the status. Illegal transitions cannot be expressed: there is no method that turns RECOVERING into DEGRADED. |
 | Measurable metric | `if`/`switch` on `HealthStatus` in `BackendServer` and on `CircuitStatus` in `CircuitBreakerProxy`: 0; transitions observed only from Figure 5.2, all 7 reached (AT-10); a new state is 1 new class. See §8.4. |
-| Consequences / trade-offs | Seven small classes instead of two enums. Returning the next state instead of mutating the context makes the classes immutable and easy to test, at the cost of one object per transition. |
+| Consequences / trade-offs | Seven small classes instead of two enums. The server health records are immutable. `HalfOpenState` tracks whether the circuit has already admitted its trial. |
 
 ![State, server health](pattern-state-server.png)
 
@@ -138,7 +138,8 @@ Figure 8.11 — Sequence diagram of UC-01, with the main flow, the retry of 6a a
 - Step 3 (Strategy). The active strategy selects one candidate.
 - Step 4 (Proxy, protection; State). The `CircuitBreakerProxy` asks its `CircuitState`; OPEN answers `REJECTED_CIRCUIT_OPEN` at once (4a), otherwise the request is forwarded.
 - Step 5. The `BackendServer` serves or queues the request; a full queue gives `REJECTED_QUEUE_FULL` (5a), a crashed server `FAILED` (5b). The proxy reports the outcome to its state, and the fifth consecutive failure opens the circuit.
-- Step 6 (Observer). SUCCESS completes the request: the load balancer publishes `RequestCompletedEvent` (metrics, adaptive strategy) and calls the callback. Any failure is retried at once on an untried candidate (6a); after 3 attempts or with no untried candidate the last failure is final (6b). An attempt without an answer after 2 s is a TIMEOUT.
+- Step 6. The proxy records a successful response and returns it. A failed or timed-out attempt is retried on an untried candidate (6a). After 3 attempts or with no untried candidate the last failure is final (6b). An attempt without an answer after 2 s is a TIMEOUT.
+- Step 7 (Observer). The load balancer publishes one `RequestCompletedEvent` (metrics, adaptive strategy) and invokes the client callback for the final outcome.
 
 ### 8.3.2 UC-03 Detect Failure and Recover
 
@@ -177,9 +178,9 @@ Table 8.5 — Pattern metrics (full system).
 | Proxy | Requests reaching a backend while its circuit is OPEN; files changed outside `resilience` to add the breaker | 0; 0 (PF-4, AT-09) | 0; 0 | `AT09CircuitBreakerTest`; #76 diff (7 new files) |
 | Proxy (benefit) | Failed requests before detection per SERVER_FAILURE run, retry off: breaker off vs. on | fewer with the breaker (§5.5.3) | 22.4 → 5.0 (−78 %); availability 99.875 % → 99.970 % | `results/campaign/grid/` |
 | State | `if`/`switch` on the status in the Context classes; Figure 5.2 transitions reached / illegal ones seen | 0; 7 / 0 (AT-10) | 0; 7 / 0 | code inspection; `AT10HealthTransitionsTest` |
-| State (slow start) | Admission ramp and recovery time | 0.1 → 1.0 linearly over 10 s; ≤ 10.5 s (AT-10) | 0.1 + 0.09 k; max 10 442.858 ms | `AT10HealthTransitionsTest`; campaign SERVER_FAILURE |
+| State (slow start) | Admission ramp and recovery time | 0.1 → 1.0 linearly over 10 s; ≤ 10.5 s (AT-10) | 0.1 + 0.09 k; max 10 442.858 ms | `AT10HealthTransitionsTest` and base campaign SERVER_FAILURE at default probe intervals |
 | Observer | Changes in a publisher to add a subscriber; `HealthEvent` subscribers | 0 (PUM §4.3) | 0; 3 | `health` imports nothing from `balancer`, `resilience`, `metrics`; `EventBusTest` |
-| Observer (detection) | Detection time in SERVER_FAILURE, polling / heartbeat | ≤ 0.7 s / ≤ 1.5 s (AT-07) | mean 274.6 / 1 274.6 ms, max 442.9 / 1 442.9 ms | `AT07FailureDetectionBoundTest`; campaign SERVER_FAILURE |
+| Observer (detection) | Detection time in SERVER_FAILURE, polling / heartbeat | ≤ 0.7 s / ≤ 1.5 s (AT-07) | mean 274.6 / 1 274.6 ms, max 442.9 / 1 442.9 ms | `AT07FailureDetectionBoundTest` and base campaign SERVER_FAILURE at default probe intervals |
 | All (UC-01) | Availability in SERVER_FAILURE, every strategy | ≥ 99 % (AT-11, SC3) | 100.00 % | `AT11AvailabilityUnderServerFailureTest`; campaign |
 
 References used in this section

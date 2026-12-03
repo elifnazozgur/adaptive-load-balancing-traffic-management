@@ -10,7 +10,7 @@ sequenceDiagram
   WG->>LB: handle(request, callback) (step 1)
   LB->>LB: candidates(): pool, acceptsTraffic(), admission draw (2)
   alt 2a: no candidate
-    LB->>EB: publish(RequestCompletedEvent REJECTED_NO_BACKEND)
+    LB->>EB: publish(RequestCompletedEvent REJECTED_NO_BACKEND) (7)
     LB-->>WG: callback(REJECTED_NO_BACKEND)
   else candidates found
     LB->>ST: select(request, candidates) (3)
@@ -25,13 +25,13 @@ sequenceDiagram
       P->>CS: onSuccess / onFailure / onNeutral
       P-->>LB: response
     end
-    alt SUCCESS (6)
-      LB->>EB: publish(RequestCompletedEvent)
-      LB-->>WG: callback(SUCCESS)
+    alt successful response recorded by proxy (6)
+      LB->>EB: publish(RequestCompletedEvent) (7)
+      LB-->>WG: callback(SUCCESS) (7)
     else failure or TIMEOUT, attempts left (6a)
       LB->>LB: attempt again on an untried candidate
     else no attempt or candidate left (6b)
-      LB->>EB: publish(RequestCompletedEvent)
-      LB-->>WG: callback(last failure)
+      LB->>EB: publish(RequestCompletedEvent) (7)
+      LB-->>WG: callback(last failure) (7)
     end
   end

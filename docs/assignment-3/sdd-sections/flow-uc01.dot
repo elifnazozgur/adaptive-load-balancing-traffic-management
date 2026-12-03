@@ -20,6 +20,6 @@ digraph G {
   LB -> LB [label="7 FAILED / TIMEOUT 2 s / rejected:\nretry on an untried backend (6a)" style=dotted];
   LB -> RJ [label="first attempt, no candidate" style=dotted];
   PX -> CO [label="circuit OPEN" style=dotted];
-  LB -> EB [label="8 final outcome" style=dashed];
+  LB -> EB [label="8 final outcome (SRS step 7)" style=dashed];
   EB -> SUB [label="delivered in order" style=dashed];
 }

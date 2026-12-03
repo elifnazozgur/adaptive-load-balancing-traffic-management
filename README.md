@@ -1,197 +1,198 @@
 # Adaptive Load Balancing and Fault-Tolerant Traffic Management System
 
-A Java simulation framework for studying how a load balancer behaves in front of a cluster of backend servers. Real network traffic is out of scope: the servers are simulated, so every run is repeatable. Every mechanism is built as an explicit design pattern, so that the role and the cost of each pattern can be measured.
+A deterministic Java simulation for comparing load-balancing strategies, health
+monitoring and resilience under controlled workloads. Backends and requests are
+simulated; no real HTTP/TCP service is required.
 
 Course project for **BIL 482/582 Design Patterns**, TOBB ETÜ, Fall 2026.
+The CLI replaces the PA2 demo entry point. The historical demo remains in
+[src/test/java/com/bil482/loadbalancer/Uc02Demo.java](src/test/java/com/bil482/loadbalancer/Uc02Demo.java).
+The historical PA2 contribution matrix is [docs/TASK_MATRIX.md](docs/TASK_MATRIX.md).
+The separate PA3 task matrix is tracked in [#143](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/143).
 
-> **Status:** Assignment 1 (documentation) submitted. Assignment 2 is in progress: UC-02 Switch Load-Balancing Strategy at Runtime, with its patterns and the Software Design Document.
+## Build and run
 
-## PA2 demonstration
-
-PA2 implements **UC-02 Switch Load-Balancing Strategy at Runtime**. The demo starts with Round Robin, schedules a switch to Adaptive at simulation time 30 seconds, and completes every request. Requests already in flight keep their selected backend.
-
-| Pattern | Role in the demonstration |
-|---|---|
-| Strategy | The load balancer delegates each routing decision to its active algorithm. |
-| Factory Method | `StrategyType` validates the strategy name and creates a fresh instance. |
-| Command | `SwitchStrategyCommand` runs on the simulation timeline; `SimulationContext` records its result. |
-| Observer | The event bus delivers strategy changes and request completions; Adaptive learns from successful completions. |
-| Proxy | The load balancer exposes the same `RequestHandler` boundary as the simulated backends. |
-
-All backends are healthy in PA2. Health monitoring, circuit breakers, fault injection, the experiment CLI and CSV export belong to later use cases.
-
-### Build and run
-
-Install **JDK 17 or newer** and **Apache Maven 3**, then run these commands from the repository root:
+Install **JDK 17 or newer** and **Maven 3.6.3 or newer**. From the repository root:
 
 ```sh
 mvn clean verify
-java -jar target/adaptive-load-balancer.jar
+java -jar target/adaptive-load-balancer.jar --scenario HETEROGENEOUS --strategy ALL --requests 100000 --seeds 5
 ```
 
-The JAR runs the demo without arguments. It has no runtime dependencies beyond Java SE and needs no database or server. GitHub Actions checks the build on Linux and Windows with Java 17 and 21.
+The second line is one command after the build: it runs all five strategies, prints
+progress and a mean ± sample-standard-deviation summary, and writes a scenario CSV
+under `results/`. The simulator has no third-party runtime dependencies, database or
+service setup. Linux/Windows × Java 17/21 are checked by GitHub Actions.
 
-The fixed run uses seed 42, 1,000 requests, a Poisson arrival rate of 20 requests/second, and backend capacities 200, 100 and 50 requests/second with weights 4, 2 and 1. The parameters and fresh component wiring are in [Uc02Demo.java](src/main/java/com/bil482/loadbalancer/Uc02Demo.java). The arrival, request-cost and routing streams are independent.
+For a short first run and the complete option reference:
 
-Expected output:
-
-```text
-UC-02 runtime strategy switch demo
-Seed: 42 | requests: 1000 | switch: 30.000 s
-30.000 s: switch strategy ROUND_ROBIN -> ADAPTIVE [APPLIED]
-Completed: 1000 | succeeded: 1000 | failed: 0
-After switch: 427 requests, 427 routed by ADAPTIVE
-Successful completions by backend: {S1=618, S2=191, S3=191}
-Last completion: 51.478 s | final strategy: ADAPTIVE
+```sh
+java -jar target/adaptive-load-balancer.jar --scenario EQUAL --strategy ROUND_ROBIN --requests 1000 --seeds 1
+java -jar target/adaptive-load-balancer.jar --help
 ```
 
-### Tests and coverage
+## Command-line options
+
+Names are case-insensitive. Options accept `--name value` or `--name=value`.
+An option may appear once.
+
+| Option | Allowed values | Default |
+|---|---|---|
+| `--scenario` | `EQUAL`, `HETEROGENEOUS`, `HOT_SPOT`, `SERVER_FAILURE`, `BURST`, `ALL` | `EQUAL` |
+| `--strategy` | `ROUND_ROBIN`, `WEIGHTED_ROUND_ROBIN`, `LEAST_CONNECTIONS`, `RANDOM`, `ADAPTIVE`, `ALL` | `ALL` |
+| `--requests` | Integer 1–1,000,000 for each non-fixed run | `100000` |
+| `--seeds` | Integer 1–1000; seeds start at 42 and increase by one | `5` |
+| `--monitor` | `POLLING`, `HEARTBEAT`, `ALL` | `POLLING` |
+| `--out` | Writable output-directory path; created if missing | `results` |
+| `--help` | Prints options, values, defaults and exit codes | — |
+
+`ALL` takes the Cartesian product of the selected scenarios, strategies, monitors
+and seeds. SERVER_FAILURE and BURST always accept arrivals for **100 simulated
+seconds** and then drain accepted requests; `--requests` is ignored for them, with
+a console note. Other scenarios finish after the requested workload completes.
+
+Exit codes are 0 for a completed invocation, 2 for invalid options (nothing runs)
+and 3 for an unwritable output destination (the summary still prints). Individual
+simulation exceptions appear as `FAILED run:` entries and remaining runs continue;
+the invocation may still return 0. The full-campaign tool below validates that every
+expected run produced a row, in addition to checking the process exit code.
+
+## Output and reproducibility
+
+Each scenario gets `results/<timestamp>_<SCENARIO>.csv`, with one row per run.
+`--out` changes the directory. Timestamps use the JVM's default timezone; for explicit
+Istanbul timestamps place `-Duser.timezone=Europe/Istanbul` before `-jar`.
+
+The CSV is UTF-8 with a comma separator, period decimal separator, header and CRLF
+records. It contains scenario/strategy/monitor, seed/request count, successful
+latency mean/P50/P95/P99 in milliseconds, successful throughput, final outcome counts,
+availability, capacity-normalized fairness, detection/recovery times, failed-before-
+detection count, monitoring-message count and backend shares. Backend shares count
+all final outcomes attributed to that backend, not intermediate retry attempts.
+Fault timings are empty when no failure occurred. Times have three decimals, rates
+and percentages two, and fairness four. Wall-clock run time appears only on the console.
+
+Fresh simulations split each seed into independent arrival, request-cost and routing
+streams. A fourth independent stream chooses the monitor start phase in [0, interval),
+avoiding alignment with a scenario's fixed failure time without changing those three
+streams. Repeating options/seeds reproduces CSV contents across locales; output
+filenames can differ because they include the start time.
+
+The committed full campaign and charts are in:
+
+- [results/README.md](results/README.md): exact commands, 650-run matrix and full replay evidence.
+- [results/campaign/manifest.json](results/campaign/manifest.json): source/JAR provenance and all 17 CSV hashes.
+- [results/FINDINGS.md](results/FINDINGS.md): all five prior hypotheses assessed, plus sweep/grid figures and measurement limits.
+
+Reproduce all runs and replay them byte for byte using Python 3 (standard library only):
+
+```sh
+python3 tools/run_campaign.py --out results/reproduced --verify-replay
+```
+
+The destination must be new or empty. Plot regeneration uses the separately pinned
+Python environment described in [results/FINDINGS.md](results/FINDINGS.md#reproduce-charts).
+
+## Sweep and breaker/retry grid
+
+These use a separate entry point so the main CLI retains its documented options:
+
+```sh
+java -cp target/adaptive-load-balancer.jar com.bil482.loadbalancer.experiment.Experiments sweep --seeds 5 --out results/sweep
+java -cp target/adaptive-load-balancer.jar com.bil482.loadbalancer.experiment.Experiments grid --seeds 5 --out results/grid
+```
+
+The sweep runs SERVER_FAILURE at 0.25/0.5/1/2-second polling and heartbeat intervals,
+with five strategies and both detectors. Heartbeat timeout scales at 3× interval.
+The grid crosses breaker on/off with retry on/off for SERVER_FAILURE and BURST,
+using polling and the same seeds. Both default to five seeds and `results`; each
+variant has its own CSV so interval and policy choices are identifiable.
+
+## Tests, coverage and performance
 
 ```sh
 mvn test
 mvn verify
 ```
 
-`mvn test` runs the unit and acceptance tests. `mvn verify` also packages the JAR and writes the JaCoCo report to `target/site/jacoco/index.html`. Acceptance tests use their AT identifiers in the class name. PA2 checks strategy correctness, invalid-name handling and runtime switching; the CLI exit-code part of AT-06 remains outside this delivery.
+Acceptance tests carry their AT identifier in the class name. `verify` packages the
+JAR and generates [target/site/jacoco/index.html](target/site/jacoco/index.html).
+The current acceptance evidence includes AT-12/13/14/19 in
+[docs/evidence/94-experiment-csv.md](docs/evidence/94-experiment-csv.md).
 
-### Design document and contributions
+AT-15 times whole one-million-request processes; AT-16 measures `select()` with 50
+backends. To reproduce these optional measurements (Python 3 needed for the timing tool):
 
-The assembled Software Design Document is delivered as `docs/SoftwareDesignDocument.docx` and `docs/SoftwareDesignDocument.pdf`. Its first pages contain the authorship list and the document-specific task matrix. The source sections and editable diagram sources are in [docs/sdd-sections/](docs/sdd-sections/).
+```sh
+python3 tools/measure_runtime.py
+mvn -Pbenchmarks -DskipTests package
+java -jar target/adaptive-load-balancer-0.1.0-SNAPSHOT-benchmarks.jar DispatchBenchmark -jvmArgs '-Xms128m -Xmx512m' -rf json -rff docs/evidence/90-jmh.json
+```
 
-The repository-wide PA2 contribution matrix is `docs/TASK_MATRIX.md` (#34). It records the code, tests, documentation and review work separately from the document-specific matrix.
+JMH 1.37, its annotation processor and packaging plugins are pinned and only enabled
+by the benchmark profile. JMH uses a local control socket between measurement JVMs.
+The normal simulator JAR needs only Java SE. Machine details, raw results, commands
+and reference-machine limitations are in
+[docs/evidence/90-performance.md](docs/evidence/90-performance.md).
+Build normally again with `mvn clean verify` after using the benchmark profile.
 
-## Research question
+AT-18's two-file dummy-strategy experiment and AT-21's runtime/dependency inspection
+are in [docs/evidence/96-extensibility-security.md](docs/evidence/96-extensibility-security.md).
+**AT-21 remains incomplete:** GitHub reported `main` unprotected and a plan restriction
+for rulesets. A repository owner must resolve protection; this documentation does not
+claim it is enforced. The inspection also distinguishes transient JVM socket probes
+from application network endpoints. Issue #96 stays open for that external action.
 
-How do different load-balancing strategies and architectural patterns affect latency, throughput, scalability and fault tolerance under varying workloads?
+## Use cases, patterns and architecture
 
-## Key features (planned)
-
-- **Five load-balancing strategies:** Round Robin, Weighted Round Robin, Least Connections, Random, and Adaptive (EWMA latency × (active connections + 1) / weight). The active strategy can be switched at runtime.
-- **Health monitoring:** polling and heartbeat detection with four health states (HEALTHY, DEGRADED, DOWN, RECOVERING).
-- **Fault tolerance:** a circuit breaker per backend, retry on another backend, and slow-start recovery.
-- **Fault injection:** fail, recover or slow down a server at a scheduled time.
-- **Five workload scenarios:** EQUAL, HETEROGENEOUS, HOT_SPOT, SERVER_FAILURE and BURST.
-- **Metrics:** latency percentiles (P50/P95/P99), throughput, availability, fairness, and detection and recovery times, exported to CSV.
-- **Reproducible runs:** a deterministic discrete-event simulation with a virtual clock and seeded random streams.
-
-## Design patterns
-
-| Pattern | Where it is used | Primary in |
+| Use case | Behavior | Main patterns |
 |---|---|---|
-| Strategy | Interchangeable load-balancing algorithms | UC-01, UC-02 |
-| Factory Method | Creating strategies by name | UC-02 |
-| Command | Scripted operational actions (fail, recover, degrade, switch strategy) | UC-02, UC-04, UC-05 |
-| Observer | Health and request events on an internal event bus | UC-03, UC-04 |
-| State | Server health states and circuit-breaker states | UC-03 |
-| Proxy | Load balancer as reverse proxy, circuit breaker as protection proxy | UC-01, UC-03 |
+| UC-01 | Filter candidates, select a backend, retry/timeout and complete once | Strategy, Proxy, State |
+| UC-02 | Change the strategy on the simulation timeline | Strategy, Factory Method, Command, Observer |
+| UC-03 / UC-03.1 | Observe failures/degradation and ramp recovery admission | Observer, State, Proxy |
+| UC-04 | Build fresh seeded runs, execute scenarios, export/compare reports | Command, Observer, Factory Method |
+| UC-05 | Inject fail/recover/degrade commands | Command |
 
-The circuit breaker (a resilience pattern, not GoF) is implemented with State and Proxy. Builder and Chain of Responsibility are future work and outside the delivery scope.
-
-The four core use cases are:
-
-- UC-01 Route Client Request
-- UC-02 Switch Load-Balancing Strategy at Runtime
-- UC-03 Detect Server Failure and Fail Over
-- UC-04 Run Workload Experiment and Compare Strategies
-
-UC-03.1 Recover Server with Slow Start and UC-05 Inject Server Fault are supporting use cases.
-
-## Architecture
-
-The system is a layered modular monolith with an internal publish/subscribe event bus. It has seven components in four layers:
+The circuit breaker combines State and Proxy; Builder and Chain of Responsibility
+remain outside scope. The application is a layered modular monolith with an internal
+synchronous event bus:
 
 | Layer | Components |
 |---|---|
-| Control | C1 Experiment Control (CLI, scenario runner, commands) |
+| Control | C1 Experiment Control: CLI, runner and commands |
 | Traffic and resilience | C2 Traffic Management, C4 Health Monitoring, C5 Resilience |
 | Domain | C3 Backend Cluster |
-| Infrastructure | C6 Simulation Engine, C7 Metrics & Reporting |
+| Infrastructure | C6 Simulation Engine, C7 Metrics and Reporting |
 
-See the Software Architecture Overview for details and the architecture decision records.
+## Repository and conventions
 
-## Repository layout
+- `src/main/java/`: production packages; `src/test/java/`: unit and AT acceptance checks.
+- `src/jmh/java/`: optional dispatch benchmark; `tools/`: reproduction/analysis utilities.
+- `docs/evidence/`: issue-specific validation; `docs/sdd-sections/`: editable SDD sections.
+- `docs/assignment-1/`: Project Definition, Plan, SRS, Architecture and Pattern Mapping.
+- `results/`: full campaign, provenance, charts and findings.
 
-```
-docs/
-├── SoftwareDesignDocument.docx   # PA2 Software Design Document (Word)
-├── SoftwareDesignDocument.pdf    # PA2 Software Design Document (PDF)
-├── TASK_MATRIX.md                # who did what in PA2
-├── sdd-sections/                 # SDD sections before assembly
-└── assignment-1/                 # the five Assignment 1 documents
-src/                              # Maven layout (main and test)
-results/                          # experiment output (CSV)
-```
+Use `<issue>-<short-name>` branches, one PR per issue and issue-referencing commits.
+Each PR needs teammate review before merging. Stacked PRs name their parent and merge
+order; retarget to `main` after the parent merges. GitHub protection is an outstanding
+administrative check, not a reason to bypass the review policy.
 
-## Conventions (PA2)
+Traceability comments use `// UC-02 step 4` where that step executes. Classes with a
+pattern role describe its name/role, intent, motivation, improvement and measurable
+benefit. A new strategy should require at most two production files; a new listener
+should require no publisher changes. Follow existing source comments and tests.
 
-**Branches, commits and pull requests**
-
-- Branch: `<issue no>-<short-name>`, e.g. `12-wrr-strategy`.
-- Commit message: `#12 Add WRR strategy`.
-- PR description: `Closes #12`.
-- `main` is protected: a pull request needs 1 approving review from a teammate before it is merged.
-
-**Tests**
-
-- Acceptance tests carry the AT ID in their name, e.g. `AT05RuntimeStrategySwitchTest`.
-- Unit tests keep their normal name, e.g. `WeightedRoundRobinStrategyTest`.
-
-**Traceability comments**
-
-- Use `// UC-02 step 4` style comments only where that step happens in the code.
-
-**Pattern comments**
-
-Every class that plays a role in a design pattern has a comment with the pattern name, its intent, the motivation, how it improves the code, and a metric that can be counted in PA2:
-
-| Pattern | Metric |
-|---|---|
-| Strategy | A new strategy changes at most 2 files (NFR-M1). |
-| Factory Method | A new strategy is 1 enum constant, and 100 % of unknown names are rejected (AT-06). |
-| Command | Every switch produces 1 log entry, and 100 % of requests after t use the new strategy (AT-05). |
-| Observer | A new listener subscribes with 0 changes to the publisher, and events reach listeners synchronously in subscription order (SRS PF-6, `EventBusTest`). |
-
-Example:
-
-```java
-/**
- * Pattern: Strategy (ConcreteStrategy)
- * Intent: ...
- * Motivation: ...
- * Improvement: ...
- * Metric: ...
- */
-```
-
-## Technology
-
-Java 17+, Maven, JUnit 5, JaCoCo, JMH, and GitHub Actions.
-
-## Documents (Assignment 1)
-
-| Document | File |
-|---|---|
-| Project Definition Document | [01-Project-Definition-Document.docx](docs/assignment-1/01-Project-Definition-Document.docx) |
-| Project Plan Document | [02-Project-Plan-Document.docx](docs/assignment-1/02-Project-Plan-Document.docx) |
-| Software Requirements Specification | [03-Software-Requirements-Specification.docx](docs/assignment-1/03-Software-Requirements-Specification.docx) |
-| Software Architecture Overview | [04-Software-Architecture-Overview.docx](docs/assignment-1/04-Software-Architecture-Overview.docx) |
-| Pattern–Use Case Mapping | [05-Pattern-Use-Case-Mapping.docx](docs/assignment-1/05-Pattern-Use-Case-Mapping.docx) |
-
-## Timeline
-
-The project follows the 12-week course calendar. Exact submission dates follow the instructor's announcements; the detailed phase plan and Gantt chart are in the Project Plan, §5.
-
-| Week | Deliverable |
-|---|---|
-| 4 | Assignment 1: project documents |
-| 5–6 | Assignment 2: selected use case and pattern application, workshop presentation |
-| 8 | Assignment 3: final design and technologies, sprint review |
-| 12 | Final presentation and demo (tag `v1.0.0`) |
+The PA2 Software Design Document is available as
+[docs/SoftwareDesignDocument.pdf](docs/SoftwareDesignDocument.pdf) and
+[docs/SoftwareDesignDocument.docx](docs/SoftwareDesignDocument.docx). The full-system PA3 SDD sections and assembly are tracked in #130–#138; the PA2
+documents and task matrix stay unchanged. The separate PA3 task matrix is tracked in
+#143, and the final report in #102. Release/presentation work remains tracked in
+#103/#104.
 
 ## Team
 
-| Member | Role |
-|---|---|
-| Alime Feyza Şahin | Requirements and quality lead |
-| Elif Naz Özgür | Project and architecture lead |
-| Umut Başer | Simulation and metrics lead |
+| Member | GitHub | Role |
+|---|---|---|
+| Alime Feyza Şahin | `afeyza` | Requirements and quality |
+| Elif Naz Özgür | `elifnazozgur` | Project and architecture |
+| Umut Başer | `baseru` | Simulation and metrics |

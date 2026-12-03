@@ -12,7 +12,7 @@ Seeds are 42–46. EQUAL, HETEROGENEOUS and HOT_SPOT use 100,000 requests per ru
 SERVER_FAILURE and BURST accept arrivals over 100 simulated seconds and drain accepted
 work; `--requests` is ignored for these two scenarios. Grid runs use POLLING. Base and
 sweep runs enable breaker and retry. In the sweep, heartbeat timeouts are three times
-the intervals (0.75/1.5/3/6 seconds), the explicit method introduced by #124.
+the intervals (0.75/1.5/3/6 seconds).
 
 The monitor starts at an independent seeded phase in `[0, interval)`. This is the
 fourth split stream, after the existing arrival/cost/routing streams, preserving
@@ -34,9 +34,9 @@ The tool runs these three commands, validates the complete matrix and CSV schema
 then optionally runs all three again and compares every CSV byte:
 
 ```sh
-java -Xms128m -Xmx512m -Duser.timezone=Europe/Istanbul -jar target/adaptive-load-balancer.jar --scenario ALL --strategy ALL --monitor ALL --requests 100000 --seeds 5 --out results/reproduced/base
-java -Xms128m -Xmx512m -Duser.timezone=Europe/Istanbul -cp target/adaptive-load-balancer.jar com.bil482.loadbalancer.experiment.Experiments sweep --seeds 5 --out results/reproduced/sweep
-java -Xms128m -Xmx512m -Duser.timezone=Europe/Istanbul -cp target/adaptive-load-balancer.jar com.bil482.loadbalancer.experiment.Experiments grid --seeds 5 --out results/reproduced/grid
+java -Xms128m -Xmx512m -jar target/adaptive-load-balancer.jar --scenario ALL --strategy ALL --monitor ALL --requests 100000 --seeds 5 --out results/reproduced/base
+java -Xms128m -Xmx512m -cp target/adaptive-load-balancer.jar com.bil482.loadbalancer.experiment.Experiments sweep --seeds 5 --out results/reproduced/sweep
+java -Xms128m -Xmx512m -cp target/adaptive-load-balancer.jar com.bil482.loadbalancer.experiment.Experiments grid --seeds 5 --out results/reproduced/grid
 ```
 
 Use either the tool or the manual commands in a fresh directory. Manual commands do
@@ -51,7 +51,8 @@ JAR SHA-256, machine/JVM details, seeds, matrix counts and every CSV SHA-256.
 the campaign data is committed after running it. The production-source tree hash
 remains stable across later commits that change only data or documentation.
 `console.txt` in each group retains progress, summaries and wall-clock timing; wall
-time is absent from CSV data. Filenames use Europe/Istanbul time.
+time is absent from CSV data. New filename timestamps use the JVM's default timezone.
+The manifest records the filename timezone used for the committed campaign.
 
 The committed campaign was fully replayed: **all 17 CSV contents are byte-identical**.
 All 650 configurations completed; there were no `FAILED run` entries. Validation
@@ -59,18 +60,12 @@ rejects missing/duplicate configuration keys, unexpected scenarios/variants, inc
 schema, wrong request totals, non-finite metrics and outcomes that do not sum to requests.
 This includes #125's correction to the fixed-scenario throughput denominator.
 
-The current dataset replaces the original phase-aligned campaign following review.
-Validation confirmed all 650 offered request counts stayed unchanged; all fields
-except monitoring-message counts in the 100 EQUAL/HETEROGENEOUS control runs were
-byte-identical. `phase-validation.json` records this comparison. The original data
-remains available in the PR's earlier commits, rather than being mixed into the new
-campaign. The corrected simulator passes 541 tests, including monitor-phase variation
-and offered-workload independence checks.
+Compared with a phase-aligned run, the seeded phase preserved all 650 offered request
+counts. In the 100 EQUAL/HETEROGENEOUS control runs, only monitoring-message counts
+changed. See `phase-validation.json` for the comparison.
 
-The five hypotheses were stated in SRS §5.5.2 before running the campaign. Charts and
-findings are delivered separately by #100; results contradicting a hypothesis remain
-in this dataset. The data is deterministic simulation evidence, not real network or
-production-system performance data.
+The five hypotheses were stated in SRS §5.5.2 before running the campaign. See
+[findings and charts](FINDINGS.md) for the results and their limits.
 
 ## Recovery deadline correction
 

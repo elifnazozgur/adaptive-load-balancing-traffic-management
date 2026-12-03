@@ -2,7 +2,7 @@
 
 This section covers the implemented request, fault/health and experiment data for UC-01, UC-03 (including UC-03.1) and UC-04, retaining UC-02 strategy replacement and UC-05 fault injection as supporting timeline behavior. The application is a single-JVM simulation: there is no persistent database or real network request schema. Records carry values; mutable queues, strategies, breakers and collectors belong to one fresh run.
 
-Authorship: Umut Başer (`baseru`), PA3 section #134. Package prefix below is `com.bil482.loadbalancer`. The implementation baseline is the reviewed delivery stack through #146; runtime prerequisites #118–#124 are merged, while #125's small fixed-window throughput correction is included in the parent stack. This section is merged only after its parent PRs. The PA2 section in `docs/sdd-sections/` is unchanged. No §1–4 content or context diagram is edited by this issue.
+Author — Umut Başer. Package names use the prefix `com.bil482.loadbalancer`.
 
 ## 7.1 Data Model
 
@@ -130,6 +130,6 @@ The request limit bounds configured arrivals, not the total number of backend at
 | UC-04 / PF-5 / PF-6 | experiment.Scenario/TimelineEvent/ExperimentConfig/SimulationParameters/RunSpec/RunResult/ScenarioRunner; metrics.RunReport/CsvExporter; experiment.Summary. |
 | UC-02 / UC-05 | command.ScheduledCommand/CommandLog and concrete commands; health.StrategyChangedEvent; engine.EventScheduler insertion order. |
 | SRS §5.5.1 / §5.5.4 | Tables 7.2/7.3; parameter defaults, ordered CSV columns, explicit units and precision, results directory conventions. |
-| NFR-R1 / NFR-PO1 | AT13ReproducibleCsvTest, AT19CsvLocaleTest and full campaign replay in the parent stack; timestamp-independent content comparison. |
+| NFR-R1 / NFR-PO1 | AT13ReproducibleCsvTest, AT19CsvLocaleTest and byte-for-byte comparison of CSV contents across campaign replays. |
 
-Figure sources are `data-model-full-system.mmd` and `data-flow-full-system.mmd`. Editable DOT layouts and PNG/SVG previews are also retained. The build helper regenerates previews with Graphviz from those equivalent DOT layouts and constructs the DOCX from this section's Markdown using the PA2 §7 styles. Final SDD assembly (#138) remains separate and depends on all section issues; this section does not author the paused #130 content.
+Figure sources are `data-model-full-system.mmd` and `data-flow-full-system.mmd`. Run `python3 tools/build_sdd7.py` to regenerate the figures from their DOT layouts and build the Word document.

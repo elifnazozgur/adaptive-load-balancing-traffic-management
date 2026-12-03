@@ -7,8 +7,6 @@ simulated; no real HTTP/TCP service is required.
 Course project for **BIL 482/582 Design Patterns**, TOBB ETÜ, Fall 2026.
 The CLI replaces the PA2 demo entry point. The historical demo remains in
 [src/test/java/com/bil482/loadbalancer/Uc02Demo.java](src/test/java/com/bil482/loadbalancer/Uc02Demo.java).
-The historical PA2 contribution matrix is [docs/TASK_MATRIX.md](docs/TASK_MATRIX.md).
-The separate [PA3 task matrix](docs/assignment-3/TASK_MATRIX.md) records the full-system implementation, SDD sections and test-report ownership (#143).
 
 ## Build and run
 
@@ -60,8 +58,7 @@ expected run produced a row, in addition to checking the process exit code.
 ## Output and reproducibility
 
 Each scenario gets `results/<timestamp>_<SCENARIO>.csv`, with one row per run.
-`--out` changes the directory. Timestamps use the JVM's default timezone; for explicit
-Istanbul timestamps place `-Duser.timezone=Europe/Istanbul` before `-jar`.
+`--out` changes the directory. Filename timestamps use the JVM's default timezone.
 
 The CSV is UTF-8 with a comma separator, period decimal separator, header and CRLF
 records. It contains scenario/strategy/monitor, seed/request count, successful
@@ -138,10 +135,7 @@ Build normally again with `mvn clean verify` after using the benchmark profile.
 
 AT-18's two-file dummy-strategy experiment and AT-21's runtime/dependency inspection
 are in [docs/evidence/96-extensibility-security.md](docs/evidence/96-extensibility-security.md).
-**AT-21 remains incomplete:** GitHub reported `main` unprotected and a plan restriction
-for rulesets. A repository owner must resolve protection; this documentation does not
-claim it is enforced. The inspection also distinguishes transient JVM socket probes
-from application network endpoints. Issue #96 stays open for that external action.
+AT-21's branch-protection check remains open in #96.
 
 ## Use cases, patterns and architecture
 
@@ -169,26 +163,22 @@ synchronous event bus:
 - `src/main/java/`: production packages; `src/test/java/`: unit and AT acceptance checks.
 - `src/jmh/java/`: optional dispatch benchmark; `tools/`: reproduction/analysis utilities.
 - `docs/evidence/`: issue-specific validation; `docs/sdd-sections/`: historical PA2 SDD sections.
-- `docs/assignment-3/`: PA3 section sources, the separate task matrix and later assembled deliverables.
+- `docs/assignment-3/`: PA3 design sections, task matrix and test report.
 - `docs/assignment-1/`: Project Definition, Plan, SRS, Architecture and Pattern Mapping.
 - `results/`: full campaign, provenance, charts and findings.
 
 Use `<issue>-<short-name>` branches, one PR per issue and issue-referencing commits.
 Each PR needs teammate review before merging. Stacked PRs name their parent and merge
-order; retarget to `main` after the parent merges. GitHub protection is an outstanding
-administrative check, not a reason to bypass the review policy.
+order and retarget to `main` after the parent merges.
 
 Traceability comments use `// UC-02 step 4` where that step executes. Classes with a
 pattern role describe its name/role, intent, motivation, improvement and measurable
 benefit. A new strategy should require at most two production files; a new listener
 should require no publisher changes. Follow existing source comments and tests.
 
-The PA2 Software Design Document is available as
-[docs/SoftwareDesignDocument.pdf](docs/SoftwareDesignDocument.pdf) and
-[docs/SoftwareDesignDocument.docx](docs/SoftwareDesignDocument.docx). The full-system PA3 SDD sections and assembly are tracked in #130–#138; the PA2
-documents and task matrix stay unchanged. See the [PA3 matrix](docs/assignment-3/TASK_MATRIX.md)
-for contribution/status details. The final report remains tracked in #102. Release/presentation work remains tracked in
-#103/#104.
+See the [document index](docs/README.md) for the design and final reports,
+the [PA2 task matrix](docs/TASK_MATRIX.md), and the
+[PA3 task matrix](docs/assignment-3/TASK_MATRIX.md).
 
 ## Team
 

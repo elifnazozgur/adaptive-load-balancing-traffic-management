@@ -113,14 +113,13 @@ Mean detection times across seeds for intervals 0.25/0.5/1/2 seconds are
 rates. Heartbeat timeouts scale as 3× interval, as documented in #124, so this sweep
 changes both interval and timeout, not interval alone.
 
-The original dataset was phase-aligned: monitors started at t=0 and the failure at
-t=30 coincided with every polling interval. Following review, the campaign was
-regenerated with monitor start uniform in [0, interval), using a fourth independent
+In the phase-aligned baseline, monitors started at t=0 and the failure at t=30
+coincided with every polling interval. The reported campaign starts monitors
+uniformly in [0, interval), using a fourth independent
 split stream after arrivals/cost/routing. The same seed supplies a paired phase
 fraction across monitors/intervals. Five distinct phases now avoid the artificial
 zero-latency result. All 650 offered request counts were preserved, and the 100
 fault-free EQUAL/HETEROGENEOUS controls kept identical non-monitoring fields.
-The earlier dataset remains in PR history; these figures use only the revised data.
 Five seeds remain a small descriptive sample, not a general latency distribution.
 
 The figure averages the five strategies within each seed, then reports mean/sample

@@ -84,7 +84,7 @@ def execute(root, java, jar, seeds, requests):
     for group, args in commands.items():
         directory = root / group
         directory.mkdir(parents=True)
-        command = [java, "-Xms128m", "-Xmx512m", "-Duser.timezone=Europe/Istanbul", *args, "--out", str(directory)]
+        command = [java, "-Xms128m", "-Xmx512m", *args, "--out", str(directory)]
         start = time.perf_counter()
         result = subprocess.run(command, capture_output=True, text=True, check=True)
         (directory / "console.txt").write_text(result.stdout, encoding="utf-8")
@@ -126,7 +126,7 @@ def main():
             "production_source_tree": subprocess.check_output(["git", "rev-parse", "HEAD:src/main/java"], text=True).strip(),
             "jar_sha256": hashlib.sha256(jar.read_bytes()).hexdigest(), "machine": machine(args.java),
             "seeds": list(range(42, 42 + args.seeds)), "requests_for_nonfixed_scenarios": args.requests,
-            "fixed_scenario_duration_seconds": 100, "timezone_for_filenames": "Europe/Istanbul",
+            "fixed_scenario_duration_seconds": 100, "timezone_for_filenames": "JVM default",
             "monitor_start_phase": "fourth independent split stream; uniform [0, selected monitor interval)",
             "counts": counts, "total_runs": sum(counts.values()), "replay_byte_identical": args.verify_replay,
             "csv_sha256": {str(f.relative_to(first)): hashlib.sha256(f.read_bytes()).hexdigest()

@@ -206,7 +206,7 @@ Reproduce:
 mvn clean verify
 python3 tools/measure_runtime.py
 mvn -Pbenchmarks -DskipTests package
-java -jar target/adaptive-load-balancer-0.1.0-SNAPSHOT-benchmarks.jar DispatchBenchmark -rf json -rff docs/evidence/90-jmh.json
+java -jar target/adaptive-load-balancer-1.0.0-benchmarks.jar DispatchBenchmark -rf json -rff docs/evidence/90-jmh.json
 ```
 
 ## 12.2 Scalability and Optimization Strategies

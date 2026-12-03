@@ -1,6 +1,6 @@
 """Regenerate the UT rows and Summary sheet of TestReport.xlsx from a final mvn verify.
+
 Usage: python3 tools/regen_test_report_ut.py <xlsx> <surefire-dir> <jacoco.xml> <commit> <ci-run-url> <date>
-Usage: python3 regen_ut.py <xlsx> <surefire-dir> <jacoco.xml> <commit> <ci-run-url> <date>
 Rerun notes recorded by team members are kept; only the CI result fields are replaced.
 """
 import sys, glob, re, xml.etree.ElementTree as ET, openpyxl

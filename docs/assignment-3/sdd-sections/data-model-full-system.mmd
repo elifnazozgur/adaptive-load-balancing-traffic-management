@@ -1,0 +1,75 @@
+classDiagram
+  class ExperimentConfig {
+    <<record>>
+    scenarios: List~ScenarioType~
+    strategies: List~StrategyType~
+    monitors: List~MonitorType~
+    seeds: List~Long~
+    requests: long
+  }
+  class SimulationParameters {
+    <<record>>
+    probeInterval: double
+    heartbeatInterval: double
+    requestTimeout: double
+    maxRetries: int
+    circuitBreaker: CircuitBreakerConfig
+  }
+  class Scenario {
+    <<record>>
+    name: String
+    backends: List~ServerConfig~
+    arrivals: RateProfile
+    timeline: List~TimelineEvent~
+    duration: OptionalDouble
+  }
+  class TimelineEvent {
+    <<record>>
+    time: double
+    action: Action
+    backendId: String
+    slowdownFactor: double
+  }
+  class ServerConfig {
+    <<record>>
+    id: String
+    capacity: int
+    weight: int
+  }
+  class Request {
+    <<record>>
+    id: String
+    arrivalTime: double
+    attempt: int
+    cost: double
+  }
+  class Response {
+    <<record>>
+    request: Request
+    outcome: Outcome
+    servedBy: String
+    completionTime: double
+  }
+  class HealthEvent {
+    <<record>>
+    backend: String
+    from: HealthStatus
+    to: HealthStatus
+    time: double
+  }
+  class RunReport {
+    <<record>>
+    scenario: String
+    seed: long
+    requests: long
+    detectionMs: OptionalDouble
+    backendShares: Map
+  }
+  ExperimentConfig --> SimulationParameters : parameters
+  ExperimentConfig ..> Scenario : ScenarioType lookup
+  Scenario --> ServerConfig : backends
+  Scenario --> TimelineEvent : timeline
+  Response --> Request : request
+  HealthEvent ..> ServerConfig : backend id only
+  RunReport ..> ServerConfig : share ids only
+  Response ..> RunReport : aggregated outcome

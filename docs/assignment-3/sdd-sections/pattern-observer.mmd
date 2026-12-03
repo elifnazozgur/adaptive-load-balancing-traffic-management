@@ -1,0 +1,37 @@
+classDiagram
+  direction LR
+  class EventBus {
+    +subscribe(Class~E~, EventListener~E~)
+    +unsubscribe(Class~E~, EventListener~E~)
+    +publish(SystemEvent)
+  }
+  class EventListener~E~ {
+    <<interface>>
+    +onEvent(E)
+  }
+  class HealthEvent {
+    <<record>>
+    backend, from, to, time
+  }
+  class RequestCompletedEvent {
+    <<record>>
+    time, backendId, latency, outcome
+  }
+  class PollingHealthMonitor
+  class HeartbeatHealthMonitor
+  class LoadBalancer
+  class FaultToleranceManager
+  class HealthMetrics
+  class MetricsCollector
+  class AdaptiveStrategy
+  PollingHealthMonitor ..> EventBus : publishes HealthEvent
+  HeartbeatHealthMonitor ..> EventBus : publishes HealthEvent
+  LoadBalancer ..> EventBus : publishes RequestCompletedEvent
+  EventBus o-- EventListener : Subject
+  EventListener <|.. FaultToleranceManager : HealthEvent
+  EventListener <|.. HealthMetrics : HealthEvent
+  EventListener <|.. MetricsCollector : RequestCompletedEvent
+  EventListener <|.. AdaptiveStrategy : RequestCompletedEvent
+  LoadBalancer ..> HealthEvent : observes (pool)
+  EventBus ..> HealthEvent
+  EventBus ..> RequestCompletedEvent

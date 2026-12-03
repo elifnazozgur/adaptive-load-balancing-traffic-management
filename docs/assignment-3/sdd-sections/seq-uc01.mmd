@@ -1,0 +1,37 @@
+sequenceDiagram
+  participant WG as WorkloadGenerator<br/>(Client)
+  participant LB as LoadBalancer<br/>(reverse Proxy, Strategy context)
+  participant ST as LoadBalancingStrategy
+  participant P as CircuitBreakerProxy<br/>(protection Proxy, State context)
+  participant CS as CircuitState
+  participant S as BackendServer<br/>(RealSubject)
+  participant EB as EventBus
+
+  WG->>LB: handle(request, callback) (step 1)
+  LB->>LB: candidates(): pool, acceptsTraffic(), admission draw (2)
+  alt 2a: no candidate
+    LB->>EB: publish(RequestCompletedEvent REJECTED_NO_BACKEND)
+    LB-->>WG: callback(REJECTED_NO_BACKEND)
+  else candidates found
+    LB->>ST: select(request, candidates) (3)
+    ST-->>LB: backend
+    LB->>P: handle(request, cb) + 2 s timeout (4)
+    P->>CS: allowsRequest(now)
+    alt 4a: circuit OPEN
+      P-->>LB: REJECTED_CIRCUIT_OPEN
+    else allowed
+      P->>S: handle(request, cb) (5)
+      S-->>P: SUCCESS / FAILED (5b) / REJECTED_QUEUE_FULL (5a)
+      P->>CS: onSuccess / onFailure / onNeutral
+      P-->>LB: response
+    end
+    alt SUCCESS (6)
+      LB->>EB: publish(RequestCompletedEvent)
+      LB-->>WG: callback(SUCCESS)
+    else failure or TIMEOUT, attempts left (6a)
+      LB->>LB: attempt again on an untried candidate
+    else no attempt or candidate left (6b)
+      LB->>EB: publish(RequestCompletedEvent)
+      LB-->>WG: callback(last failure)
+    end
+  end

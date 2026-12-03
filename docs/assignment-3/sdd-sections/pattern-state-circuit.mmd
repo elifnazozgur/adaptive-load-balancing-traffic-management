@@ -1,0 +1,37 @@
+classDiagram
+  direction TB
+  class CircuitBreakerProxy {
+    -state: CircuitState
+    +handle(Request, ResponseCallback)
+    +circuitStatus() CircuitStatus
+    +reset()
+  }
+  class CircuitState {
+    <<interface>>
+    +status() CircuitStatus
+    +refresh(now) CircuitState
+    +allowsRequest(now) boolean
+    +admitsTraffic() boolean
+    +onSuccess(t) CircuitState
+    +onFailure(t) CircuitState
+    +onNeutral(t) CircuitState
+  }
+  class ClosedState {
+    -consecutiveFailures: int
+  }
+  class OpenState {
+    -openedAt: double
+  }
+  class HalfOpenState {
+    -trialInFlight: boolean
+  }
+  class CircuitBreakerConfig {
+    <<record>>
+    failureThreshold = 5
+    coolDown = 2.0 s
+  }
+  CircuitBreakerProxy o-- CircuitState : Context
+  CircuitState <|.. ClosedState
+  CircuitState <|.. OpenState
+  CircuitState <|.. HalfOpenState
+  CircuitBreakerProxy ..> CircuitBreakerConfig

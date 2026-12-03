@@ -44,13 +44,13 @@
 | [#135](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/135) | sdd: §8 Design Patterns for UC-01, UC-03 and UC-04 | `elifnazozgur` | L | [#161](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/161) | Merged |
 | [#136](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/136) | sdd: §9–13 Implementation Notes, UI, External Interfaces, Performance, Error Handling | `elifnazozgur` | M | [#162](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/162) | Merged |
 | [#137](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/137) | sdd: §14–17 Testability, Deployment, Change Log, Future Work | `afeyza` | M | [#156](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/156) | Merged |
-| [#138](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/138) | sdd: assemble the PA3 Software Design Document (DOCX and PDF) | `baseru` | M | — | Open |
+| [#138](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/138) | sdd: assemble the PA3 Software Design Document (DOCX and PDF) | `baseru` | M | [#172](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/172) | Merged |
 | [#139](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/139) | test: Excel test report template and unit-test summary | `elifnazozgur` | M | [#159](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/159) | Merged |
 | [#140](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/140) | test: test report rows for UC-01 and the CSV rows of UC-04 | `baseru` | M | [#164](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/164) | Merged |
 | [#141](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/141) | test: test report rows for UC-03 (and UC-03.1) and UC-05 | `elifnazozgur` | M | [#165](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/165) | Merged |
 | [#142](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/142) | test: test report rows for UC-04 (except CSV) | `afeyza` | M | [#168](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/168) | Merged |
 | [#143](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/143) | docs: TASK_MATRIX.md for PA3 | `baseru` | S | [#148](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/148) | Merged |
-| [#144](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/144) | review: traceability of UC-01, UC-03, UC-04 across design, code and tests | `baseru` | L | — | Open |
+| [#144](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/144) | review: traceability of UC-01, UC-03, UC-04 across design, code and tests | `baseru` | L | [#174](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/174) | Merged |
 | [#145](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/145) | review: design pattern comments in the new code | `afeyza` | S | [#153](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/153) | Merged |
 
 ## Test-report row ownership
@@ -60,8 +60,8 @@ The [test report](TestReport.xlsx) requires independent testing by a teammate.
 | Issue | Recorder | Assigned rows or work |
 |---|---|---|
 | #139 | `elifnazozgur` | Workbook template and unit-test summary |
-| #140 | `baseru` | AT-01, AT-02, AT-03, AT-04, AT-09, AT-11, AT-12, AT-13, AT-19 and related unit tests |
-| #141 | `elifnazozgur` | AT-05, AT-07, AT-10, AT-15, AT-18, AT-21 and related unit tests |
+| #140 | `baseru` | AT-01, AT-02, AT-03, AT-04, AT-05, AT-09, AT-11, AT-12, AT-13, AT-19 and related unit tests |
+| #141 | `elifnazozgur` | AT-07, AT-10, AT-15, AT-18, AT-21 and related unit tests |
 | #142 | `afeyza` | AT-06, AT-08, AT-14, AT-16, AT-17, AT-20, AT-22 and related unit tests |
 
 ## Related final-delivery work
@@ -75,7 +75,7 @@ These items support PA3 and are excluded from the load totals.
 | [#93](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/93) | test: AT-07, AT-09 (failure detection, circuit breaker) | `elifnazozgur` | M | [#158](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/158) | Merged |
 | [#94](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/94) | test: AT-12, AT-13, AT-14, AT-19 (experiment and CSV) | `baseru` | M | [#125](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/125) | Merged |
 | [#95](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/95) | test: AT-06 (exit code), AT-20, AT-22 | `afeyza` | M | [#152](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/152) | Merged |
-| [#96](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/96) | test: AT-18, AT-21 (extensibility, security inspection) | `baseru` | S | [#127](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/127) | Evidence merged, AT-21 Partial due to the GitHub plan limitation |
+| [#96](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/96) | test: AT-18, AT-21 (extensibility, security inspection) | `baseru` | S | [#127](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/127), [#176](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/176) | Merged (AT-21 Partial due to the GitHub plan limitation) |
 | [#97](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/97) | experiments: run the full campaign and commit the CSVs | `baseru` | M | [#128](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/128) | Merged |
 | [#98](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/98) | docs: update Architecture and Pattern Mapping to the full system | `elifnazozgur` | M | [#163](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/163) | Merged |
 | [#99](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/issues/99) | docs: final README | `baseru` | S | [#146](https://github.com/elifnazozgur/adaptive-load-balancing-traffic-management/pull/146) | Merged |

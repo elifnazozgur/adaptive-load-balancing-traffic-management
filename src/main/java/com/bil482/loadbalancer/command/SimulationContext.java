@@ -153,6 +153,7 @@ public final class SimulationContext {
             commandLog.rejected(now(), command.description(), reasonOf(invalid));
             return;
         }
+        // UC-05 step 4: record the simulation time and command target.
         commandLog.applied(now(), command.description());
     }
 

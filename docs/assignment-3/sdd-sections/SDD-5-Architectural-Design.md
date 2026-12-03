@@ -41,7 +41,7 @@ Figure 5.2 — UC-01 data flow: one request, with filtering, circuit breaker, re
 5. The BackendServer (C3) queues and serves the request, or answers REJECTED_QUEUE_FULL or, when crashed, FAILED (step 5, 5a, 5b). Its completion is an event on the scheduler.
 6. The proxy counts the outcome in the circuit state and returns the response (step 6).
 7. A failure, a rejection by the circuit or a full queue, or a 2 s timeout, sends the request to a backend it has not tried, at most 2 retries (6a). The last outcome is final (6b).
-8. The load balancer publishes one RequestCompletedEvent for the final outcome; the adaptive strategy and C7 receive it (postcondition).
+8. The load balancer publishes one RequestCompletedEvent and calls the client callback for the final outcome (UC-01 step 7). The adaptive strategy and C7 receive the event.
 
 How UC-03 and UC-03.1 run through the architecture (Figure 5.3).
 

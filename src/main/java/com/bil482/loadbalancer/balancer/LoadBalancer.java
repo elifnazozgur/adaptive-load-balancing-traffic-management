@@ -170,7 +170,7 @@ public final class LoadBalancer implements RequestHandler {
         // UC-01 step 2: only backends that accept traffic, admitted with probability f,
         // and on a retry only backends this request has not tried (6a).
         List<Backend> candidates = untried(candidates(), tried);
-        // UC-02 step 7: the strategy active at this moment makes the decision.
+        // UC-01 step 3 and UC-02 step 7: the active strategy selects a candidate.
         Optional<Backend> chosen = strategy.select(request, candidates);
         if (chosen.isEmpty()) {
             complete(lastFailure != null ? lastFailure
@@ -190,7 +190,7 @@ public final class LoadBalancer implements RequestHandler {
                 }
             });
         }
-        // The chosen backend is fixed for this attempt, so a later switch does not move it.
+        // UC-01 step 4: dispatch via the chosen backend, which stays fixed for this attempt.
         backend.handle(request, response -> {
             if (settled[0]) {
                 return; // late response of a timed-out attempt
@@ -312,6 +312,7 @@ public final class LoadBalancer implements RequestHandler {
     }
 
     private void complete(Response response, ResponseCallback callback) {
+        // UC-01 step 7: publish the final outcome and complete the client callback.
         bus.publish(new RequestCompletedEvent(
                 response.completionTime(), response.servedBy(), response.latency(), response.outcome()));
         callback.onComplete(response);

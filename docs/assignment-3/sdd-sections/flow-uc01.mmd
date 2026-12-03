@@ -8,5 +8,5 @@ flowchart LR
   LB -.->|7 FAILED / TIMEOUT / rejected: retry on untried backend| LB
   LB -.->|no candidate| RJ["REJECTED_NO_BACKEND (2a)"]
   PX -.->|OPEN| CO["REJECTED_CIRCUIT_OPEN (4a)"]
-  LB -.->|8 final outcome| EB[("EventBus<br/>RequestCompletedEvent")]
+  LB -.->|"8 final outcome (SRS step 7)"| EB[("EventBus<br/>RequestCompletedEvent")]
   EB -.-> SUB["AdaptiveStrategy, MetricsCollector"]

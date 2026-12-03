@@ -18,21 +18,23 @@ Table 9.1 — Traceability from UC-01 steps to code and tests.
 | 3 Strategy selects | PF-2 | `LoadBalancingStrategy.select` | AT02StrategyCorrectnessTest (AT-02) |
 | 4, 4a Circuit check | PF-4 | `CircuitBreakerProxy.handle` → `CircuitState.allowsRequest`; `REJECTED_CIRCUIT_OPEN` | AT09CircuitBreakerTest (AT-09), CircuitBreakerProxyTest |
 | 5, 5a, 5b Backend serves | PF-1 | `BackendServer.handle`: FIFO, `REJECTED_QUEUE_FULL`, `FAILED` when crashed | BackendServerTest, BackendFaultTest |
-| 6 Response returned | PF-1, PF-5 | `LoadBalancer.complete`: `RequestCompletedEvent`, callback once | LoadBalancerTest, AT01 (AT-01) |
+| 6 Success recorded and returned | PF-4 | `CircuitBreakerProxy` records the successful result and returns it | CircuitBreakerProxyTest, AT09CircuitBreakerTest (AT-09) |
 | 6a Retry on another backend, timeout | PF-4 | `LoadBalancer.attempt`/`afterFailure`, `RetryPolicy.DEFAULT` (2 retries, 2 s) | RetryAndTimeoutTest, AT03RetryOnADifferentBackendTest (AT-03) |
 | 6b Retries exhausted | PF-4 | last failure is the final outcome | RetryAndTimeoutTest, AT11AvailabilityUnderServerFailureTest (AT-11) |
+| 7 Final outcome published and returned | PF-1, PF-5 | `LoadBalancer.complete` publishes `RequestCompletedEvent` and invokes the callback once | LoadBalancerTest, AT01AllTrafficThroughTheBalancerTest (AT-01) |
 
 Table 9.2 — Traceability from UC-03 and UC-03.1 steps to code and tests.
 
 | Step | Requirement | Class / method | Test (AT ID) |
 |---|---|---|---|
 | UC-03 1–2 Check every backend | PF-3 | `PollingHealthMonitor` (probe), `HeartbeatHealthMonitor` (deadline) | PollingHealthMonitorTest, HeartbeatHealthMonitorTest |
-| 2a Slow backend → DEGRADED | PF-3 | `ServerState.onDegradationSignal` | ServerStateTest, AT10HealthTransitionsTest (AT-10) |
+| 2a–2c Slowdown, no transition, or restored speed | PF-3 | `ServerState.onDegradationSignal` and `onProbeSuccess` | ServerStateTest, PollingHealthMonitorTest, HeartbeatHealthMonitorTest, AT10HealthTransitionsTest (AT-10) |
 | 3 State changes | PF-3 | `ServerState.onProbeFailure` → `BackendServer.changeState` | ServerStateTest, BackendHealthTest |
 | 4 HealthEvent published | PF-3 | `EventBus.publish(HealthEvent)` | AT07FailureDetectionBoundTest (AT-07) |
 | 5 Removed from the pool | PF-3 | `LoadBalancer.onHealthEvent` | AT08NoTrafficToDownBackendTest (AT-08) |
 | 6 Failover logged | PF-4 | `FaultToleranceManager.onEvent` | FaultToleranceManagerTest |
-| 7 Detection measured | PF-5 | `HealthMetrics.onEvent` (DOWN − actual failure) | HealthMetricsTest, AT07 (AT-07) |
+| 7 Detection and failed-before-detection count | PF-5 | `HealthMetrics.onEvent` (DOWN − actual failure) and `HealthMetrics.onCompletion` | HealthMetricsTest, AT07FailureDetectionBoundTest (AT-07) |
+| 8, 5a Route to remaining backends or reject | PF-1, PF-3 | `LoadBalancer.candidates` and `REJECTED_NO_BACKEND` | AT08NoTrafficToDownBackendTest (AT-08), AT04AllBackendsDownTest (AT-04) |
 | UC-03.1 R1 Back to the pool | PF-3 | DOWN → RECOVERING event; `LoadBalancer.onHealthEvent` | AT08 (AT-08), AT10 (AT-10) |
 | R2 Circuit reset | PF-4 | `FaultToleranceManager` → `CircuitBreakerProxy.reset` | FaultToleranceManagerTest |
 | R3 Slow start | PF-3 | `RecoveringState.admissionFactor` (0.1 → 1.0 over 10 s) | RecoveringStateTest, AT10 (AT-10) |
@@ -53,7 +55,8 @@ Table 9.3 — Traceability from UC-04 and UC-05 steps to code and tests.
 | 6a Output not writable → exit 3 | UI-4 | `App.OUTPUT_NOT_WRITABLE` | AppTest |
 | 7 Summary printed | UI-3 | `Summary.format` | SummaryTest, AT14 (AT-14) |
 | UC-05 1–3 Fault executed | PF-5 | `FailServerCommand`, `RecoverServerCommand`, `DegradeServerCommand` via `SimulationContext` | command tests, SimulationContextTest |
-| 1a Unknown backend id | NFR-R2 | `SimulationContext.server` throws; logged as rejected | SimulationContextTest |
+| 4 Record the command and time | PF-5 | `SimulationContext` records one `CommandLog` entry | CommandLogTest, SimulationContextTest |
+| 1a Unknown backend id | NFR-R2 | `SimulationContext.server` lists valid IDs and the context logs the rejection | SimulationContextTest |
 | 3a Already in that condition | — | logged as applied, "(no effect: …)" | FailServerCommandTest, RecoverServerCommandTest, DegradeServerCommandTest |
 | 5 Observed only after detection | PF-3 | commands change `OperatingCondition` only | BackendFaultTest, AT07 (AT-07) |
 
@@ -80,7 +83,7 @@ Table 9.4 — Differences between the PA3 code and the Assignment 1 documents.
 | Command invoker | `ScenarioRunner` executes the commands (SAO Figure 8.1, PUM §4.4) | `ScenarioRunner` is the Client that builds and schedules the commands; `SimulationContext` stays the Invoker that runs and logs them | Keeps one invoker for UC-02 and UC-05, so every command is logged the same way (PA2 §8.2.3) |
 | Fault-injection receiver | Commands act on "the backend" | `SimulationContext` holds the real `BackendServer`s separately from the registry of proxies | A fault changes the actual condition; it must not pass through the circuit breaker (#77) |
 | Timeouts and the breaker | SRS Figure 5.3 does not say whether a timeout is a failure | Timeouts are neutral for the breaker | The timeout is measured by the load balancer; the proxy never sees it (#85) |
-| Experiments of §5.5.3 | Not assigned to an interface | Separate entry class `Experiments sweep|grid`, one CSV per variant | The CSV of §5.5.4 has no interval, breaker or retry column; UI-2 keeps its options (#89) |
+| Experiments of §5.5.3 | Not assigned to an interface | Separate entry class `Experiments` (`sweep` or `grid`), one CSV per variant | The CSV of §5.5.4 has no interval, breaker or retry column; UI-2 keeps its options (#89) |
 | Heartbeat timeout in the sweep | 1.5 s fixed (§5.5.1) | 3 × interval | A fixed timeout would make every interval detect after 1.5 s (#89, team decision 18 Nov) |
 | Monitor start | At t = 0 | Seeded phase in [0, interval) | Avoids a fixed alignment with the fault timeline (#128) |
 | `--seeds` | Number of seeds | Seeds 42 … 42 + n − 1 | Matches the console example of SRS §7.1 (#88) |
@@ -198,7 +201,7 @@ Table 12.2 — JMH `select()` results with 50 candidates (mean ± error, ns/op) 
 | RANDOM | 4.861 ± 0.096 | 1.089 |
 | ADAPTIVE | 444.829 ± 26.200 | 1.053 |
 
-Method. JMH: one thread, three 1-second warm-ups, five 1-second measurements, two fresh JVM forks per strategy; each trial has its own strategy, seeded stream and bus, and the Adaptive strategy receives latency samples first. Health filtering, forwarding and events are outside this microbenchmark. Run time: each strategy separately, EQUAL, seed 42, polling. Machine: shared cloud Linux x86_64, AMD EPYC 9V74, OpenJDK 17.0.21, 4-core quota. This is not a designated reference machine; both results are more than 50 times below their targets, which the team accepted for PA3 (#101).
+Method. JMH: one thread, three 1-second warm-ups, five 1-second measurements, two fresh JVM forks per strategy; each trial has its own strategy, seeded stream and bus, and the Adaptive strategy receives latency samples first. Health filtering, forwarding and events are outside this microbenchmark. Run time: each strategy separately, EQUAL, seed 42, polling. Machine: shared cloud Linux x86_64, AMD EPYC 9V74, OpenJDK 17.0.21, 4-core quota. On this machine the slowest 1,000,000-request run took 1.149 s of the 60 s budget. The slowest strategy mean was 653.459 ns of the 1,000 ns budget. The full-run timing is cloud evidence. The separate Windows laptop JMH run is recorded in the test report (AT-16).
 
 Reproduce:
 

@@ -105,7 +105,7 @@ Table 6.4 — C1 Experiment Control.
 | Processing | `App.run` → `CliOptions.parse` → `ExperimentConfig` → `ScenarioRunner.run` (one `Run` per `RunSpec`) → `CsvExporter.write` per scenario → `Summary.format` |
 | Data | `ExperimentConfig`, `RunSpec`, `SimulationParameters` (SRS §5.5.1 defaults), `ScenarioType` (the five scenarios of §5.5.2), `CommandLog` per run |
 
-**Command line (UC-04 steps 1–2, 7; #88).** Options are parsed by hand, with no library (team decision 17 Nov 2026): `--scenario`, `--strategy`, `--requests`, `--seeds`, `--monitor`, `--out` and `--help`, as `--name value` or `--name=value`, names case-insensitive and `ALL` for every value. Defaults are `EQUAL`, `ALL`, 100 000 requests, 5 seeds (42, 43, …), `POLLING` and `results`. An invalid option names the value and lists the valid ones and exits with code 2 before anything runs (2a). `App.run(args, out, err, clock)` returns the exit code instead of calling `System.exit`, so tests can call it.
+**Command line (UC-04 steps 1–2, 7; #88).** Options are parsed by hand, with no library (team decision 17 Nov 2026): `--scenario`, `--strategy`, `--requests`, `--seeds`, `--monitor`, `--out` and `--help`, as `--name value` or `--name=value`, option names and enum selectors are case-insensitive. `ALL` is accepted by `--scenario`, `--strategy` and `--monitor`. Defaults are `EQUAL`, `ALL`, 100 000 requests, 5 seeds (42, 43, …), `POLLING` and `results`. An invalid option names the value and lists the valid ones and exits with code 2 before anything runs (2a). `App.run(args, out, err, clock)` returns the exit code instead of calling `System.exit`, so tests can call it.
 
 **Runs (UC-04 steps 3–5; #73, #87).** `ExperimentConfig` holds the selected lists and the seeds; `runCount()` is their product. `ScenarioRunner.run(config)` creates one `RunSpec` per combination, seeds varying fastest, prints a progress line per run (UI-5) and calls `runOne`. `runOne` builds a private `Run` object, which is the composition root of one simulation:
 
@@ -135,7 +135,7 @@ Table 6.5 — Operations of C1.
 | `ScenarioRunner.runOne(spec)` | — | completed result with a `RunReport`, or failed result with the message; never throws for a simulation error |
 | `SimulationContext.schedule(scheduled)` | time ≥ now | the command runs at its time and adds exactly one `CommandLog` entry |
 | `Command.execute(context)` / `description()` | — | receiver changed, or `IllegalArgumentException` and nothing changed |
-| `ScenarioType.fromName`, `MonitorType.valueOf` | known name | the scenario or monitor; otherwise the error lists the valid names |
+| `ScenarioType.fromName`, `CliOptions.monitor` | known name | the scenario or monitor. These parsers handle case and list valid names on an error. |
 | `Experiments.run(args, out, err, clock)` | `sweep` or `grid`, optional `--seeds`, `--out` | one CSV per variant, a result table, exit code 0, 2 or 3 |
 
 ## 6.4 C6 Simulation Engine and C7 Metrics and Reporting

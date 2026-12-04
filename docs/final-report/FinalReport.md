@@ -203,13 +203,13 @@ The patterns made the experiment possible rather than only tidier: because strat
 
 Table 8.1 — Project success criteria (Project Definition §8).
 
-AT-21 is Partial because the repository plan does not allow branch protection; the review rule was kept by practice, and every merged pull request has a teammate's approval. The status of AT-07 and AT-09 assumes the acceptance tests of #93 are merged.
+AT-21 is Partial because branch protection on a private repository needs GitHub Pro (or a public repository), and the repository is private on the free plan; GitHub's API answers "Upgrade to GitHub Pro or make this repository public to enable this feature" (`docs/evidence/96-security.json`); the review rule was kept by practice, and every merged pull request has a teammate's approval.
 
 Objectives O1–O6 are met: five runtime-switchable strategies (O1); polling and heartbeat detection with event-based failover (O2); circuit breaker, retry and slow start (O3); a reproducible five-scenario experiment engine with CSV export (O4); six patterns traced to use cases, requirements and tests (O5); and a tested code base with CI on two operating systems and two JDKs, with every member's work visible in the Git history (O6).
 
 # 9. Testing
 
-The suite has 76 test classes and 561 tests, run by CI on Ubuntu and Windows with JDK 17 and 21. Acceptance tests AT-01–AT-22 follow Project Plan §11; their results are in `docs/evidence/101-acceptance-campaign.md` and the test report `docs/assignment-3/TestReport.xlsx`. The test report also lists every unit-test class with its CI result. By team rule, each acceptance row is recorded by a member who did not write the code under test.
+The suite has 76 test classes and 561 tests, run by CI on Ubuntu and Windows with JDK 17 and 21. Acceptance tests AT-01–AT-22 follow Project Plan §11; their results are in `docs/evidence/101-acceptance-campaign.md` and the test report `docs/assignment-3/TestReport.xlsx`. The test report also lists every unit-test class with its CI result. A separate CI workflow ran the full campaign on Linux, Windows and macOS, and all 17 CSV files were byte-identical across the three systems (NFR-PO1, `docs/evidence/173-csv-parity.md`). By team rule, each acceptance row is recorded by a member who did not write the code under test.
 
 # 10. Limitations and Future Work
 

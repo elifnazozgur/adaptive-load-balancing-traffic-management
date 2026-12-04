@@ -203,7 +203,7 @@ The patterns made the experiment possible rather than only tidier: because strat
 
 Table 8.1 — Project success criteria (Project Definition §8).
 
-AT-21 is Partial because the repository plan does not allow branch protection; the review rule was kept by practice, and every merged pull request has a teammate's approval.
+AT-21 is Partial because branch protection on a private repository needs GitHub Pro (or a public repository), and the repository is private on the free plan; GitHub's API answers "Upgrade to GitHub Pro or make this repository public to enable this feature" (`docs/evidence/96-security.json`); the review rule was kept by practice, and every merged pull request has a teammate's approval.
 
 Objectives O1–O6 are met: five runtime-switchable strategies (O1); polling and heartbeat detection with event-based failover (O2); circuit breaker, retry and slow start (O3); a reproducible five-scenario experiment engine with CSV export (O4); six patterns traced to use cases, requirements and tests (O5); and a tested code base with CI on two operating systems and two JDKs, with every member's work visible in the Git history (O6).
 

@@ -189,3 +189,7 @@ the [PA2 task matrix](docs/TASK_MATRIX.md), and the
 | Alime Feyza Şahin | `afeyza` | Requirements and quality |
 | Elif Naz Özgür | `elifnazozgur` | Project and architecture |
 | Umut Başer | `baseru` | Simulation and metrics |
+
+## Kalite modeli
+
+[Kalite modeli, quality attributes ve ölçülebilir constraints](docs/quality/QUALITY_MODEL.md). Model kapsamı, eşik kökenleri, mevcut test bağlantıları ve planlanan doğrulama kayıtları burada tanımlanır.
